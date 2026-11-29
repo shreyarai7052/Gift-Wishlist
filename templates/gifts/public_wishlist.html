@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ wishlist.title }} - Gift Registry{% endblock %}
+{% block meta_description %}{{ wishlist.title }} by {{ wishlist.owner.display_name }}. Pick and reserve a gift without duplicate worries.{% endblock %}
+{% block og_title %}{{ wishlist.title }} - Wishlist{% endblock %}
+{% block og_description %}Browse the wishlist and reserve a gift the host genuinely wants.{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" x-data="{ reserveModal: false, activeItemId: null, activeItemTitle: '' }">
+    <!-- Header Banner -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-10">
+        {% if wishlist.cover_image %}
+        <div class="h-48 sm:h-64 w-full overflow-hidden">
+            <img src="{{ wishlist.cover_image.url }}" alt="{{ wishlist.title }}" class="w-full h-full object-cover">
+        </div>
+        {% endif %}
+
+        <div class="p-6 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+                <div class="flex items-center space-x-2 mb-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">
+                        {{ wishlist.get_occasion_display }}
+                    </span>
+                    {% if wishlist.event_date %}
+                    <span class="text-xs text-slate-500 font-medium">
+                        • {{ wishlist.event_date|date:"F j, Y" }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">{{ wishlist.title }}</h1>
+                <p class="text-sm font-semibold text-slate-600 mt-1">Hosted by {{ wishlist.owner.display_name }}</p>
+
+                {% if wishlist.description %}
+                <p class="text-sm text-slate-600 mt-4 max-w-2xl leading-relaxed italic">
+                    "{{ wishlist.description }}"
+                </p>
+                {% endif %}
+            </div>
+
+            <div class="flex flex-col items-center p-4 bg-slate-50 rounded-2xl border border-slate-100 min-w-[200px] text-center">
+                <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Registry Progress</span>
+                <p class="text-2xl font-black text-slate-900 mt-1">{{ wishlist.fully_reserved_items_count }} / {{ wishlist.total_items_count }}</p>
+                <span class="text-[11px] text-slate-500">items reserved or funded</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter and Sort Controls (Powered by HTMX) -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 mb-8">
+        <form hx-get="{% url 'gifts:public_wishlist' slug=wishlist.slug %}"
+              hx-target="#guest-items-container"
+              hx-trigger="change, keyup delay:300ms from:input"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <!-- Category Filter -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Category</label>
+                <select name="category" class="input-field">
+                    <option value="">All Categories</option>
+                    {% for cat in available_categories %}
+                    <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Budget Filter -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Budget / Price</label>
+                <select name="budget" class="input-field">
+                    <option value="">Any Budget</option>
+                    <option value="under_25" {% if selected_budget == 'under_25' %}selected{% endif %}>Under $25</option>
+                    <option value="25_to_50" {% if selected_budget == '25_to_50' %}selected{% endif %}>$25 – $50</option>
+                    <option value="50_to_100" {% if selected_budget == '50_to_100' %}selected{% endif %}>$50 – $100</option>
+                    <option value="over_100" {% if selected_budget == 'over_100' %}selected{% endif %}>$100+</option>
+                </select>
+            </div>
+
+            <!-- Priority Filter -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Priority</label>
+                <select name="priority" class="input-field">
+                    <option value="">All Priorities</option>
+                    <option value="must_have" {% if selected_priority == 'must_have' %}selected{% endif %}>Must-Have ⭐</option>
+                    <option value="nice_to_have" {% if selected_priority == 'nice_to_have' %}selected{% endif %}>Nice-to-Have</option>
+                </select>
+            </div>
+
+            <!-- Sorting -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Sort By</label>
+                <select name="sort" class="input-field">
+                    <option value="priority" {% if selected_sort == 'priority' %}selected{% endif %}>Priority First</option>
+                    <option value="price_asc" {% if selected_sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_desc" {% if selected_sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+                </select>
+            </div>
+        </form>
+    </div>
+
+    <!-- Items Grid Container (Dynamic HTMX target) -->
+    <div id="guest-items-container">
+        {% include 'gifts/partials/guest_item_list.html' with items=items wishlist=wishlist %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+<div class="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true" x-data="{ open: true }" x-show="open">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 bg-slate-900 bg-opacity-60 transition-opacity" @click="open = false; location.reload();"></div>
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
+
+        <div class="inline-block align-bottom bg-white rounded-3xl text-center overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full p-8">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                💖
+            </div>
+
+            <h3 class="text-2xl font-black text-slate-900">Thank You, {{ contribution.guest_name }}!</h3>
+            <p class="text-sm text-slate-600 mt-2">
+                Your contribution of <strong>${{ contribution.amount }}</strong> toward <strong>{{ item.title }}</strong> has been added!
+            </p>
+
+            <div class="mt-6">
+                <button type="button" @click="location.reload();" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold transition">
+                    Done & Return to Wishlist
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

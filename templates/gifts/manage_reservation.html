@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Reservation - {{ item.title }} - {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-16">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 sm:p-10">
+        <div class="flex items-center space-x-3 mb-4">
+            <span class="text-3xl">🎁</span>
+            <div>
+                <span class="text-xs uppercase tracking-wider text-rose-600 font-bold">Gift Reservation</span>
+                <h1 class="text-2xl font-black text-slate-900">{{ item.title }}</h1>
+            </div>
+        </div>
+
+        <p class="text-sm text-slate-600">
+            For <strong>{{ wishlist.title }}</strong> hosted by {{ wishlist.owner.display_name }}.
+        </p>
+
+        <div class="my-6 p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2 text-xs">
+            <div class="flex justify-between">
+                <span class="text-slate-500">Reserved by:</span>
+                <span class="font-bold text-slate-800">{{ reservation.guest_name }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-slate-500">Quantity Reserved:</span>
+                <span class="font-bold text-slate-800">{{ reservation.quantity_reserved }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-slate-500">Current Status:</span>
+                <span class="font-bold uppercase px-2 py-0.5 rounded text-[11px]
+                    {% if reservation.status == 'purchased' %}bg-emerald-100 text-emerald-800
+                    {% elif reservation.status == 'cancelled' %}bg-rose-100 text-rose-800
+                    {% else %}bg-sky-100 text-sky-800{% endif %}">
+                    {{ reservation.get_status_display }}
+                </span>
+            </div>
+            {% if reservation.message %}
+            <div class="pt-2 border-t border-slate-200">
+                <span class="text-slate-500">Your Note:</span>
+                <p class="text-slate-700 italic mt-0.5">"{{ reservation.message }}"</p>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if reservation.status != 'cancelled' %}
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            {% if reservation.status != 'purchased' %}
+            <button type="submit" name="action" value="mark_purchased" class="w-full py-3 px-4 rounded-xl font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow transition">
+                ✓ I Have Purchased This Gift
+            </button>
+            {% endif %}
+
+            <button type="submit" name="action" value="cancel" class="w-full py-3 px-4 rounded-xl font-semibold text-xs bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 transition"
+                    onclick="return confirm('Are you sure you want to cancel this reservation? This item will be freed up for other guests.');">
+                Cancel My Reservation
+            </button>
+        </form>
+        {% else %}
+        <div class="p-4 bg-rose-50 rounded-2xl text-center text-xs text-rose-700">
+            This reservation was cancelled.
+        </div>
+        {% endif %}
+
+        <div class="mt-8 pt-6 border-t border-slate-100 text-center">
+            <a href="{% url 'gifts:public_wishlist' slug=wishlist.slug %}" class="text-xs font-semibold text-rose-600 hover:underline">
+                ← Return to Wishlist
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

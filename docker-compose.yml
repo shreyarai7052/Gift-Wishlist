@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: wishlist_db
+    environment:
+      POSTGRES_DB: wishlist_db
+      POSTGRES_USER: wishlist_user
+      POSTGRES_PASSWORD: wishlist_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    container_name: wishlist_web
+    command: gunicorn --bind 0.0.0.0:8000 --workers 3 --threads 2 config.wsgi:application
+    volumes:
+      - .:/app
+      - media_volume:/app/media
+    ports:
+      - "8000:8000"
+    environment:
+      DEBUG: "False"
+      SECRET_KEY: "change-this-in-production-use-a-strong-secret-key"
+      ALLOWED_HOSTS: "localhost,127.0.0.1,web"
+      DATABASE_URL: "postgres://wishlist_user:wishlist_password@db:5432/wishlist_db"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
+  media_volume:

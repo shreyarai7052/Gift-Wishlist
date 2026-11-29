@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Privacy Policy - {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-16">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 sm:p-12 prose prose-rose max-w-none">
+        <h1 class="text-3xl font-extrabold text-slate-900 mb-6">Privacy Policy</h1>
+        <p class="text-slate-600 text-sm">Last updated: November 2026</p>
+
+        <h3 class="text-lg font-bold text-slate-900 mt-6">1. Respecting Your Privacy</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+            At {{ SITE_NAME }}, your privacy is paramount. We believe gift registries should be joyous, stress-free, and private. We never sell, rent, or trade your personal data.
+        </p>
+
+        <h3 class="text-lg font-bold text-slate-900 mt-6">2. Information We Collect</h3>
+        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2">
+            <li><strong>Owners:</strong> Email address, password hash, display names, profile avatars, and created wishlists.</li>
+            <li><strong>Guests:</strong> Name, optional message, and optional email address provided strictly to issue reservation management links. Guest emails are never published publicly.</li>
+        </ul>
+
+        <h3 class="text-lg font-bold text-slate-900 mt-6">3. Data Deletion & Ownership</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+            You own your data. Account owners can permanently delete their account and all attached registries and items at any time through their Account Settings. Guests can cancel their reservations at any time via their secret management link.
+        </p>
+    </div>
+</div>
+{% endblock %}

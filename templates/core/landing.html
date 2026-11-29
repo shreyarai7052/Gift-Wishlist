@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ SITE_NAME }} - The Wishlist & Gift Registry Guests Love{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-b from-rose-50/60 via-white to-slate-50 py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 mb-6">
+            ✨ No duplicate gifts • No unwanted surprises
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight max-w-4xl mx-auto leading-tight">
+            Create wishlists your guests will <span class="bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">genuinely love</span> giving from.
+        </h1>
+        <p class="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Weddings, birthdays, baby showers, or housewarmings. Pick the items you need, share a custom link or QR code, and let guests reserve items with zero duplicate worries.
+        </p>
+
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="{% url 'accounts:signup' %}" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-base shadow-lg shadow-rose-600/25 transition">
+                Create Your Registry — It's Free
+            </a>
+            <a href="#how-it-works" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-base border border-slate-200 shadow-sm transition">
+                See How It Works
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="py-20 bg-white border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl font-extrabold text-slate-900">How GiftWish Works</h2>
+            <p class="mt-3 text-slate-600">Three simple steps to an effortless gifting experience for you and your guests.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Step 1 -->
+            <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-bold mb-6">
+                    1
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Build Your Wishlist</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Add gifts from any store with product links, estimated prices, images, and priorities. Enable group gifting for big ticket dreams!
+                </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-bold mb-6">
+                    2
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Share Link or QR Code</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Print QR cards for invitations or send your custom link via WhatsApp or text. Set a passcode if you want privacy.
+                </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-bold mb-6">
+                    3
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Instant Atomic Reservations</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Guests reserve items without an account. Quantities lock atomically so nobody ever buys the same gift twice!
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sample Public Wishlists if any exist -->
+{% if sample_wishlists %}
+<section class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-3xl font-extrabold text-slate-900">Explore Inspiration</h2>
+            <p class="mt-2 text-slate-600">See public registries created by our community.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for wishlist in sample_wishlists %}
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition">
+                <div class="p-6">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-600 mb-2">
+                        {{ wishlist.get_occasion_display }}
+                    </span>
+                    <h3 class="text-lg font-bold text-slate-900 line-clamp-1">{{ wishlist.title }}</h3>
+                    <p class="text-xs text-slate-500 mt-1">By {{ wishlist.owner.display_name }}</p>
+                    <p class="text-sm text-slate-600 mt-3 line-clamp-2">{{ wishlist.description|default:"Welcome to our gift registry!" }}</p>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span>{{ wishlist.total_items_count }} items</span>
+                        <a href="{% url 'gifts:public_wishlist' slug=wishlist.slug %}" class="font-semibold text-rose-600 hover:text-rose-700">
+                            View Registry →
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Key Features Grid -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl font-extrabold text-slate-900">Built for Delightful Moments</h2>
+            <p class="mt-2 text-slate-600">Everything couples and families need to make gift-giving fun and effortless.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-2xl bg-rose-50/50 border border-rose-100">
+                <div class="text-3xl mb-3">🔒</div>
+                <h4 class="font-bold text-slate-900 mb-1">Atomic Concurrency</h4>
+                <p class="text-xs text-slate-600">Database locks guarantee two guests can never reserve the same final item concurrently.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-rose-50/50 border border-rose-100">
+                <div class="text-3xl mb-3">👥</div>
+                <h4 class="font-bold text-slate-900 mb-1">Group Gifting</h4>
+                <p class="text-xs text-slate-600">Guests can pool funds together toward coffee machines, furniture, or honeymoon flights.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-rose-50/50 border border-rose-100">
+                <div class="text-3xl mb-3">📱</div>
+                <h4 class="font-bold text-slate-900 mb-1">Printable QR Cards</h4>
+                <p class="text-xs text-slate-600">Download high-res PNG or SVG QR codes formatted for paper invitations and greeting cards.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-rose-50/50 border border-rose-100">
+                <div class="text-3xl mb-3">🤫</div>
+                <h4 class="font-bold text-slate-900 mb-1">Surprise Mode</h4>
+                <p class="text-xs text-slate-600">Choose to keep who bought what a secret until the big reveal day.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

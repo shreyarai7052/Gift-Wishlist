@@ -1,0 +1,11 @@
+<div id="badge-item-{{ item.id }}">
+    {% if item.is_fully_reserved %}
+    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm flex items-center gap-1">
+        ✓ Reserved
+    </span>
+    {% else %}
+    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-900/80 backdrop-blur-sm text-white shadow-sm">
+        {{ item.remaining_quantity }} of {{ item.quantity_wanted }} left
+    </span>
+    {% endif %}
+</div>
