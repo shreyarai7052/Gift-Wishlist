@@ -19,11 +19,12 @@ env = environ.Env(
 )
 
 # Read .env file if it exists
-environ.Env.read_env(BASE_DIR / '.env')
+if (BASE_DIR / '.env').exists():
+    environ.Env.read_env(BASE_DIR / '.env')
 
-SECRET_KEY = env('SECRET_KEY')
-DEBUG = env('DEBUG')
-ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['127.0.0.1', 'localhost', '.vercel.app', '*'])
+SECRET_KEY = env('SECRET_KEY', default='django-insecure-prod-key-1234567890-change-this')
+DEBUG = env('DEBUG', default=False)
+ALLOWED_HOSTS = ['*']
 
 # Application definition
 INSTALLED_APPS = [
