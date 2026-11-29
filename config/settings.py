@@ -75,8 +75,24 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
+# In Vercel serverless environment, filesystem is read-only except /tmp
+import sys
+import shutil
+
+DB_FILE = BASE_DIR / 'db.sqlite3'
+if 'VERCEL' in os.environ:
+    TMP_DB = Path('/tmp/db.sqlite3')
+    if not TMP_DB.exists() and DB_FILE.exists():
+        try:
+            shutil.copyfile(DB_FILE, TMP_DB)
+        except Exception:
+            pass
+    DEFAULT_DB_URL = f"sqlite:///{TMP_DB}"
+else:
+    DEFAULT_DB_URL = f"sqlite:///{DB_FILE}"
+
 DATABASES = {
-    'default': env.db('DATABASE_URL')
+    'default': env.db('DATABASE_URL', default=DEFAULT_DB_URL)
 }
 
 # Custom User Model
