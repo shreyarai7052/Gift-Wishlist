@@ -6,8 +6,8 @@ class LandingPageView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # Highlight some featured public wishlists if available
-        context['sample_wishlists'] = Wishlist.objects.filter(privacy=Wishlist.Privacy.PUBLIC).select_related('owner__profile').prefetch_related('items')[:3]
+        # All wishlists are private to link holders; do not show user wishlists on public landing page
+        context['sample_wishlists'] = []
         return context
 
 class PrivacyPolicyView(TemplateView):
