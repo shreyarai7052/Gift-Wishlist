@@ -6,6 +6,10 @@ from django.urls import reverse
 
 User = get_user_model()
 
+from django.views.decorators.csrf import csrf_exempt
+from django.utils.decorators import method_decorator
+
+@method_decorator(csrf_exempt, name='dispatch')
 class FirebaseAuthView(View):
     """
     Receives Firebase Auth tokens/details from client-side Google/Email/Phone login,
