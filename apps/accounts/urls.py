@@ -7,12 +7,14 @@ from .views import (
     ProfileSettingsView,
     DeleteAccountView
 )
+from .firebase_views import FirebaseAuthView
 
 app_name = 'accounts'
 
 urlpatterns = [
     path('signup/', SignUpView.as_view(), name='signup'),
     path('login/', LoginView.as_view(), name='login'),
+    path('firebase-auth/', FirebaseAuthView.as_view(), name='firebase_auth'),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('settings/', ProfileSettingsView.as_view(), name='settings'),
     path('delete-account/', DeleteAccountView.as_view(), name='delete_account'),

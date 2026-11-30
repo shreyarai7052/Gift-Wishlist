@@ -144,21 +144,7 @@
 
     {% block extra_scripts %}{% endblock %}
 
-    <!-- Firebase App SDK -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyB8le5j7Z6OT5sMALK2HEhbsoY4SNPREmE",
-            authDomain: "wishlistss.firebaseapp.com",
-            projectId: "wishlistss",
-            storageBucket: "wishlistss.firebasestorage.app",
-            messagingSenderId: "763929921063",
-            appId: "1:763929921063:web:1cbd05f293be8cb47ff002"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        window.firebaseApp = app;
-    </script>
+    <!-- Firebase App, Auth & Firestore SDK -->
+    <script type="module" src="{% static 'js/firebase-init.js' %}"></script>
 </body>
 </html>
