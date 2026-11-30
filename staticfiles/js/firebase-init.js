@@ -72,7 +72,10 @@ window.loginWithGoogle = async function() {
         }
     } catch (error) {
         console.error('Google Sign-In Error:', error);
-        alert(error.message);
+        // Don't show annoying alert if user simply cancelled or closed the popup window
+        if (error.code !== 'auth/popup-closed-by-user' && error.code !== 'auth/cancelled-popup-request') {
+            alert(error.message);
+        }
     }
 };
 
