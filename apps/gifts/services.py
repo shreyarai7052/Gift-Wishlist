@@ -1,8 +1,28 @@
 from decimal import Decimal
-from django.db import models, transaction
+import time
+from django.db import OperationalError, connection, models, transaction
 from django.core.exceptions import ValidationError
 from apps.wishlists.models import Item
 from apps.gifts.models import Reservation, Contribution
+
+
+def _run_atomic_on_item(item_id, fn):
+    """
+    Execute `fn(item)` inside an atomic transaction with `select_for_update()`.
+    Retries transient SQLite table-lock errors so concurrent requests serialize cleanly.
+    """
+    max_attempts = 10 if connection.vendor == 'sqlite' else 1
+    for attempt in range(max_attempts):
+        try:
+            with transaction.atomic():
+                item = Item.objects.select_for_update().get(id=item_id)
+                return fn(item)
+        except OperationalError as exc:
+            if connection.vendor == 'sqlite' and 'locked' in str(exc).lower() and attempt < max_attempts - 1:
+                time.sleep(0.05 * (attempt + 1))
+                continue
+            raise
+
 
 def make_atomic_reservation(item_id, guest_name, quantity, guest_email="", message=""):
     """
@@ -12,11 +32,7 @@ def make_atomic_reservation(item_id, guest_name, quantity, guest_email="", messa
     if quantity <= 0:
         raise ValidationError("Quantity reserved must be at least 1.")
 
-    with transaction.atomic():
-        # Lock item row to serialize concurrent reservation requests
-        item = Item.objects.select_for_update().get(id=item_id)
-        
-        # Calculate current reserved count within the lock
+    def _reserve(item):
         reserved_count = item.reservations.exclude(status=Reservation.Status.CANCELLED).aggregate(
             total=models.Sum('quantity_reserved')
         )['total'] or 0
@@ -28,7 +44,7 @@ def make_atomic_reservation(item_id, guest_name, quantity, guest_email="", messa
                 f"Sorry! Only {remaining} {'item is' if remaining == 1 else 'items are'} currently remaining to reserve."
             )
 
-        reservation = Reservation.objects.create(
+        return Reservation.objects.create(
             item=item,
             guest_name=guest_name.strip(),
             guest_email=guest_email.strip(),
@@ -37,7 +53,7 @@ def make_atomic_reservation(item_id, guest_name, quantity, guest_email="", messa
             status=Reservation.Status.RESERVED
         )
 
-        return reservation
+    return _run_atomic_on_item(item_id, _reserve)
 
 
 def make_atomic_contribution(item_id, guest_name, amount, guest_email="", message=""):
@@ -49,9 +65,7 @@ def make_atomic_contribution(item_id, guest_name, amount, guest_email="", messag
     if amount <= Decimal('0.00'):
         raise ValidationError("Contribution amount must be greater than zero.")
 
-    with transaction.atomic():
-        item = Item.objects.select_for_update().get(id=item_id)
-        
+    def _contribute(item):
         if not item.allow_partial_contributions:
             raise ValidationError("This item is not configured for group gifting contributions.")
 
@@ -67,7 +81,7 @@ def make_atomic_contribution(item_id, guest_name, amount, guest_email="", messag
         if amount > remaining:
             raise ValidationError(f"Contribution exceeds remaining goal. Only ${remaining:.2f} is remaining.")
 
-        contribution = Contribution.objects.create(
+        return Contribution.objects.create(
             item=item,
             guest_name=guest_name.strip(),
             guest_email=guest_email.strip(),
@@ -75,4 +89,4 @@ def make_atomic_contribution(item_id, guest_name, amount, guest_email="", messag
             message=message.strip()
         )
 
-        return contribution
+    return _run_atomic_on_item(item_id, _contribute)

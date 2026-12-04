@@ -49,8 +49,17 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'apps.accounts.middleware.VercelSessionSyncMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+
+# Allow Firebase signInWithPopup / Google OAuth popups to communicate back to window.opener
+SECURE_CROSS_ORIGIN_OPENER_POLICY = 'same-origin-allow-popups'
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.vercel.app',
+    'https://wishlistss.vercel.app',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -94,6 +103,12 @@ else:
 DATABASES = {
     'default': env.db('DATABASE_URL', default=DEFAULT_DB_URL)
 }
+
+if 'sqlite' in DATABASES['default'].get('ENGINE', ''):
+    DATABASES['default'].setdefault('OPTIONS', {})['timeout'] = 20
+
+if 'VERCEL' in os.environ and 'sqlite' in DATABASES['default'].get('ENGINE', ''):
+    SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 
 # Custom User Model
 AUTH_USER_MODEL = 'accounts.User'

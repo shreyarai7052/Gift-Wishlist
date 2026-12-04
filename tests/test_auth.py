@@ -28,3 +28,26 @@ def test_user_login_and_logout(client, test_user):
 
     logout_resp = client.post(reverse('accounts:logout'))
     assert logout_resp.status_code == 302
+
+
+@pytest.mark.django_db
+def test_firebase_google_auth_and_coop_header(client, rf):
+    from django.middleware.security import SecurityMiddleware
+    from django.http import HttpResponse
+
+    mw = SecurityMiddleware(lambda req: HttpResponse("ok"))
+    sec_resp = mw(rf.get('/account/login/'))
+    assert sec_resp.headers.get('Cross-Origin-Opener-Policy') == 'same-origin-allow-popups'
+
+    resp = client.post(
+        reverse('accounts:firebase_auth'),
+        data={'email': 'GoogleUser@Example.com', 'displayName': 'Google User'},
+        content_type='application/json',
+    )
+    assert resp.status_code == 200
+    assert resp.json()['status'] == 'ok'
+
+    user = User.objects.get(email='googleuser@example.com')
+    assert user.profile.primary_name == 'Google User'
+    assert client.session.get('auth_email') == 'googleuser@example.com'
+    assert str(user.pk) == str(client.session.get('_auth_user_id'))
