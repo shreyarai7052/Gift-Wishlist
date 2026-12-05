@@ -3,64 +3,65 @@
 {% block title %}Create Account - {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
-<div class="min-h-[80vh] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+<div class="min-h-[78vh] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
     <div class="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Create your account</h2>
-        <p class="mt-2 text-sm text-slate-600">
+        <p class="text-xs font-bold uppercase tracking-widest text-cocoa-900/75 mb-1">Start Curating</p>
+        <h2 class="text-3xl font-black text-cocoa-900 tracking-tight">create your wishlist</h2>
+        <p class="mt-2 text-sm text-cocoa-900/80">
             Already have a registry?
-            <a href="{% url 'accounts:login' %}" class="font-medium text-rose-600 hover:text-rose-500">Sign in</a>
+            <a href="{% url 'accounts:login' %}" class="font-bold text-blush-700 hover:underline">Sign in</a>
         </p>
     </div>
 
-    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div class="bg-white py-8 px-6 shadow-sm border border-slate-200 rounded-2xl sm:px-10">
+    <div class="mt-7 sm:mx-auto sm:w-full sm:max-w-md">
+        <div class="glass-card py-8 px-6 shadow-md rounded-3xl sm:px-10">
             <form method="post" class="space-y-5">
                 {% csrf_token %}
                 {% if form.errors %}
-                <div class="p-3 bg-rose-50 border border-rose-200 rounded-lg text-rose-700 text-xs">
+                <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs">
                     Please correct the errors indicated below.
                 </div>
                 {% endif %}
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Email Address *</label>
+                    <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Email Address *</label>
                     {{ form.email }}
-                    {% if form.email.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.email.errors.0 }}</p>{% endif %}
+                    {% if form.email.errors %}<p class="text-xs text-rose-700 mt-1">{{ form.email.errors.0 }}</p>{% endif %}
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Your Name</label>
+                        <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Your Name</label>
                         {{ form.primary_name }}
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Partner's Name</label>
+                        <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Partner's Name</label>
                         {{ form.partner_name }}
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Password *</label>
+                    <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Password *</label>
                     {{ form.password1 }}
-                    {% if form.password1.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.password1.errors.0 }}</p>{% endif %}
+                    {% if form.password1.errors %}<p class="text-xs text-rose-700 mt-1">{{ form.password1.errors.0 }}</p>{% endif %}
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Confirm Password *</label>
+                    <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Confirm Password *</label>
                     {{ form.password2 }}
-                    {% if form.password2.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.password2.errors.0 }}</p>{% endif %}
+                    {% if form.password2.errors %}<p class="text-xs text-rose-700 mt-1">{{ form.password2.errors.0 }}</p>{% endif %}
                 </div>
 
-                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 focus:outline-none transition">
-                    Create Registry Account
+                <button type="submit" class="btn-blush w-full flex justify-center py-3 px-4 rounded-xl shadow-sm text-sm">
+                    Create Registry Account »
                 </button>
 
                 <div class="relative my-4">
-                    <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
-                    <div class="relative flex justify-center text-xs uppercase"><span class="bg-white px-2 text-slate-400">Or sign up with</span></div>
+                    <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-cocoa-200"></div></div>
+                    <div class="relative flex justify-center text-xs uppercase"><span class="bg-[#FDF8F4] px-2 text-cocoa-500">Or sign up with</span></div>
                 </div>
 
-                <button type="button" onclick="window.loginWithGoogle()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 border border-slate-300 rounded-xl shadow-sm text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 transition">
+                <button type="button" onclick="window.loginWithGoogle()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 border border-cocoa-200 rounded-xl shadow-sm text-sm font-semibold text-cocoa-900 bg-white hover:bg-blush-50 transition">
                     <svg class="w-4 h-4" viewBox="0 0 24 24">
                         <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
                         <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24Z"/>

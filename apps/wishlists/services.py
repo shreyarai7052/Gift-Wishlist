@@ -25,7 +25,7 @@ def generate_qr_code_png(wishlist, request=None):
     qr.add_data(full_url)
     qr.make(fit=True)
 
-    img = qr.make_image(fill_color="#e11d48", back_color="#ffffff") # Rose-600 themed QR
+    img = qr.make_image(fill_color="#4A2C1D", back_color="#ffffff") # Espresso cocoa themed QR
     buffer = io.BytesIO()
     img.save(buffer, format="PNG")
     return buffer.getvalue()

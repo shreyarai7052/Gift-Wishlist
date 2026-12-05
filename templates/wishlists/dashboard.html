@@ -7,11 +7,11 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
-            <h1 class="text-3xl font-extrabold text-slate-900">Your Registries & Wishlists</h1>
-            <p class="text-sm text-slate-500 mt-1">Manage gifts, inspect reservation status, and share invite cards.</p>
+            <h1 class="text-3xl font-black text-cocoa-900">Your Registries &amp; Wishlists</h1>
+            <p class="text-sm text-cocoa-900/80 mt-1">Manage gifts, inspect reservation status, and share invite cards.</p>
         </div>
         <div>
-            <a href="{% url 'wishlists:create' %}" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition">
+            <a href="{% url 'wishlists:create' %}" class="btn-blush inline-flex items-center px-5 py-2.5 rounded-xl text-sm shadow-sm">
                 <span class="mr-1.5 text-base">+</span> Create New Wishlist
             </a>
         </div>
@@ -19,26 +19,26 @@
 
     <!-- Quick Stats Metric Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div class="glass-card rounded-2xl p-6 shadow-sm flex items-center justify-between">
             <div>
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Active Registries</p>
-                <p class="text-3xl font-black text-slate-900 mt-1">{{ total_wishlists }}</p>
+                <p class="text-xs font-bold text-cocoa-500 uppercase tracking-wider">Active Registries</p>
+                <p class="text-3xl font-black text-cocoa-900 mt-1">{{ total_wishlists }}</p>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl">📋</div>
+            <div class="w-12 h-12 rounded-xl bg-blush-100 text-blush-700 flex items-center justify-center text-xl">📋</div>
         </div>
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div class="glass-card rounded-2xl p-6 shadow-sm flex items-center justify-between">
             <div>
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Items Wanted</p>
-                <p class="text-3xl font-black text-slate-900 mt-1">{{ total_items }}</p>
+                <p class="text-xs font-bold text-cocoa-500 uppercase tracking-wider">Total Items Wanted</p>
+                <p class="text-3xl font-black text-cocoa-900 mt-1">{{ total_items }}</p>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">🎁</div>
+            <div class="w-12 h-12 rounded-xl bg-blush-100 text-blush-700 flex items-center justify-center text-xl">🎁</div>
         </div>
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div class="glass-card rounded-2xl p-6 shadow-sm flex items-center justify-between">
             <div>
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Reserved or Funded</p>
-                <p class="text-3xl font-black text-emerald-600 mt-1">{{ total_reserved }}</p>
+                <p class="text-xs font-bold text-cocoa-500 uppercase tracking-wider">Reserved or Funded</p>
+                <p class="text-3xl font-black text-emerald-700 mt-1">{{ total_reserved }}</p>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">✨</div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center text-xl">✨</div>
         </div>
     </div>
 
@@ -46,63 +46,63 @@
     {% if wishlists %}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {% for wishlist in wishlists %}
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+        <div class="glass-card rounded-3xl shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
             <div>
                 {% if wishlist.cover_image %}
                 <img src="{{ wishlist.cover_image.url }}" alt="{{ wishlist.title }}" class="w-full h-36 object-cover">
                 {% else %}
-                <div class="w-full h-24 bg-gradient-to-r from-rose-100 to-pink-50 flex items-center px-6">
+                <div class="w-full h-24 bg-gradient-to-r from-blush-200/80 to-cocoa-100/80 flex items-center px-6">
                     <span class="text-3xl">🎀</span>
                 </div>
                 {% endif %}
 
                 <div class="p-6">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blush-100 text-blush-700">
                             {{ wishlist.get_occasion_display }}
                         </span>
                         {% if wishlist.privacy == 'passcode' %}
-                        <span class="text-xs font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded flex items-center gap-1">
-                            🔒 Passcode Protected
+                        <span class="text-xs font-medium text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-full flex items-center gap-1">
+                            🔒 Passcode
                         </span>
                         {% else %}
-                        <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
-                            🌐 Public
+                        <span class="text-xs font-medium text-cocoa-700 bg-white/80 px-2 py-0.5 rounded-full border border-cocoa-200">
+                            🔗 Private Link
                         </span>
                         {% endif %}
                     </div>
 
-                    <h3 class="text-xl font-bold text-slate-900">{{ wishlist.title }}</h3>
+                    <h3 class="text-xl font-bold text-cocoa-900">{{ wishlist.title }}</h3>
                     {% if wishlist.event_date %}
-                    <p class="text-xs text-slate-500 mt-1">Event date: {{ wishlist.event_date|date:"F j, Y" }}</p>
+                    <p class="text-xs text-cocoa-500 mt-1">Event date: {{ wishlist.event_date|date:"F j, Y" }}</p>
                     {% endif %}
 
-                    <div class="mt-4 flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-100">
+                    <div class="mt-4 flex items-center justify-between text-xs text-cocoa-700 pt-3 border-t border-cocoa-200/70">
                         <span>{{ wishlist.total_items_count }} items</span>
                         <span>{{ wishlist.fully_reserved_items_count }} reserved</span>
                     </div>
                 </div>
             </div>
 
-            <div class="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
-                <a href="{% url 'wishlists:manage_items' slug=wishlist.slug %}" class="font-bold text-slate-700 hover:text-rose-600">
+            <div class="p-4 bg-white/60 border-t border-cocoa-200/70 flex items-center justify-between text-xs">
+                <a href="{% url 'wishlists:manage_items' slug=wishlist.slug %}" class="font-bold text-cocoa-900 hover:text-blush-700">
                     Edit Items
                 </a>
-                <a href="{% url 'wishlists:share' slug=wishlist.slug %}" class="font-bold text-rose-600 hover:text-rose-700">
-                    Share & QR Code →
+                <a href="{% url 'wishlists:share' slug=wishlist.slug %}" class="font-bold text-blush-700 hover:underline">
+                    Share &amp; QR Code →
                 </a>
             </div>
         </div>
         {% endfor %}
     </div>
     {% else %}
-    <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
-        <div class="text-5xl mb-4">🎁</div>
-        <h3 class="text-xl font-bold text-slate-800">You haven't created any wishlists yet</h3>
-        <p class="text-sm text-slate-500 mt-1 max-w-sm mx-auto">Start by setting up a registry for your upcoming celebration or special day.</p>
+    <div class="glass-card rounded-3xl border-dashed p-12 text-center">
+        <div class="text-5xl mb-4">🎀</div>
+        <h3 class="text-xl font-bold text-cocoa-900">You haven't created any wishlists yet</h3>
+        <p class="text-sm text-cocoa-700 mt-1 max-w-sm mx-auto">Start by setting up a registry for your upcoming celebration or special day.</p>
         <div class="mt-6">
-            <a href="{% url 'wishlists:create' %}" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">
-                Create First Wishlist
+            <a href="{% url 'wishlists:create' %}" class="btn-blush inline-block px-6 py-2.5 rounded-xl text-sm">
+                Create First Wishlist »
             </a>
         </div>
     </div>

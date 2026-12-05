@@ -7,47 +7,53 @@
 
 {% block content %}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" x-data="{ reserveModal: false, activeItemId: null, activeItemTitle: '' }">
-    <!-- Header Banner -->
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-10">
+    <!-- Editorial Hero Header (Matching Reference Theme) -->
+    <div class="max-w-3xl mx-auto text-center mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-cocoa-900/75 mb-2">
+            {{ wishlist.get_occasion_display }}{% if wishlist.event_date %} • {{ wishlist.event_date|date:"F j, Y" }}{% endif %}
+        </p>
+
+        <h1 class="text-3xl sm:text-5xl font-black text-cocoa-900 tracking-tight leading-tight">
+            {{ wishlist.title }}
+        </h1>
+
+        {% if wishlist.description %}
+        <p class="mt-3 text-sm sm:text-base font-medium text-cocoa-900/90 max-w-xl mx-auto leading-relaxed">
+            "{{ wishlist.description }}"
+        </p>
+        {% endif %}
+
+        <!-- Creator Pill Badge ("By @...") + Progress Pill -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div class="glass-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full shadow-sm">
+                {% if wishlist.owner.profile.avatar %}
+                <img src="{{ wishlist.owner.profile.avatar.url }}" alt="{{ wishlist.owner.display_name }}" class="w-7 h-7 rounded-full object-cover border border-cocoa-200">
+                {% else %}
+                <span class="w-7 h-7 rounded-full bg-cocoa-900 text-blush-100 flex items-center justify-center text-xs font-bold">
+                    {{ wishlist.owner.display_name|slice:":1"|upper }}
+                </span>
+                {% endif %}
+                <span class="text-left leading-tight">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-cocoa-700">By</span>
+                    <span class="block text-xs font-bold text-cocoa-900">{{ wishlist.owner.display_name }}</span>
+                </span>
+            </div>
+
+            <div class="glass-pill inline-flex items-center gap-2 px-4 py-2 rounded-full shadow-sm text-xs">
+                <span class="font-bold text-cocoa-900">{{ wishlist.fully_reserved_items_count }} / {{ wishlist.total_items_count }}</span>
+                <span class="text-cocoa-700">items reserved</span>
+            </div>
+        </div>
+
         {% if wishlist.cover_image %}
-        <div class="h-48 sm:h-64 w-full overflow-hidden">
+        <div class="mt-6 rounded-3xl overflow-hidden shadow-md border border-cocoa-200 max-h-64">
             <img src="{{ wishlist.cover_image.url }}" alt="{{ wishlist.title }}" class="w-full h-full object-cover">
         </div>
         {% endif %}
-
-        <div class="p-6 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div>
-                <div class="flex items-center space-x-2 mb-2">
-                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">
-                        {{ wishlist.get_occasion_display }}
-                    </span>
-                    {% if wishlist.event_date %}
-                    <span class="text-xs text-slate-500 font-medium">
-                        • {{ wishlist.event_date|date:"F j, Y" }}
-                    </span>
-                    {% endif %}
-                </div>
-
-                <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">{{ wishlist.title }}</h1>
-                <p class="text-sm font-semibold text-slate-600 mt-1">Hosted by {{ wishlist.owner.display_name }}</p>
-
-                {% if wishlist.description %}
-                <p class="text-sm text-slate-600 mt-4 max-w-2xl leading-relaxed italic">
-                    "{{ wishlist.description }}"
-                </p>
-                {% endif %}
-            </div>
-
-            <div class="flex flex-col items-center p-4 bg-slate-50 rounded-2xl border border-slate-100 min-w-[200px] text-center">
-                <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Registry Progress</span>
-                <p class="text-2xl font-black text-slate-900 mt-1">{{ wishlist.fully_reserved_items_count }} / {{ wishlist.total_items_count }}</p>
-                <span class="text-[11px] text-slate-500">items reserved or funded</span>
-            </div>
-        </div>
     </div>
 
     <!-- Filter and Sort Controls (Powered by HTMX) -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 mb-8">
+    <div class="glass-card rounded-3xl shadow-sm p-4 sm:p-6 mb-8">
         <form hx-get="{% url 'gifts:public_wishlist' slug=wishlist.slug %}"
               hx-target="#guest-items-container"
               hx-trigger="change, keyup delay:300ms from:input"
@@ -55,7 +61,7 @@
 
             <!-- Category Filter -->
             <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Category</label>
+                <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Category</label>
                 <select name="category" class="input-field">
                     <option value="">All Categories</option>
                     {% for cat in available_categories %}
@@ -66,7 +72,7 @@
 
             <!-- Budget Filter -->
             <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Budget / Price</label>
+                <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Budget / Price</label>
                 <select name="budget" class="input-field">
                     <option value="">Any Budget</option>
                     <option value="under_25" {% if selected_budget == 'under_25' %}selected{% endif %}>Under $25</option>
@@ -78,7 +84,7 @@
 
             <!-- Priority Filter -->
             <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Priority</label>
+                <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Priority</label>
                 <select name="priority" class="input-field">
                     <option value="">All Priorities</option>
                     <option value="must_have" {% if selected_priority == 'must_have' %}selected{% endif %}>Must-Have ⭐</option>
@@ -88,7 +94,7 @@
 
             <!-- Sorting -->
             <div>
-                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Sort By</label>
+                <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Sort By</label>
                 <select name="sort" class="input-field">
                     <option value="priority" {% if selected_sort == 'priority' %}selected{% endif %}>Priority First</option>
                     <option value="price_asc" {% if selected_sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>

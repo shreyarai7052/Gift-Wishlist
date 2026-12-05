@@ -5,50 +5,50 @@
 {% block content %}
 <div class="max-w-4xl mx-auto px-4 py-10">
     <div class="mb-8 no-print">
-        <a href="{% url 'wishlists:manage_items' slug=wishlist.slug %}" class="text-xs font-semibold text-slate-500 hover:text-slate-800 mb-2 inline-block">
+        <a href="{% url 'wishlists:manage_items' slug=wishlist.slug %}" class="text-xs font-bold text-cocoa-900/75 hover:text-cocoa-900 mb-2 inline-block">
             ← Back to Item Editor
         </a>
-        <h1 class="text-3xl font-extrabold text-slate-900">Share Your Registry</h1>
-        <p class="text-sm text-slate-500 mt-1">Copy your unique link or print gorgeous QR cards for invitations.</p>
+        <h1 class="text-3xl font-black text-cocoa-900">Share Your Registry</h1>
+        <p class="text-sm text-cocoa-900/80 mt-1">Copy your unique link or print gorgeous QR cards for invitations.</p>
     </div>
 
     <!-- Quick Copy Link Bar -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-8 no-print">
-        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Direct Link for Guests</label>
+    <div class="glass-card rounded-3xl shadow-sm p-6 mb-8 no-print">
+        <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-2">Direct Link for Guests</label>
         <div class="flex flex-col sm:flex-row gap-3">
-            <input type="text" readonly value="{{ public_url }}" id="publicUrlInput" class="input-field bg-slate-50 font-mono text-sm text-slate-700">
-            <button onclick="copyToClipboard('{{ public_url }}', this)" class="px-6 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-sm transition whitespace-nowrap">
+            <input type="text" readonly value="{{ public_url }}" id="publicUrlInput" class="input-field font-mono text-sm">
+            <button onclick="copyToClipboard('{{ public_url }}', this)" class="btn-blush px-6 py-2.5 text-xs rounded-xl shadow-sm whitespace-nowrap">
                 Copy Link
             </button>
-            <a href="{% url 'gifts:public_wishlist' slug=wishlist.slug %}" target="_blank" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition text-center whitespace-nowrap">
+            <a href="{% url 'gifts:public_wishlist' slug=wishlist.slug %}" target="_blank" class="px-5 py-2.5 bg-white hover:bg-blush-50 border border-cocoa-200 text-cocoa-900 font-semibold text-xs rounded-xl transition text-center whitespace-nowrap">
                 Preview as Guest ↗
             </a>
         </div>
     </div>
 
     <!-- Printable Invitation Card Layout -->
-    <div class="print-card bg-white rounded-3xl border border-slate-200 shadow-lg p-8 sm:p-12 text-center max-w-xl mx-auto">
-        <div class="inline-block p-2 rounded-full bg-rose-50 text-rose-600 text-2xl mb-4">
+    <div class="print-card glass-card rounded-3xl shadow-lg p-8 sm:p-12 text-center max-w-xl mx-auto">
+        <div class="inline-block p-2.5 rounded-full bg-blush-100 text-blush-700 text-2xl mb-4">
             💌
         </div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-rose-600">Gift Registry & Wishlist</p>
-        <h2 class="text-3xl font-black text-slate-900 mt-1 mb-2">{{ wishlist.title }}</h2>
-        <p class="text-sm text-slate-500">By {{ wishlist.owner.display_name }}</p>
+        <p class="text-xs font-bold uppercase tracking-widest text-blush-700">Gift Registry &amp; Wishlist</p>
+        <h2 class="text-3xl font-black text-cocoa-900 mt-1 mb-2">{{ wishlist.title }}</h2>
+        <p class="text-sm font-semibold text-cocoa-700">By {{ wishlist.owner.display_name }}</p>
 
         {% if wishlist.event_date %}
-        <p class="text-xs font-medium text-slate-600 mt-2">Celebration Date: {{ wishlist.event_date|date:"F j, Y" }}</p>
+        <p class="text-xs font-medium text-cocoa-700 mt-2">Celebration Date: {{ wishlist.event_date|date:"F j, Y" }}</p>
         {% endif %}
 
         {% if wishlist.description %}
-        <p class="text-xs text-slate-600 italic mt-3 max-w-md mx-auto">"{{ wishlist.description }}"</p>
+        <p class="text-xs text-cocoa-700 italic mt-3 max-w-md mx-auto">"{{ wishlist.description }}"</p>
         {% endif %}
 
         <!-- QR Code Display -->
         <div class="my-8 flex flex-col items-center justify-center">
-            <div class="p-4 bg-white rounded-2xl border-2 border-dashed border-rose-200 shadow-sm inline-block">
+            <div class="p-4 bg-white rounded-2xl border-2 border-dashed border-[#F3BFB2] shadow-sm inline-block">
                 <img src="{% url 'wishlists:qr_png' slug=wishlist.slug %}" alt="QR Code" class="w-48 h-48 rounded-lg">
             </div>
-            <p class="text-xs text-slate-400 mt-3">Scan with any smartphone camera</p>
+            <p class="text-xs text-cocoa-500 mt-3">Scan with any smartphone camera</p>
         </div>
 
         {% if wishlist.privacy == 'passcode' %}
@@ -57,17 +57,17 @@
         </div>
         {% endif %}
 
-        <p class="text-xs font-mono text-slate-500">{{ public_url }}</p>
+        <p class="text-xs font-mono text-cocoa-700">{{ public_url }}</p>
 
         <!-- Print & Download Actions -->
-        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3 no-print">
-            <button onclick="window.print()" class="px-5 py-2.5 bg-slate-900 hover:bg-black text-white font-bold text-xs rounded-xl shadow transition flex items-center gap-1.5">
+        <div class="mt-8 pt-6 border-t border-cocoa-200 flex flex-wrap items-center justify-center gap-3 no-print">
+            <button onclick="window.print()" class="btn-cocoa px-5 py-2.5 text-xs rounded-xl shadow transition flex items-center gap-1.5">
                 <span>🖨️</span> Print Card
             </button>
-            <a href="{% url 'wishlists:qr_png' slug=wishlist.slug %}" class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs rounded-xl transition">
+            <a href="{% url 'wishlists:qr_png' slug=wishlist.slug %}" class="px-4 py-2.5 bg-white border border-cocoa-200 hover:bg-blush-50 text-cocoa-900 font-semibold text-xs rounded-xl transition">
                 Download PNG
             </a>
-            <a href="{% url 'wishlists:qr_svg' slug=wishlist.slug %}" class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs rounded-xl transition">
+            <a href="{% url 'wishlists:qr_svg' slug=wishlist.slug %}" class="px-4 py-2.5 bg-white border border-cocoa-200 hover:bg-blush-50 text-cocoa-900 font-semibold text-xs rounded-xl transition">
                 Download SVG (Vector)
             </a>
         </div>

@@ -1,53 +1,109 @@
-/* Custom styling for inputs, badges and print media */
+/* Coquette / Warm Blush-Cocoa Aesthetic Theme */
+body.coquette-theme {
+    background-color: #DFD2C8;
+    background-image:
+        linear-gradient(rgba(165, 146, 134, 0.34), rgba(165, 146, 134, 0.42)),
+        url('/static/images/aesthetic-bg.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #4A2C1D;
+}
+
+.glass-card {
+    background-color: rgba(253, 248, 244, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(231, 216, 206, 0.9);
+}
+
+.glass-pill {
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.btn-blush {
+    background-color: #FFDAD0;
+    color: #A84A3A;
+    border: 1px solid #F3BFB2;
+    font-weight: 700;
+    transition: all 0.18s ease;
+}
+.btn-blush:hover {
+    background-color: #FFCCBE;
+    color: #8C3729;
+    box-shadow: 0 4px 14px rgba(168, 74, 58, 0.16);
+}
+
+.btn-cocoa {
+    background-color: #5C3A28;
+    color: #FFF9F5;
+    font-weight: 700;
+    transition: all 0.18s ease;
+}
+.btn-cocoa:hover {
+    background-color: #43281B;
+}
+
+/* Form inputs */
 .input-field {
     width: 100%;
-    padding: 0.65rem 0.85rem;
-    border-radius: 0.5rem;
-    border: 1px solid #cbd5e1;
+    padding: 0.68rem 0.9rem;
+    border-radius: 0.65rem;
+    border: 1px solid #DFCCC1;
     background-color: #ffffff;
+    color: #4A2C1D;
     font-size: 0.875rem;
     line-height: 1.25rem;
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
+.input-field::placeholder {
+    color: #A98E80;
+}
 .input-field:focus {
     outline: none;
-    border-color: #f43f5e;
-    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.15);
+    border-color: #D48573;
+    box-shadow: 0 0 0 3px rgba(255, 218, 208, 0.65);
 }
 .file-input-field {
     width: 100%;
     font-size: 0.875rem;
-    color: #475569;
+    color: #6B4A39;
 }
 .file-input-field::file-selector-button {
     margin-right: 0.75rem;
     padding: 0.5rem 1rem;
-    border-radius: 0.375rem;
-    border: 0;
+    border-radius: 0.5rem;
+    border: 1px solid #F3BFB2;
     font-size: 0.875rem;
-    font-weight: 500;
-    background-color: #ffe4e6;
-    color: #e11d48;
+    font-weight: 600;
+    background-color: #FFDAD0;
+    color: #A84A3A;
     cursor: pointer;
     transition: background-color 0.15s ease;
 }
 .file-input-field::file-selector-button:hover {
-    background-color: #fecdd3;
+    background-color: #FFCCBE;
 }
 
 /* Print styles for invitation cards and QR code downloads */
 @media print {
-    header, footer, .no-print, button, .btn {
+    header, nav, footer, .no-print, button, .btn {
         display: none !important;
     }
-    body {
+    body, body.coquette-theme {
         background: white !important;
+        background-image: none !important;
         color: black !important;
         font-family: serif;
     }
     .print-card {
-        border: 2px solid #e2e8f0 !important;
+        border: 2px solid #e7d8ce !important;
         box-shadow: none !important;
+        background: white !important;
         page-break-inside: avoid;
         margin: 2rem auto !important;
         width: 100% !important;

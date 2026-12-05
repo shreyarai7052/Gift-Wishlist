@@ -5,44 +5,44 @@
 {% block content %}
 <div class="max-w-4xl mx-auto px-4 py-12">
     <div class="mb-8">
-        <h1 class="text-3xl font-extrabold text-slate-900">Profile & Settings</h1>
-        <p class="text-sm text-slate-500 mt-1">Manage your public bio, couple names, and account preferences.</p>
+        <h1 class="text-3xl font-black text-cocoa-900">Profile &amp; Settings</h1>
+        <p class="text-sm text-cocoa-900/80 mt-1">Manage your public bio, couple names, and account preferences.</p>
     </div>
 
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+    <div class="glass-card rounded-3xl shadow-md p-8">
         <form method="post" enctype="multipart/form-data" class="space-y-6">
             {% csrf_token %}
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Your Name</label>
+                    <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Your Name</label>
                     {{ form.primary_name }}
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Partner's Name (Optional)</label>
+                    <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Partner's Name (Optional)</label>
                     {{ form.partner_name }}
                 </div>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Welcome Message / Bio</label>
+                <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Welcome Message / Bio</label>
                 {{ form.bio }}
-                <p class="text-xs text-slate-400 mt-1">Guests will see this message at the top of your registries.</p>
+                <p class="text-xs text-cocoa-500 mt-1">Guests will see this message at the top of your registries.</p>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Profile Photo / Couple Picture</label>
+                <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Profile Photo / Couple Picture</label>
                 {% if user.profile.avatar %}
                 <div class="flex items-center space-x-4 mb-3">
-                    <img src="{{ user.profile.avatar.url }}" class="w-14 h-14 rounded-full object-cover border border-slate-200">
-                    <span class="text-xs text-slate-500">Current photo</span>
+                    <img src="{{ user.profile.avatar.url }}" class="w-14 h-14 rounded-full object-cover border border-cocoa-200">
+                    <span class="text-xs text-cocoa-700">Current photo</span>
                 </div>
                 {% endif %}
                 {{ form.avatar }}
             </div>
 
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-end">
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition">
+            <div class="pt-4 border-t border-cocoa-200 flex items-center justify-end">
+                <button type="submit" class="btn-blush px-6 py-2.5 rounded-xl text-sm">
                     Save Changes
                 </button>
             </div>
@@ -50,16 +50,16 @@
     </div>
 
     <!-- Danger Zone / Account Deletion -->
-    <div class="mt-12 bg-rose-50/50 rounded-2xl border border-rose-200 p-8">
+    <div class="mt-10 glass-card rounded-3xl border-rose-300/80 p-8">
         <h3 class="text-lg font-bold text-rose-900">Danger Zone</h3>
-        <p class="text-sm text-rose-700 mt-1">
+        <p class="text-sm text-rose-800 mt-1">
             Permanently delete your account, wishlists, and item data. This action cannot be undone.
         </p>
 
         <form method="post" action="{% url 'accounts:delete_account' %}" class="mt-4"
               onsubmit="return confirm('Are you absolutely certain you want to delete your account? All wishlists and data will be permanently destroyed.');">
             {% csrf_token %}
-            <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-lg transition">
+            <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl transition">
                 Permanently Delete Account
             </button>
         </form>
