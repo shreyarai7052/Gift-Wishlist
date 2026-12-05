@@ -137,7 +137,10 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-CLOUDINARY_URL = env('CLOUDINARY_URL', default='')
+CLOUDINARY_URL = env(
+    'CLOUDINARY_URL',
+    default='cloudinary://977132237213517:TtRMeBQUQ_y_EurNYWSyEyMWr7g@gt2outvx'
+)
 if CLOUDINARY_URL:
     from urllib.parse import urlparse
     _parsed_cloudinary = urlparse(CLOUDINARY_URL)
