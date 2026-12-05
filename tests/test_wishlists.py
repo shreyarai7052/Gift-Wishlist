@@ -45,3 +45,34 @@ def test_add_and_delete_item(client, test_user, sample_wishlist):
     del_resp = client.post(reverse('wishlists:delete_item', kwargs={'slug': sample_wishlist.slug, 'item_id': item.id}))
     assert del_resp.status_code in [200, 302]
     assert not sample_wishlist.items.filter(id=item.id).exists()
+
+
+@pytest.mark.django_db
+def test_item_image_upload_validation_and_resize(client, test_user, sample_wishlist, settings, tmp_path):
+    import io
+    from PIL import Image
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    settings.STORAGES = {
+        'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+        'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage'},
+    }
+    settings.MEDIA_ROOT = str(tmp_path)
+
+    buf = io.BytesIO()
+    Image.new('RGB', (1200, 1000), (255, 218, 208)).save(buf, format='PNG')
+    upload = SimpleUploadedFile('gift_ref.png', buf.getvalue(), content_type='image/png')
+
+    client.force_login(test_user)
+    resp = client.post(reverse('wishlists:add_item', kwargs={'slug': sample_wishlist.slug}), {
+        'title': 'Blush Designer Tote',
+        'approximate_price': '150.00',
+        'quantity_wanted': 1,
+        'priority': 'must_have',
+        'image': upload,
+    })
+    assert resp.status_code in [200, 302]
+    item = sample_wishlist.items.get(title='Blush Designer Tote')
+    assert item.display_image is not None
+    with Image.open(item.image.path) as saved_img:
+        assert max(saved_img.size) <= 800

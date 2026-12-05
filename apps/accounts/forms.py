@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from apps.core.utils import validate_and_resize_image
 from .models import Profile
 
 User = get_user_model()
@@ -46,5 +47,11 @@ class ProfileForm(forms.ModelForm):
             'primary_name': forms.TextInput(attrs={'class': 'input-field', 'placeholder': 'e.g. Alex'}),
             'partner_name': forms.TextInput(attrs={'class': 'input-field', 'placeholder': 'e.g. Taylor'}),
             'bio': forms.Textarea(attrs={'class': 'input-field', 'rows': 3, 'placeholder': 'Tell guests a little about you...'}),
-            'avatar': forms.FileInput(attrs={'class': 'file-input-field'}),
+            'avatar': forms.FileInput(attrs={'class': 'file-input-field', 'accept': 'image/*'}),
         }
+
+    def clean_avatar(self):
+        avatar = self.cleaned_data.get('avatar')
+        if avatar and hasattr(avatar, 'read'):
+            return validate_and_resize_image(avatar, max_dimension=400)
+        return avatar

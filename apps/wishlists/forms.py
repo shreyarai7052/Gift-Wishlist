@@ -1,4 +1,5 @@
 from django import forms
+from apps.core.utils import validate_and_resize_image
 from .models import Wishlist, Item, Category
 
 class WishlistForm(forms.ModelForm):
@@ -40,6 +41,12 @@ class WishlistForm(forms.ModelForm):
                 raise forms.ValidationError("This custom link slug is already taken. Please choose another.")
         return slug
 
+    def clean_cover_image(self):
+        cover_image = self.cleaned_data.get('cover_image')
+        if cover_image and hasattr(cover_image, 'read'):
+            return validate_and_resize_image(cover_image, max_dimension=1200)
+        return cover_image
+
     def save(self, commit=True):
         instance = super().save(commit=False)
         passcode = self.cleaned_data.get('passcode')
@@ -68,7 +75,13 @@ class ItemForm(forms.ModelForm):
             'approximate_price': forms.NumberInput(attrs={'class': 'input-field', 'step': '0.01', 'placeholder': '299.99'}),
             'quantity_wanted': forms.NumberInput(attrs={'class': 'input-field', 'min': '1', 'value': '1'}),
             'priority': forms.Select(attrs={'class': 'input-field'}),
-            'image': forms.FileInput(attrs={'class': 'file-input-field'}),
+            'image': forms.FileInput(attrs={'class': 'file-input-field', 'accept': 'image/*'}),
             'image_url': forms.URLInput(attrs={'class': 'input-field', 'placeholder': 'Or paste image URL (e.g. https://...)'}),
             'allow_partial_contributions': forms.CheckboxInput(attrs={'class': 'form-checkbox h-4 w-4 text-rose-600 rounded border-slate-300 focus:ring-rose-500'}),
         }
+
+    def clean_image(self):
+        image = self.cleaned_data.get('image')
+        if image and hasattr(image, 'read'):
+            return validate_and_resize_image(image, max_dimension=800)
+        return image

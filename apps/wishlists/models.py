@@ -180,11 +180,16 @@ class Item(models.Model):
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
-        if self.image and os.path.exists(self.image.path):
+        if self.image:
             try:
-                img = Image.open(self.image.path)
-                if img.height > 800 or img.width > 800:
-                    img.thumbnail((800, 800))
-                    img.save(self.image.path)
-            except Exception:
-                pass
+                image_path = self.image.path
+            except NotImplementedError:
+                image_path = None
+            if image_path and os.path.exists(image_path):
+                try:
+                    img = Image.open(image_path)
+                    if img.height > 800 or img.width > 800:
+                        img.thumbnail((800, 800))
+                        img.save(image_path)
+                except Exception:
+                    pass

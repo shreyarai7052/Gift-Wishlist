@@ -74,13 +74,17 @@ class Profile(models.Model):
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
-        # Resize avatar thumbnail if uploaded
-        if self.avatar and os.path.exists(self.avatar.path):
+        # Resize local avatar thumbnail if stored on local filesystem (remote storages like Cloudinary resize via upload/CDN)
+        if self.avatar:
             try:
-                img = Image.open(self.avatar.path)
-                if img.height > 400 or img.width > 400:
-                    output_size = (400, 400)
-                    img.thumbnail(output_size)
-                    img.save(self.avatar.path)
-            except Exception:
-                pass
+                avatar_path = self.avatar.path
+            except NotImplementedError:
+                avatar_path = None
+            if avatar_path and os.path.exists(avatar_path):
+                try:
+                    img = Image.open(avatar_path)
+                    if img.height > 400 or img.width > 400:
+                        img.thumbnail((400, 400))
+                        img.save(avatar_path)
+                except Exception:
+                    pass

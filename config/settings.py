@@ -129,16 +129,53 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# Static files (CSS, JavaScript, Images)
+# Static & Media files (Django 5 STORAGES + Cloudinary media when configured)
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [BASE_DIR / 'static']
-# Use WhiteNoise without strict manifest requirements to prevent 500 error on serverless
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 
-# Media files
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+CLOUDINARY_URL = env('CLOUDINARY_URL', default='')
+if CLOUDINARY_URL:
+    from urllib.parse import urlparse
+    _parsed_cloudinary = urlparse(CLOUDINARY_URL)
+    CLOUDINARY_STORAGE = {
+        'CLOUD_NAME': _parsed_cloudinary.hostname or '',
+        'API_KEY': _parsed_cloudinary.username or '',
+        'API_SECRET': _parsed_cloudinary.password or '',
+        'PREFIX': '',
+    }
+else:
+    CLOUDINARY_STORAGE = {
+        'CLOUD_NAME': env('CLOUDINARY_CLOUD_NAME', default=''),
+        'API_KEY': env('CLOUDINARY_API_KEY', default=''),
+        'API_SECRET': env('CLOUDINARY_API_SECRET', default=''),
+        'PREFIX': '',
+    }
+
+USE_CLOUDINARY = all([
+    CLOUDINARY_STORAGE.get('CLOUD_NAME'),
+    CLOUDINARY_STORAGE.get('API_KEY'),
+    CLOUDINARY_STORAGE.get('API_SECRET'),
+])
+
+if USE_CLOUDINARY:
+    INSTALLED_APPS += ['cloudinary_storage', 'cloudinary']
+
+STORAGES = {
+    'default': {
+        'BACKEND': (
+            'cloudinary_storage.storage.MediaCloudinaryStorage'
+            if USE_CLOUDINARY
+            else 'django.core.files.storage.FileSystemStorage'
+        ),
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage',
+    },
+}
 
 # File upload limits
 MAX_UPLOAD_SIZE = 5 * 1024 * 1024  # 5MB
