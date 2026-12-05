@@ -60,6 +60,8 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 CSRF_TRUSTED_ORIGINS = [
     'https://*.vercel.app',
     'https://wishlistss.vercel.app',
+    'https://wishkro.in',
+    'https://www.wishkro.in',
 ]
 
 ROOT_URLCONF = 'config.urls'
