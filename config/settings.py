@@ -86,31 +86,37 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
-# In Vercel serverless environment, filesystem is read-only except /tmp
-import sys
+# In Vercel / serverless environments, root filesystem is read-only except /tmp
 import shutil
 
 DB_FILE = BASE_DIR / 'db.sqlite3'
-if 'VERCEL' in os.environ:
-    TMP_DB = Path('/tmp/db.sqlite3')
-    if not TMP_DB.exists() and DB_FILE.exists():
-        try:
-            shutil.copyfile(DB_FILE, TMP_DB)
-        except Exception:
-            pass
-    DEFAULT_DB_URL = f"sqlite:///{TMP_DB}"
-else:
-    DEFAULT_DB_URL = f"sqlite:///{DB_FILE}"
+IS_READONLY_FS = (
+    ('VERCEL' in os.environ)
+    or ('VERCEL_ENV' in os.environ)
+    or ('AWS_LAMBDA_FUNCTION_NAME' in os.environ)
+    or (not os.access(BASE_DIR, os.W_OK))
+)
 
 DATABASES = {
-    'default': env.db('DATABASE_URL', default=DEFAULT_DB_URL)
+    'default': env.db('DATABASE_URL', default=f"sqlite:///{DB_FILE}")
 }
 
 if 'sqlite' in DATABASES['default'].get('ENGINE', ''):
     DATABASES['default'].setdefault('OPTIONS', {})['timeout'] = 20
-
-if 'VERCEL' in os.environ and 'sqlite' in DATABASES['default'].get('ENGINE', ''):
-    SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+    if IS_READONLY_FS:
+        TMP_DB = Path('/tmp/db.sqlite3')
+        if not TMP_DB.exists() and DB_FILE.exists():
+            try:
+                shutil.copyfile(DB_FILE, TMP_DB)
+            except Exception:
+                pass
+        if TMP_DB.exists():
+            try:
+                os.chmod(TMP_DB, 0o666)
+            except Exception:
+                pass
+        DATABASES['default']['NAME'] = str(TMP_DB)
+        SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 
 # Custom User Model
 AUTH_USER_MODEL = 'accounts.User'
