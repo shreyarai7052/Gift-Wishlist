@@ -1,3 +1,5 @@
+from django.http import HttpResponse
+from django.views import View
 from django.views.generic import TemplateView
 from apps.wishlists.models import Wishlist, Item
 
@@ -15,3 +17,11 @@ class PrivacyPolicyView(TemplateView):
 
 class TermsView(TemplateView):
     template_name = 'core/terms.html'
+
+
+class GoogleSiteVerificationView(View):
+    def get(self, request):
+        return HttpResponse(
+            'google-site-verification: googlecf71a4831f6f190d.html',
+            content_type='text/html'
+        )
