@@ -1,13 +1,66 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ SITE_NAME }} - Shop Through My Wishlist{% endblock %}
+{% block title %}{{ SITE_NAME }} - Private Wishlist & Gift Registry for Birthdays, Weddings & Celebrations{% endblock %}
+{% block meta_description %}Create private wishlists and gift registries for birthdays, weddings, baby showers, and special moments. Share a private link or QR code and prevent duplicate gifts.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ SITE_NAME }}",
+  "url": "{{ request.scheme }}://{{ request.get_host }}/",
+  "description": "Private wishlist and gift registry platform for birthdays, weddings, baby showers, and special occasions with duplicate-gift prevention."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do guests need an account to reserve a gift?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No! Guests simply open your shared link or scan your QR code, pick a gift, and reserve it without creating an account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who can see my wishlist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only people you share your unique link or QR code with. Wishlists are never listed in public search directories, and you can also protect any list with a secret passcode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does duplicate-gift prevention work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reservations lock item quantities atomically in the database so two guests can never reserve the same final unit at the same time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can friends contribute together for expensive gifts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Enable Group Gifting on any item so multiple friends and family members can contribute partial amounts toward the full gift price."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
-<!-- Hero Section (Dreamy Coquette Editorial Style) -->
-<section class="py-20 lg:py-28">
+<!-- Section 1: Hero -->
+<section id="hero" class="py-16 lg:py-24">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
         <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-cocoa-900/80 mb-3">
-            Gift Registry &amp; Wishlist
+            Gift Registry &amp; Wishlist Platform
         </p>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-cocoa-900 tracking-tight leading-tight">
             shop through my wishlist for fun
@@ -37,7 +90,6 @@
             {% endif %}
         </div>
 
-        <!-- Creator-style pill badge -->
         <div class="mt-8 flex justify-center">
             <a href="#how-it-works" class="glass-pill inline-flex items-center gap-3 px-4 py-2 rounded-full shadow-sm hover:bg-white/85 transition">
                 <span class="w-8 h-8 rounded-full bg-cocoa-900 text-blush-100 flex items-center justify-center text-sm font-bold">🎀</span>
@@ -50,11 +102,56 @@
     </div>
 </section>
 
-<!-- How It Works Section -->
-<section id="how-it-works" class="py-12">
+<!-- Section 2: Occasions We Celebrate -->
+<section id="occasions" class="py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <p class="text-xs font-bold uppercase tracking-widest text-cocoa-900/75 mb-1">Every Milestone</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-cocoa-900">Made for Every Celebration</h2>
+            <p class="mt-2 text-sm text-cocoa-900/80">Create separate registries per occasion with personalized greetings and countdowns.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="glass-card rounded-2xl p-5 text-center shadow-sm">
+                <div class="text-2xl mb-2">🎂</div>
+                <h3 class="text-sm font-bold text-cocoa-900">Birthdays</h3>
+                <p class="text-[11px] text-cocoa-700 mt-0.5">Milestone &amp; yearly wishes</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5 text-center shadow-sm">
+                <div class="text-2xl mb-2">💍</div>
+                <h3 class="text-sm font-bold text-cocoa-900">Weddings</h3>
+                <p class="text-[11px] text-cocoa-700 mt-0.5">Couple registries &amp; home</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5 text-center shadow-sm">
+                <div class="text-2xl mb-2">🍼</div>
+                <h3 class="text-sm font-bold text-cocoa-900">Baby Showers</h3>
+                <p class="text-[11px] text-cocoa-700 mt-0.5">Nursery &amp; care essentials</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5 text-center shadow-sm">
+                <div class="text-2xl mb-2">🏡</div>
+                <h3 class="text-sm font-bold text-cocoa-900">Housewarming</h3>
+                <p class="text-[11px] text-cocoa-700 mt-0.5">Kitchen &amp; cozy decor</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5 text-center shadow-sm">
+                <div class="text-2xl mb-2">🥂</div>
+                <h3 class="text-sm font-bold text-cocoa-900">Anniversaries</h3>
+                <p class="text-[11px] text-cocoa-700 mt-0.5">Experiences &amp; keepsakes</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5 text-center shadow-sm">
+                <div class="text-2xl mb-2">🎓</div>
+                <h3 class="text-sm font-bold text-cocoa-900">Graduations</h3>
+                <p class="text-[11px] text-cocoa-700 mt-0.5">Tech, travel &amp; next steps</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: How It Works -->
+<section id="how-it-works" class="py-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="glass-card rounded-3xl p-8 sm:p-12 shadow-md">
             <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-xs font-bold uppercase tracking-widest text-blush-700 mb-1">Simple Flow</p>
                 <h2 class="text-2xl sm:text-3xl font-black text-cocoa-900">How GiftWish Works</h2>
                 <p class="mt-2 text-sm text-cocoa-700">Three effortless steps for you and your guests.</p>
             </div>
@@ -66,7 +163,7 @@
                     </div>
                     <h3 class="text-lg font-bold text-cocoa-900 mb-2">Curate Your List</h3>
                     <p class="text-xs sm:text-sm text-cocoa-700 leading-relaxed">
-                        Add gifts from any store with links, prices, photos, and priorities. Enable group gifting for big-ticket dreams.
+                        Add gifts from any store with links, prices, reference photos, and priorities. Enable group gifting for big-ticket dreams.
                     </p>
                 </div>
 
@@ -80,7 +177,7 @@
                     </p>
                 </div>
 
-                <div class="bg-white/75 rounded-2xl p-7 border border-cocoa-200 flex flex-col items-center text-center">
+                <div class="bg-white/75 rounded-2xl p-7 border border-cocoa-200 flex items-center flex-col text-center">
                     <div class="w-12 h-12 rounded-2xl bg-blush-200 text-blush-700 border border-[#F3BFB2] flex items-center justify-center text-xl font-black mb-5">
                         3
                     </div>
@@ -94,29 +191,72 @@
     </div>
 </section>
 
-<!-- Key Features Grid -->
-<section class="py-10">
+<!-- Section 4: Key Features -->
+<section id="features" class="py-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <p class="text-xs font-bold uppercase tracking-widest text-cocoa-900/75 mb-1">Why Hosts Love It</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-cocoa-900">Built for Thoughtful Gifting</h2>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div class="glass-card p-6 rounded-2xl shadow-sm">
                 <div class="text-2xl mb-2.5">🔒</div>
-                <h4 class="font-bold text-cocoa-900 mb-1">Atomic Locking</h4>
+                <h3 class="font-bold text-cocoa-900 mb-1">Atomic Locking</h3>
                 <p class="text-xs text-cocoa-700">Database locks guarantee two guests never reserve the same final item.</p>
             </div>
             <div class="glass-card p-6 rounded-2xl shadow-sm">
                 <div class="text-2xl mb-2.5">💗</div>
-                <h4 class="font-bold text-cocoa-900 mb-1">Group Gifting</h4>
+                <h3 class="font-bold text-cocoa-900 mb-1">Group Gifting</h3>
                 <p class="text-xs text-cocoa-700">Friends can pool funds together toward luxury bags, tech, or travel.</p>
             </div>
             <div class="glass-card p-6 rounded-2xl shadow-sm">
                 <div class="text-2xl mb-2.5">💌</div>
-                <h4 class="font-bold text-cocoa-900 mb-1">Printable QR Cards</h4>
+                <h3 class="font-bold text-cocoa-900 mb-1">Printable QR Cards</h3>
                 <p class="text-xs text-cocoa-700">Download PNG or SVG QR codes styled for physical invitations.</p>
             </div>
             <div class="glass-card p-6 rounded-2xl shadow-sm">
                 <div class="text-2xl mb-2.5">🤫</div>
-                <h4 class="font-bold text-cocoa-900 mb-1">Surprise Mode</h4>
+                <h3 class="font-bold text-cocoa-900 mb-1">Surprise Mode</h3>
                 <p class="text-xs text-cocoa-700">Hide who bought what until your celebration day.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 5: FAQ -->
+<section id="faq" class="py-10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-3xl p-8 sm:p-10 shadow-md">
+            <div class="text-center mb-8">
+                <p class="text-xs font-bold uppercase tracking-widest text-blush-700 mb-1">Questions</p>
+                <h2 class="text-2xl sm:text-3xl font-black text-cocoa-900">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white/75 rounded-2xl p-5 border border-cocoa-200">
+                    <h3 class="text-sm font-bold text-cocoa-900">Do my guests need to create an account?</h3>
+                    <p class="text-xs sm:text-sm text-cocoa-700 mt-1">
+                        No. Guests can open your shared link or scan your QR code, filter gifts by budget or priority, and reserve or contribute immediately without signing up.
+                    </p>
+                </div>
+                <div class="bg-white/75 rounded-2xl p-5 border border-cocoa-200">
+                    <h3 class="text-sm font-bold text-cocoa-900">Are my wishlists visible to strangers or other users?</h3>
+                    <p class="text-xs sm:text-sm text-cocoa-700 mt-1">
+                        Never. Wishlists are unlisted and excluded from search engine indexing. Only people with your direct link (and optional passcode) can view your items.
+                    </p>
+                </div>
+                <div class="bg-white/75 rounded-2xl p-5 border border-cocoa-200">
+                    <h3 class="text-sm font-bold text-cocoa-900">Can I upload my own reference photos for gifts?</h3>
+                    <p class="text-xs sm:text-sm text-cocoa-700 mt-1">
+                        Yes! You can upload product reference images directly from your device or paste an image link, and share store URLs so guests know the exact shade, size, or model you want.
+                    </p>
+                </div>
+                <div class="bg-white/75 rounded-2xl p-5 border border-cocoa-200">
+                    <h3 class="text-sm font-bold text-cocoa-900">What if a guest needs to cancel a reservation?</h3>
+                    <p class="text-xs sm:text-sm text-cocoa-700 mt-1">
+                        Every reservation generates a private management link so the guest can mark the gift as purchased or cancel it anytime, freeing the item back up automatically.
+                    </p>
+                </div>
             </div>
         </div>
     </div>

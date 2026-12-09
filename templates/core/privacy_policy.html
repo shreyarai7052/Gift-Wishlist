@@ -1,28 +1,45 @@
 {% extends 'base.html' %}
 
 {% block title %}Privacy Policy - {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Learn how {{ SITE_NAME }} protects your privacy, keeps wishlists unlisted, and secures your account, guest notes, and uploaded images.{% endblock %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto px-4 py-16">
-    <div class="glass-card rounded-3xl shadow-md p-8 sm:p-12 max-w-none">
-        <h1 class="text-3xl font-black text-cocoa-900 mb-6">Privacy Policy</h1>
-        <p class="text-cocoa-500 text-sm">Last updated: December 2026</p>
+<div class="max-w-4xl mx-auto px-4 py-14">
+    <div class="glass-card rounded-3xl shadow-md p-8 sm:p-12 space-y-6">
+        <div class="border-b border-cocoa-200 pb-6">
+            <p class="text-xs font-bold uppercase tracking-widest text-blush-700 mb-1">Your Privacy Matters</p>
+            <h1 class="text-3xl sm:text-4xl font-black text-cocoa-900">Privacy Policy</h1>
+            <p class="text-xs text-cocoa-500 mt-2">Last updated: December 9, 2026 • Applicable to wishkro.in &amp; {{ SITE_NAME }}</p>
+        </div>
 
-        <h3 class="text-lg font-bold text-cocoa-900 mt-6">1. Respecting Your Privacy</h3>
-        <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
-            At {{ SITE_NAME }}, your privacy is paramount. We believe gift registries should be joyous, stress-free, and private. Wishlists are never listed in public directories — only people you share your link or QR code with can view them.
-        </p>
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">1. Respecting Your Privacy</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
+                At {{ SITE_NAME }}, your privacy is paramount. Wishlists are unlisted and never displayed in public directories or search engine indexes — only people you share your unique link or QR code with can access them. We never sell, rent, or trade your personal data.
+            </p>
+        </section>
 
-        <h3 class="text-lg font-bold text-cocoa-900 mt-6">2. Information We Collect</h3>
-        <ul class="list-disc pl-5 text-sm text-cocoa-700 space-y-2 mt-2">
-            <li><strong>Owners:</strong> Email address, password hash (or Google sign-in), display names, profile avatars, and created wishlists.</li>
-            <li><strong>Guests:</strong> Name, optional message, and optional email address provided strictly to issue reservation management links. Guest emails are never published publicly.</li>
-        </ul>
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">2. Information We Collect</h2>
+            <ul class="list-disc pl-5 text-sm text-cocoa-700 space-y-2 mt-2">
+                <li><strong>Wishlist Owners:</strong> Email address, authentication credentials (or Google Sign-In profile via Firebase Authentication), display/couple names, bio, uploaded reference images (stored on Cloudinary), and wishlist items.</li>
+                <li><strong>Guests:</strong> Display name, optional celebration note, and optional email address provided solely to issue private reservation management links. Guest emails are never displayed publicly.</li>
+            </ul>
+        </section>
 
-        <h3 class="text-lg font-bold text-cocoa-900 mt-6">3. Data Deletion &amp; Ownership</h3>
-        <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
-            You own your data. Account owners can permanently delete their account and all attached registries and items at any time through their Account Settings. Guests can cancel their reservations at any time via their secret management link.
-        </p>
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">3. Cookies &amp; Session Storage</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
+                We use essential cookies strictly for CSRF security protection, authenticated owner sessions, and remembering unlocked passcode-protected wishlists for guests.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">4. Data Deletion &amp; Ownership</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
+                You own your data. Account owners can permanently delete their account and all attached registries and items at any time from Account Settings. Guests can cancel their reservations anytime via their secret management link.
+            </p>
+        </section>
     </div>
 </div>
 {% endblock %}

@@ -1,14 +1,88 @@
 {% extends 'base.html' %}
 
-{% block title %}Terms of Service - {{ SITE_NAME }}{% endblock %}
+{% block title %}Terms &amp; Conditions - {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Read the Terms and Conditions for using {{ SITE_NAME }} — private wishlist and gift registry creation, guest reservations, uploaded media, and user responsibilities.{% endblock %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto px-4 py-16">
-    <div class="glass-card rounded-3xl shadow-md p-8 sm:p-12">
-        <h1 class="text-3xl font-black text-cocoa-900 mb-6">Terms of Service</h1>
-        <p class="text-sm text-cocoa-700 leading-relaxed">
-            By creating or using registries on {{ SITE_NAME }}, you agree to respect community guidelines, provide accurate items, and avoid spam or prohibited content. All services are provided to facilitate meaningful gift giving between loved ones.
-        </p>
+<div class="max-w-4xl mx-auto px-4 py-14">
+    <div class="glass-card rounded-3xl shadow-md p-8 sm:p-12 space-y-6">
+        <div class="border-b border-cocoa-200 pb-6">
+            <p class="text-xs font-bold uppercase tracking-widest text-blush-700 mb-1">Legal &amp; Guidelines</p>
+            <h1 class="text-3xl sm:text-4xl font-black text-cocoa-900">Terms &amp; Conditions</h1>
+            <p class="text-xs text-cocoa-500 mt-2">Last updated: December 9, 2026 • Applicable to wishkro.in &amp; {{ SITE_NAME }}</p>
+        </div>
+
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">1. Acceptance of Terms</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
+                By accessing or using {{ SITE_NAME }} (accessible at <strong>wishkro.in</strong>), creating a wishlist, or reserving a gift as a guest, you agree to be bound by these Terms &amp; Conditions and our <a href="{% url 'core:privacy' %}" class="text-blush-700 font-semibold hover:underline">Privacy Policy</a>. If you do not agree, please discontinue use of the platform.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">2. Platform Purpose &amp; Scope</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
+                {{ SITE_NAME }} is a gift-coordination and wishlist registry platform designed for individuals and couples celebrating birthdays, weddings, baby showers, housewarmings, anniversaries, graduations, and other special occasions. {{ SITE_NAME }} does not directly sell products, process retail payments, or ship physical goods; external store links are provided solely for guest convenience.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">3. User Accounts &amp; Security</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
+                Wishlist owners may register using an email and password or via Google Sign-In (powered by Firebase Authentication). You are responsible for maintaining the confidentiality of your login credentials and any optional wishlist passcodes you set.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">4. Private &amp; Unlisted Wishlists</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
+                Wishlists created on {{ SITE_NAME }} are unlisted and are not displayed in public user directories. Access is intended only for recipients with whom you share your unique link (<code>/w/&lt;slug&gt;</code>) or QR code. Owners may enable passcode protection and Surprise Mode at any time.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">5. Guest Reservations &amp; Group Gifting</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
+                Guests do not need an account to reserve an item or pledge a group-gifting contribution. Reservations are recorded to prevent duplicate gifts. Guests must provide accurate reservation intent and use their private management link to cancel promptly if they decide not to purchase an item.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">6. Uploaded Images &amp; User Content</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
+                Users retain ownership of profile photos, wishlist cover images, and item reference images uploaded to {{ SITE_NAME }} (hosted via Cloudinary). By uploading content, you confirm you have the right to share those images and grant {{ SITE_NAME }} permission to display them to guests viewing your shared wishlist.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">7. Acceptable Use &amp; Prohibited Conduct</h2>
+            <ul class="list-disc pl-5 text-sm text-cocoa-700 space-y-1.5 mt-1">
+                <li>Do not upload unlawful, abusive, infringing, or harmful content or misleading links.</li>
+                <li>Do not attempt to scrape private wishlists, bypass passcode gates, or flood reservation endpoints.</li>
+                <li>Do not impersonate other individuals or falsely reserve gifts with no intention of honoring them.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">8. Account Deletion &amp; Termination</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
+                You may permanently delete your account, profile, wishlists, and items at any time from your <a href="{% url 'accounts:settings' %}" class="text-blush-700 font-semibold hover:underline">Account Settings</a>. We reserve the right to suspend accounts that violate these Terms or abuse platform resources.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">9. Limitation of Liability &amp; Third-Party Links</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
+                {{ SITE_NAME }} is provided on an "as-is" and "as-available" basis. We are not responsible for product availability, pricing changes, shipping, returns, or disputes arising from purchases made on external third-party merchant websites linked inside a wishlist.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-lg font-bold text-cocoa-900">10. Changes to Terms</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed mt-1">
+                We may update these Terms &amp; Conditions periodically as new features are introduced. Continued use of {{ SITE_NAME }} after updates take effect constitutes acceptance of the revised Terms.
+            </p>
+        </section>
     </div>
 </div>
 {% endblock %}

@@ -2,6 +2,7 @@
 
 {% block title %}{{ wishlist.title }} - Gift Registry{% endblock %}
 {% block meta_description %}{{ wishlist.title }} by {{ wishlist.owner.display_name }}. Pick and reserve a gift without duplicate worries.{% endblock %}
+{% block extra_meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block og_title %}{{ wishlist.title }} - Wishlist{% endblock %}
 {% block og_description %}Browse the wishlist and reserve a gift the host genuinely wants.{% endblock %}
 
