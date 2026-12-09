@@ -42,8 +42,14 @@ class WishlistCreateView(LoginRequiredMixin, CreateView):
 
     def form_valid(self, form):
         form.instance.owner = self.request.user
-        messages.success(self.request, "Wishlist created successfully! Now add items to it.")
-        return super().form_valid(form)
+        response = super().form_valid(form)
+        greeting = self.object.occasion_greeting
+        countdown = f" {greeting['countdown']}" if greeting['countdown'] else ""
+        messages.success(
+            self.request,
+            f"{greeting['emoji']} {greeting['headline']}{countdown} Your wishlist is ready — now add the gifts you love!"
+        )
+        return response
 
     def get_success_url(self):
         return reverse('wishlists:manage_items', kwargs={'slug': self.object.slug})

@@ -35,6 +35,21 @@
                 </div>
             </div>
 
+            <!-- Live Event Greeting / Congratulations Banner -->
+            <div id="occasion-greeting-box" class="p-4 rounded-2xl bg-blush-50/90 border border-[#F3BFB2] flex items-center gap-3.5 shadow-sm transition-all">
+                <div id="greeting-emoji" class="w-11 h-11 rounded-2xl bg-blush-200 border border-[#F3BFB2] flex items-center justify-center text-2xl shrink-0">
+                    🎂
+                </div>
+                <div>
+                    <p id="greeting-title" class="text-sm font-black text-cocoa-900">
+                        Happy Upcoming Birthday, {{ user.display_name }}!
+                    </p>
+                    <p id="greeting-subtext" class="text-xs text-cocoa-700 mt-0.5">
+                        Wishing you a year full of joy, love, and all the little luxuries on your wishlist!
+                    </p>
+                </div>
+            </div>
+
             <div>
                 <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Custom Link Slug (Optional)</label>
                 <div class="flex items-center">
@@ -101,4 +116,97 @@
         {% endif %}
     </div>
 </div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const occasionSelect = document.getElementById('id_occasion');
+    const dateInput = document.getElementById('id_event_date');
+    const emojiEl = document.getElementById('greeting-emoji');
+    const titleEl = document.getElementById('greeting-title');
+    const subtextEl = document.getElementById('greeting-subtext');
+    const ownerName = "{{ user.display_name|escapejs }}";
+
+    const greetings = {
+        birthday: {
+            emoji: '🎂',
+            upcoming: `Happy Upcoming Birthday, ${ownerName}!`,
+            today: `Happy Birthday, ${ownerName}!`,
+            subtext: 'Wishing you a year full of joy, love, and all the little luxuries on your wishlist!'
+        },
+        wedding: {
+            emoji: '💍',
+            upcoming: `Congratulations on Your Upcoming Wedding, ${ownerName}!`,
+            today: `Happy Wedding Day, ${ownerName}!`,
+            subtext: "Here's to a lifetime of love, laughter, and beautiful memories together!"
+        },
+        baby_shower: {
+            emoji: '🍼',
+            upcoming: `Congratulations on Your Little Bundle of Joy, ${ownerName}!`,
+            today: `Celebrating Baby Today, ${ownerName}!`,
+            subtext: 'Wishing your growing family endless cuddles, sweet dreams, and happy moments!'
+        },
+        housewarming: {
+            emoji: '🏡',
+            upcoming: `Congratulations on Your New Home, ${ownerName}!`,
+            today: `Welcome Home, ${ownerName}!`,
+            subtext: 'May your new space be filled with warmth, laughter, and cozy gatherings!'
+        },
+        anniversary: {
+            emoji: '🥂',
+            upcoming: `Happy Upcoming Anniversary, ${ownerName}!`,
+            today: `Happy Anniversary, ${ownerName}!`,
+            subtext: 'Celebrating your beautiful journey together — cheers to many more wonderful years!'
+        },
+        holiday: {
+            emoji: '✨',
+            upcoming: `Happy Upcoming Holidays, ${ownerName}!`,
+            today: `Happy Holidays, ${ownerName}!`,
+            subtext: 'Wishing you a magical season filled with warmth, sparkle, and thoughtful gifts!'
+        },
+        graduation: {
+            emoji: '🎓',
+            upcoming: `Congratulations on Your Upcoming Graduation, ${ownerName}!`,
+            today: `Happy Graduation, ${ownerName}!`,
+            subtext: 'So proud of your hard work — wishing you bright adventures ahead!'
+        },
+        other: {
+            emoji: '🎀',
+            upcoming: `Congratulations on Your Special Day, ${ownerName}!`,
+            today: `Happy Celebration Day, ${ownerName}!`,
+            subtext: 'Wishing you an unforgettable celebration surrounded by the people you love!'
+        }
+    };
+
+    function updateGreeting() {
+        if (!occasionSelect) return;
+        const g = greetings[occasionSelect.value] || greetings.other;
+        emojiEl.textContent = g.emoji;
+        let headline = g.upcoming;
+        let extra = '';
+
+        if (dateInput && dateInput.value) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const chosen = new Date(dateInput.value + 'T00:00:00');
+            const diffDays = Math.round((chosen - today) / (1000 * 60 * 60 * 24));
+            if (diffDays === 0) {
+                headline = g.today;
+                extra = ' Today is the big day!';
+            } else if (diffDays === 1) {
+                extra = ' Only 1 day to go!';
+            } else if (diffDays > 1) {
+                extra = ` Only ${diffDays} days to go!`;
+            }
+        }
+        titleEl.textContent = headline;
+        subtextEl.textContent = g.subtext + extra;
+    }
+
+    if (occasionSelect) occasionSelect.addEventListener('change', updateGreeting);
+    if (dateInput) dateInput.addEventListener('change', updateGreeting);
+    updateGreeting();
+});
+</script>
 {% endblock %}

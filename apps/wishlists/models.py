@@ -3,6 +3,7 @@ import uuid
 from decimal import Decimal
 from django.db import models
 from django.conf import settings
+from django.utils import timezone
 from django.utils.text import slugify
 from django.contrib.auth.hashers import make_password, check_password
 from PIL import Image
@@ -87,6 +88,84 @@ class Wishlist(models.Model):
                 counter += 1
             self.slug = unique_slug
         super().save(*args, **kwargs)
+
+    @property
+    def occasion_greeting(self):
+        """Return a warm congratulatory greeting tailored to the wishlist occasion and date."""
+        name = self.owner.display_name
+        greetings = {
+            self.Occasion.BIRTHDAY: (
+                "🎂",
+                f"Happy Upcoming Birthday, {name}!",
+                f"Happy Birthday, {name}!",
+                "Wishing you a year full of joy, love, and all the little luxuries on your wishlist!",
+            ),
+            self.Occasion.WEDDING: (
+                "💍",
+                f"Congratulations on Your Upcoming Wedding, {name}!",
+                f"Happy Wedding Day, {name}!",
+                "Here's to a lifetime of love, laughter, and beautiful memories together!",
+            ),
+            self.Occasion.BABY_SHOWER: (
+                "🍼",
+                f"Congratulations on Your Little Bundle of Joy, {name}!",
+                f"Celebrating Baby Today, {name}!",
+                "Wishing your growing family endless cuddles, sweet dreams, and happy moments!",
+            ),
+            self.Occasion.HOUSEWARMING: (
+                "🏡",
+                f"Congratulations on Your New Home, {name}!",
+                f"Welcome Home, {name}!",
+                "May your new space be filled with warmth, laughter, and cozy gatherings!",
+            ),
+            self.Occasion.ANNIVERSARY: (
+                "🥂",
+                f"Happy Upcoming Anniversary, {name}!",
+                f"Happy Anniversary, {name}!",
+                "Celebrating your beautiful journey together — cheers to many more wonderful years!",
+            ),
+            self.Occasion.HOLIDAY: (
+                "✨",
+                f"Happy Upcoming Holidays, {name}!",
+                f"Happy Holidays, {name}!",
+                "Wishing you a magical season filled with warmth, sparkle, and thoughtful gifts!",
+            ),
+            self.Occasion.GRADUATION: (
+                "🎓",
+                f"Congratulations on Your Upcoming Graduation, {name}!",
+                f"Happy Graduation, {name}!",
+                "So proud of your hard work — wishing you bright adventures ahead!",
+            ),
+        }
+        emoji, upcoming_title, today_title, subtext = greetings.get(
+            self.occasion,
+            (
+                "🎀",
+                f"Congratulations on Your Special Day, {name}!",
+                f"Happy Celebration Day, {name}!",
+                "Wishing you an unforgettable celebration surrounded by the people you love!",
+            ),
+        )
+
+        countdown = ""
+        title = upcoming_title
+        if self.event_date:
+            today = timezone.localdate()
+            days_until = (self.event_date - today).days
+            if days_until == 0:
+                title = today_title
+                countdown = "Today is the big day!"
+            elif days_until == 1:
+                countdown = "Only 1 day to go!"
+            elif days_until > 1:
+                countdown = f"Only {days_until} days to go ({self.event_date.strftime('%b %d, %Y')})!"
+
+        return {
+            "emoji": emoji,
+            "headline": title,
+            "subtext": subtext,
+            "countdown": countdown,
+        }
 
     @property
     def total_items_count(self):

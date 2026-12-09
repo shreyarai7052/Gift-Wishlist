@@ -76,3 +76,32 @@ def test_item_image_upload_validation_and_resize(client, test_user, sample_wishl
     assert item.display_image is not None
     with Image.open(item.image.path) as saved_img:
         assert max(saved_img.size) <= 800
+
+
+@pytest.mark.django_db
+def test_occasion_greeting_birthday_and_wedding(test_user):
+    import datetime
+    from django.utils import timezone
+
+    upcoming_date = timezone.localdate() + datetime.timedelta(days=5)
+    bday = Wishlist.objects.create(
+        owner=test_user,
+        title="Shreya's 25th",
+        occasion=Wishlist.Occasion.BIRTHDAY,
+        event_date=upcoming_date,
+    )
+    bday_g = bday.occasion_greeting
+    assert bday_g['emoji'] == '🎂'
+    assert 'Happy Upcoming Birthday' in bday_g['headline']
+    assert 'Only 5 days to go' in bday_g['countdown']
+
+    wedding = Wishlist.objects.create(
+        owner=test_user,
+        title="Our Wedding",
+        occasion=Wishlist.Occasion.WEDDING,
+        event_date=timezone.localdate(),
+    )
+    wed_g = wedding.occasion_greeting
+    assert wed_g['emoji'] == '💍'
+    assert 'Happy Wedding Day' in wed_g['headline']
+    assert wed_g['countdown'] == 'Today is the big day!'

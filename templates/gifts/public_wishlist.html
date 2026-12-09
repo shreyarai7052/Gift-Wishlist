@@ -9,6 +9,16 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" x-data="{ reserveModal: false, activeItemId: null, activeItemTitle: '' }">
     <!-- Editorial Hero Header (Matching Reference Theme) -->
     <div class="max-w-3xl mx-auto text-center mb-10">
+        {% with g=wishlist.occasion_greeting %}
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush-100/90 border border-[#F3BFB2] text-xs font-bold text-blush-700 mb-3 shadow-sm">
+            <span>{{ g.emoji }}</span>
+            <span>{{ g.headline }}</span>
+            {% if g.countdown %}
+            <span class="text-cocoa-700">• {{ g.countdown }}</span>
+            {% endif %}
+        </div>
+        {% endwith %}
+
         <p class="text-xs font-bold uppercase tracking-widest text-cocoa-900/75 mb-2">
             {{ wishlist.get_occasion_display }}{% if wishlist.event_date %} • {{ wishlist.event_date|date:"F j, Y" }}{% endif %}
         </p>
