@@ -86,10 +86,10 @@
                 <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Budget / Price</label>
                 <select name="budget" class="input-field">
                     <option value="">Any Budget</option>
-                    <option value="under_25" {% if selected_budget == 'under_25' %}selected{% endif %}>Under $25</option>
-                    <option value="25_to_50" {% if selected_budget == '25_to_50' %}selected{% endif %}>$25 – $50</option>
-                    <option value="50_to_100" {% if selected_budget == '50_to_100' %}selected{% endif %}>$50 – $100</option>
-                    <option value="over_100" {% if selected_budget == 'over_100' %}selected{% endif %}>$100+</option>
+                    <option value="under_1000" {% if selected_budget == 'under_1000' %}selected{% endif %}>Under ₹1,000</option>
+                    <option value="1000_to_2500" {% if selected_budget == '1000_to_2500' %}selected{% endif %}>₹1,000 – ₹2,500</option>
+                    <option value="2500_to_5000" {% if selected_budget == '2500_to_5000' %}selected{% endif %}>₹2,500 – ₹5,000</option>
+                    <option value="over_5000" {% if selected_budget == 'over_5000' %}selected{% endif %}>₹5,000+</option>
                 </select>
             </div>
 

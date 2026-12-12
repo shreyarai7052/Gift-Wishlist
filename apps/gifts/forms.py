@@ -33,7 +33,7 @@ class ContributionForm(forms.ModelForm):
                 'class': 'input-field', 'placeholder': 'elena@example.com (optional)'
             }),
             'amount': forms.NumberInput(attrs={
-                'class': 'input-field', 'min': '1.00', 'step': '0.01', 'placeholder': '50.00'
+                'class': 'input-field', 'min': '1.00', 'step': '0.01', 'placeholder': '500.00'
             }),
             'message': forms.Textarea(attrs={
                 'class': 'input-field', 'rows': 3, 'placeholder': 'Leave a cheer or congratulations...'

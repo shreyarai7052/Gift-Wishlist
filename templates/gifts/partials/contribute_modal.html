@@ -15,8 +15,8 @@
             </div>
 
             <div class="mb-4 p-3 bg-blush-50 rounded-xl border border-[#F3BFB2] flex items-center justify-between text-xs">
-                <span class="text-cocoa-700">Total Price: <strong class="text-cocoa-900">${{ item.approximate_price }}</strong></span>
-                <span class="text-blush-700 font-bold">Remaining: ${{ remaining_amount }}</span>
+                <span class="text-cocoa-700">Total Price: <strong class="text-cocoa-900">₹{{ item.approximate_price }}</strong></span>
+                <span class="text-blush-700 font-bold">Remaining: ₹{{ remaining_amount }}</span>
             </div>
 
             <form hx-post="{% url 'gifts:contribute_item' item_id=item.id %}"
@@ -42,7 +42,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Contribution Amount ($) *</label>
+                    <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Contribution Amount (₹) *</label>
                     {{ form.amount }}
                     {% if form.amount.errors %}<p class="text-xs text-rose-700 mt-1">{{ form.amount.errors.0 }}</p>{% endif %}
                 </div>

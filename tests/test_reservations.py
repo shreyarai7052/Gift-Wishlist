@@ -48,3 +48,42 @@ def test_group_gifting_contribution(client, group_item):
     )
     assert group_item.is_fully_reserved is True
     assert group_item.contribution_percentage == 100
+
+
+@pytest.mark.django_db
+def test_inr_currency_rendering_and_budget_filter(rf, sample_wishlist):
+    from apps.wishlists.models import Item
+    from apps.gifts.views import PublicWishlistView
+
+    Item.objects.create(
+        wishlist=sample_wishlist,
+        title='Tea Infuser Mug',
+        approximate_price=Decimal('750.00'),
+        quantity_wanted=1,
+    )
+    Item.objects.create(
+        wishlist=sample_wishlist,
+        title='Espresso Set',
+        approximate_price=Decimal('6500.00'),
+        quantity_wanted=1,
+    )
+
+    url = reverse('gifts:public_wishlist', kwargs={'slug': sample_wishlist.slug})
+    anon = type('Anon', (), {'is_authenticated': False})()
+
+    req = rf.get(url)
+    req.user = anon
+    resp = PublicWishlistView.as_view()(req, slug=sample_wishlist.slug)
+    assert resp.status_code == 200
+    html = resp.content.decode()
+    assert '₹750.00' in html
+    assert 'Under ₹1,000' in html
+    assert '($)' not in html
+
+    filtered_req = rf.get(url, {'budget': 'under_1000'})
+    filtered_req.user = anon
+    filtered = PublicWishlistView.as_view()(filtered_req, slug=sample_wishlist.slug)
+    assert filtered.status_code == 200
+    filtered_html = filtered.content.decode()
+    assert 'Tea Infuser Mug' in filtered_html
+    assert 'Espresso Set' not in filtered_html

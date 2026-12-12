@@ -72,7 +72,7 @@ class ItemForm(forms.ModelForm):
             'category': forms.Select(attrs={'class': 'input-field'}),
             'description': forms.Textarea(attrs={'class': 'input-field', 'rows': 2, 'placeholder': 'Color: Matte Black, 5 Qt bowl preferred'}),
             'product_url': forms.URLInput(attrs={'class': 'input-field', 'placeholder': 'https://...'}),
-            'approximate_price': forms.NumberInput(attrs={'class': 'input-field', 'step': '0.01', 'placeholder': '299.99'}),
+            'approximate_price': forms.NumberInput(attrs={'class': 'input-field', 'step': '0.01', 'placeholder': '1999.00'}),
             'quantity_wanted': forms.NumberInput(attrs={'class': 'input-field', 'min': '1', 'value': '1'}),
             'priority': forms.Select(attrs={'class': 'input-field'}),
             'image': forms.FileInput(attrs={'class': 'file-input-field', 'accept': 'image/*'}),

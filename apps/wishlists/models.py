@@ -192,7 +192,7 @@ class Item(models.Model):
     image = models.ImageField(upload_to='item_images/%Y/%m/', blank=True, null=True)
     image_url = models.URLField(blank=True, help_text="Direct link to external item image if no file upload")
     product_url = models.URLField(blank=True, help_text="Where guests can purchase this online")
-    approximate_price = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal('0.00'), help_text="Estimated price in USD")
+    approximate_price = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal('0.00'), help_text="Estimated price in INR (₹)")
     quantity_wanted = models.PositiveIntegerField(default=1)
     priority = models.CharField(max_length=20, choices=Priority.choices, default=Priority.NICE_TO_HAVE)
     sort_order = models.PositiveIntegerField(default=0)

@@ -79,7 +79,7 @@ def make_atomic_contribution(item_id, guest_name, amount, guest_email="", messag
             raise ValidationError("This item's group gift goal has already been fully funded! Thank you!")
 
         if amount > remaining:
-            raise ValidationError(f"Contribution exceeds remaining goal. Only ${remaining:.2f} is remaining.")
+            raise ValidationError(f"Contribution exceeds remaining goal. Only ₹{remaining:.2f} is remaining.")
 
         return Contribution.objects.create(
             item=item,

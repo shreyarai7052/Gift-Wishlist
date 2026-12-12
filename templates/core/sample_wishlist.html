@@ -148,7 +148,7 @@
                             <h2 class="font-black text-cocoa-900 text-lg sm:text-xl mt-1 break-words" x-text="item.title"></h2>
 
                             <div class="flex flex-wrap items-center justify-between gap-3 mt-2">
-                                <span class="text-lg font-extrabold text-cocoa-900" x-text="`$${item.price.toFixed(2)} (Demo)`"></span>
+                                <span class="text-lg font-extrabold text-cocoa-900" x-text="`₹${item.price.toFixed(2)} (Demo)`"></span>
                                 <a :href="item.store_url"
                                    target="_blank"
                                    rel="noopener noreferrer"
@@ -181,7 +181,7 @@
                                 <div class="flex flex-wrap justify-between gap-1 text-xs text-cocoa-700 mb-1.5">
                                     <span class="font-semibold">Group Gift Progress (Demo Data)</span>
                                     <span class="font-bold text-cocoa-900"
-                                          x-text="`$${item.contributed.toFixed(2)} of $${item.price.toFixed(2)} (${contributionPct(item)}%)`"></span>
+                                          x-text="`₹${item.contributed.toFixed(2)} of ₹${item.price.toFixed(2)} (${contributionPct(item)}%)`"></span>
                                 </div>
                                 <div class="w-full bg-cocoa-100 rounded-full h-3 overflow-hidden border border-cocoa-200/60"
                                      role="progressbar"
@@ -193,7 +193,7 @@
                                          :style="`width: ${contributionPct(item)}%`"></div>
                                 </div>
                                 <p class="text-[11px] text-cocoa-700 mt-1.5"
-                                   x-text="remainingAmount(item) > 0 ? `$${remainingAmount(item).toFixed(2)} remaining toward demo goal` : '✓ Sample group gift goal fully funded (Demo)'"></p>
+                                   x-text="remainingAmount(item) > 0 ? `₹${remainingAmount(item).toFixed(2)} remaining toward demo goal` : '✓ Sample group gift goal fully funded (Demo)'"></p>
                             </div>
                         </div>
                     </div>
@@ -204,7 +204,7 @@
                             <button type="button"
                                     @click="openContributeModal(item)"
                                     class="btn-blush w-full py-3 px-4 rounded-xl text-xs sm:text-sm shadow-sm min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 active:scale-[0.98]">
-                                Contribute Sample Amount ($) »
+                                Contribute Sample Amount (₹) »
                             </button>
                         </template>
                         <template x-if="!item.is_group_gift && !isFullyHandled(item)">
@@ -311,7 +311,7 @@
                     <template x-if="modalMode === 'contribute' && activeItem">
                         <div>
                             <label for="demo-amount" class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">
-                                Sample Contribution ($) — Remaining $<span x-text="remainingAmount(activeItem).toFixed(2)"></span>
+                                Sample Contribution (₹) — Remaining ₹<span x-text="remainingAmount(activeItem).toFixed(2)"></span>
                             </label>
                             <input id="demo-amount"
                                    type="number"
@@ -441,7 +441,7 @@ function sampleWishlistApp() {
             this.activeItem = item;
             this.modalMode = 'contribute';
             this.modalConfirmed = false;
-            this.contributeAmount = Math.min(50, this.remainingAmount(item));
+            this.contributeAmount = Math.min(2000, this.remainingAmount(item));
             this.guestName = '';
             this.guestNote = '';
             this.modalOpen = true;
@@ -458,7 +458,7 @@ function sampleWishlistApp() {
                 const maxAmt = this.remainingAmount(this.activeItem);
                 const amt = Math.min(Math.max(1, Number(this.contributeAmount) || 0), maxAmt);
                 this.activeItem.contributed = Number((this.activeItem.contributed + amt).toFixed(2));
-                this.confirmationMessage = `Thank you, ${name}! Your simulated $${amt.toFixed(2)} contribution updated the group gift progress bar.`;
+                this.confirmationMessage = `Thank you, ${name}! Your simulated ₹${amt.toFixed(2)} contribution updated the group gift progress bar.`;
             }
             this.modalConfirmed = true;
         },

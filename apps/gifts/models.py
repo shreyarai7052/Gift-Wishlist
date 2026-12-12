@@ -55,4 +55,4 @@ class Contribution(models.Model):
         ]
 
     def __str__(self):
-        return f"${self.amount} from {self.guest_name} for {self.item.title}"
+        return f"₹{self.amount} from {self.guest_name} for {self.item.title}"

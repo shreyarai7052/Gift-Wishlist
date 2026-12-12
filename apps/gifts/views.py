@@ -44,16 +44,16 @@ class PublicWishlistView(View):
         if priority in [Item.Priority.MUST_HAVE, Item.Priority.NICE_TO_HAVE]:
             items_qs = items_qs.filter(priority=priority)
 
-        # Filter by price range
+        # Filter by price range (INR)
         budget = request.GET.get('budget')
-        if budget == 'under_25':
-            items_qs = items_qs.filter(approximate_price__lte=25)
-        elif budget == '25_to_50':
-            items_qs = items_qs.filter(approximate_price__gte=25, approximate_price__lte=50)
-        elif budget == '50_to_100':
-            items_qs = items_qs.filter(approximate_price__gte=50, approximate_price__lte=100)
-        elif budget == 'over_100':
-            items_qs = items_qs.filter(approximate_price__gt=100)
+        if budget == 'under_1000':
+            items_qs = items_qs.filter(approximate_price__lte=1000)
+        elif budget == '1000_to_2500':
+            items_qs = items_qs.filter(approximate_price__gte=1000, approximate_price__lte=2500)
+        elif budget == '2500_to_5000':
+            items_qs = items_qs.filter(approximate_price__gte=2500, approximate_price__lte=5000)
+        elif budget == 'over_5000':
+            items_qs = items_qs.filter(approximate_price__gt=5000)
 
         # Filter by availability
         status_filter = request.GET.get('status')

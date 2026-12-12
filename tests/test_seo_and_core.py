@@ -59,3 +59,7 @@ def test_landing_has_sample_wishlist_cta_and_sample_page_renders(rf):
     assert 'https://example.com/products/soundcraft-sc-wh400' in sample_html
     assert 'Group Gift Progress (Demo Data)' in sample_html
     assert 'No Real Reservations' in sample_html
+    assert 'Contribute Sample Amount (₹)' in sample_html
+    assert '12499.0' in sample_html or '12499' in sample_html
+    cleaned = sample_html.replace('${', '').replace('$nextTick', '').replace('$refs', '')
+    assert '$' not in cleaned

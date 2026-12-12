@@ -58,7 +58,7 @@ class Command(BaseCommand):
             {
                 'title': 'Le Creuset Dutch Oven 5.5 Qt (Cerise Red)',
                 'category': cat_objs['kitchen'],
-                'approximate_price': Decimal('420.00'),
+                'approximate_price': Decimal('34999.00'),
                 'quantity_wanted': 1,
                 'priority': Item.Priority.MUST_HAVE,
                 'product_url': 'https://www.lecreuset.com',
@@ -68,7 +68,7 @@ class Command(BaseCommand):
             {
                 'title': 'KitchenAid 5-Quart Stand Mixer',
                 'category': cat_objs['kitchen'],
-                'approximate_price': Decimal('379.99'),
+                'approximate_price': Decimal('31999.00'),
                 'quantity_wanted': 1,
                 'priority': Item.Priority.MUST_HAVE,
                 'product_url': 'https://www.kitchenaid.com',
@@ -78,7 +78,7 @@ class Command(BaseCommand):
             {
                 'title': 'Brooklinen Luxe Sateen Sheet Set (King)',
                 'category': cat_objs['home-decor'],
-                'approximate_price': Decimal('189.00'),
+                'approximate_price': Decimal('14999.00'),
                 'quantity_wanted': 2,
                 'priority': Item.Priority.NICE_TO_HAVE,
                 'product_url': 'https://www.brooklinen.com',
@@ -88,7 +88,7 @@ class Command(BaseCommand):
             {
                 'title': 'Sonos Era 100 Smart Speaker',
                 'category': cat_objs['tech'],
-                'approximate_price': Decimal('249.00'),
+                'approximate_price': Decimal('21999.00'),
                 'quantity_wanted': 2,
                 'priority': Item.Priority.NICE_TO_HAVE,
                 'product_url': 'https://www.sonos.com',
@@ -98,7 +98,7 @@ class Command(BaseCommand):
             {
                 'title': 'Romantic Sunset Dinner in Amalfi',
                 'category': cat_objs['experiences'],
-                'approximate_price': Decimal('200.00'),
+                'approximate_price': Decimal('16500.00'),
                 'quantity_wanted': 1,
                 'priority': Item.Priority.MUST_HAVE,
                 'description': 'Honeymoon dinner on the cliffside overlooking the Mediterranean sea.',
@@ -120,13 +120,13 @@ class Command(BaseCommand):
                 item=dutch_oven,
                 guest_name='Aunt Sarah',
                 guest_email='sarah@example.com',
-                amount=Decimal('150.00'),
+                amount=Decimal('12500.00'),
                 message='Wishing you both countless cozy Sunday dinners together!'
             )
             Contribution.objects.create(
                 item=dutch_oven,
                 guest_name='Dave & Chloe',
-                amount=Decimal('100.00'),
+                amount=Decimal('8500.00'),
                 message='So happy for you two!'
             )
 
