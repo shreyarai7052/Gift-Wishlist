@@ -3,6 +3,7 @@ from .views import (
     LandingPageView,
     PrivacyPolicyView,
     TermsView,
+    SampleWishlistView,
     GoogleSiteVerificationView,
     RobotsTxtView,
     SitemapXmlView,
@@ -12,6 +13,7 @@ app_name = 'core'
 
 urlpatterns = [
     path('', LandingPageView.as_view(), name='landing'),
+    path('sample-wishlist/', SampleWishlistView.as_view(), name='sample_wishlist'),
     path('privacy/', PrivacyPolicyView.as_view(), name='privacy'),
     path('terms/', TermsView.as_view(), name='terms'),
     path('robots.txt', RobotsTxtView.as_view(), name='robots'),

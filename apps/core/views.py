@@ -20,6 +20,125 @@ class TermsView(TemplateView):
     template_name = 'core/terms.html'
 
 
+class SampleWishlistView(TemplateView):
+    """Render an interactive, login-free demonstration guest wishlist."""
+    template_name = 'core/sample_wishlist.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        sample_items = [
+            {
+                'id': 1,
+                'title': 'SoundCraft Pro Wireless Headphones',
+                'brand': 'SoundCraft Audio',
+                'model': 'SC-WH400-BLUSH',
+                'price': 149.00,
+                'priority': 'must_have',
+                'priority_label': 'Must-Have ⭐',
+                'category': 'Tech & Audio',
+                'image': '/static/images/sample/headphones.jpg',
+                'image_alt': 'Matte sand-blush wireless over-ear headphones on cream linen',
+                'description': 'Lightweight over-ear wireless headphones in warm sand-blush finish with cushioned earcups and travel pouch (example gift).',
+                'specs': [
+                    {'label': 'Driver', 'value': '40mm Dynamic'},
+                    {'label': 'Battery', 'value': 'Up to 40 hrs (USB-C)'},
+                    {'label': 'Connectivity', 'value': 'Bluetooth 5.3 + 3.5mm'},
+                    {'label': 'Noise Control', 'value': 'Active ANC (-38dB)'},
+                ],
+                'merchant': 'Example Electronics Store',
+                'store_url': 'https://example.com/products/soundcraft-sc-wh400',
+                'quantity_wanted': 1,
+                'reserved_count': 0,
+                'is_group_gift': False,
+                'contributed': 0.00,
+            },
+            {
+                'id': 2,
+                'title': 'BaristaBrew Compact Espresso Machine',
+                'brand': 'BaristaBrew',
+                'model': 'BB-ES210',
+                'price': 400.00,
+                'priority': 'must_have',
+                'priority_label': 'Must-Have ⭐',
+                'category': 'Kitchen & Coffee',
+                'image': '/static/images/sample/espresso.jpg',
+                'image_alt': 'Compact stainless steel and cream espresso coffee maker on linen countertop',
+                'description': 'Slim stainless-steel espresso maker with built-in steam wand for lattes and cappuccinos — great for group gifting (example gift).',
+                'specs': [
+                    {'label': 'Pressure', 'value': '15-Bar Pump'},
+                    {'label': 'Water Tank', 'value': '1.4L Removable'},
+                    {'label': 'Dimensions', 'value': '11.8" × 6.5" × 12.2"'},
+                ],
+                'merchant': 'Example Home & Kitchen',
+                'store_url': 'https://example.com/products/baristabrew-bb-es210',
+                'quantity_wanted': 1,
+                'reserved_count': 0,
+                'is_group_gift': True,
+                'contributed': 260.00,
+            },
+            {
+                'id': 3,
+                'title': 'LinenWeave Ceramic Mug & Pour-Over Set',
+                'brand': 'LinenWeave Studio',
+                'model': 'LW-PO302',
+                'price': 48.00,
+                'priority': 'nice_to_have',
+                'priority_label': 'Nice-to-Have',
+                'category': 'Kitchen & Coffee',
+                'image': '/static/images/sample/ceramics.jpg',
+                'image_alt': 'Cream speckled stoneware pour-over coffee carafe and two matching mugs',
+                'description': 'Hand-finished cream stoneware pour-over dripper with two matching tasting mugs (example gift).',
+                'specs': [
+                    {'label': 'Material', 'value': 'Matte Glazed Stoneware'},
+                    {'label': 'Capacity', 'value': '500ml Carafe + 2 Mugs'},
+                    {'label': 'Care', 'value': 'Dishwasher Safe'},
+                ],
+                'merchant': 'Example Artisan Market',
+                'store_url': 'https://example.com/products/linenweave-lw-po302',
+                'quantity_wanted': 2,
+                'reserved_count': 0,
+                'is_group_gift': False,
+                'contributed': 0.00,
+            },
+            {
+                'id': 4,
+                'title': 'VelvetTravel Weekender Tote Bag',
+                'brand': 'VelvetTravel',
+                'model': 'VT-BG108',
+                'price': 85.00,
+                'priority': 'nice_to_have',
+                'priority_label': 'Nice-to-Have',
+                'category': 'Travel & Lifestyle',
+                'image': '/static/images/sample/tote.jpg',
+                'image_alt': 'Structured blush-taupe canvas weekender tote bag with tan leather handles',
+                'description': 'Structured blush-taupe travel tote with trolley sleeve and padded laptop pocket — shown pre-reserved to illustrate duplicate prevention.',
+                'specs': [
+                    {'label': 'Capacity', 'value': '32L Carry-On'},
+                    {'label': 'Material', 'value': 'Water-Resistant Canvas'},
+                    {'label': 'Laptop Sleeve', 'value': 'Fits up to 16"'},
+                ],
+                'merchant': 'Example Luggage Co.',
+                'store_url': 'https://example.com/products/velvettravel-vt-bg108',
+                'quantity_wanted': 1,
+                'reserved_count': 1,
+                'is_group_gift': False,
+                'contributed': 0.00,
+            },
+        ]
+        context['sample_wishlist'] = {
+            'title': "Alex's Birthday Wishlist",
+            'host_name': 'Alex (Demo Host)',
+            'occasion': 'Birthday',
+            'event_date': 'May 18, 2027 (Sample Date)',
+            'welcome_message': (
+                "Welcome to this interactive sample registry! Browse the example gifts below, "
+                "inspect product specifications, and test reserving or contributing — no account needed."
+            ),
+        }
+        context['sample_items'] = sample_items
+        return context
+
+
 class GoogleSiteVerificationView(View):
     def get(self, request):
         return HttpResponse(

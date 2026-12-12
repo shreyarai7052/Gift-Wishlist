@@ -1,0 +1,480 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ sample_wishlist.title }} (Sample Demo) - {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Explore an interactive sample WishKro guest wishlist without signing up. Test reserving gifts, inspecting specifications, and group gifting progress.{% endblock %}
+{% block extra_meta %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+{{ sample_items|json_script:"sample-wishlist-items" }}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10"
+     x-data="sampleWishlistApp()"
+     @keydown.escape.window="closeModal()">
+
+    <!-- Top Return & Demonstration Notice -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+        <a href="{% url 'core:landing' %}"
+           class="glass-pill inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-cocoa-900 hover:bg-white/95 focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 transition w-full sm:w-auto min-h-[44px]">
+            <span>←</span>
+            <span>Back to Home</span>
+        </a>
+
+        <div class="glass-pill px-4 py-2 rounded-xl text-xs font-bold text-blush-700 border border-[#F3BFB2] text-center" role="note">
+            ✨ Interactive Demonstration Wishlist • Sample Data Only (No Real Reservations)
+        </div>
+    </div>
+
+    <!-- Registry Header -->
+    <header class="max-w-3xl mx-auto text-center mb-8 sm:mb-10">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-blush-100/95 border border-[#F3BFB2] text-xs font-bold text-blush-700 mb-3 shadow-sm">
+            <span>🎂</span>
+            <span>Happy Upcoming Birthday, Alex!</span>
+            <span class="text-cocoa-700">• Demonstration View</span>
+        </div>
+
+        <p class="text-xs font-bold uppercase tracking-widest text-cocoa-900/75 mb-2">
+            {{ sample_wishlist.occasion }} • {{ sample_wishlist.event_date }}
+        </p>
+
+        <h1 class="text-3xl sm:text-5xl font-black text-cocoa-900 tracking-tight leading-tight">
+            {{ sample_wishlist.title }}
+        </h1>
+
+        <p class="mt-3 text-sm sm:text-base font-medium text-cocoa-900/90 max-w-2xl mx-auto leading-relaxed">
+            "{{ sample_wishlist.welcome_message }}"
+        </p>
+
+        <!-- Creator Pill + Live Demo Progress Pill -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div class="glass-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full shadow-sm">
+                <span class="w-7 h-7 rounded-full bg-cocoa-900 text-blush-100 flex items-center justify-center text-xs font-bold">
+                    A
+                </span>
+                <span class="text-left leading-tight">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-cocoa-700">By</span>
+                    <span class="block text-xs font-bold text-cocoa-900">{{ sample_wishlist.host_name }}</span>
+                </span>
+            </div>
+
+            <div class="glass-pill inline-flex items-center gap-2 px-4 py-2 rounded-full shadow-sm text-xs">
+                <span class="font-bold text-cocoa-900" x-text="`${completedCount} / ${items.length}`">1 / 4</span>
+                <span class="text-cocoa-700">sample items reserved or funded</span>
+            </div>
+
+            <button type="button"
+                    @click="resetDemo()"
+                    class="glass-pill px-4 py-2 rounded-full text-xs font-bold text-blush-700 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 transition min-h-[36px]">
+                ↻ Reset Demo State
+            </button>
+        </div>
+    </header>
+
+    <!-- Category / Status Filter Bar -->
+    <section aria-label="Filter sample gifts" class="glass-card rounded-3xl shadow-sm p-4 sm:p-6 mb-8">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+                <label for="sample-filter-category" class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Category</label>
+                <select id="sample-filter-category" x-model="categoryFilter" class="input-field min-h-[44px]">
+                    <option value="">All Categories</option>
+                    <option value="Tech & Audio">Tech &amp; Audio</option>
+                    <option value="Kitchen & Coffee">Kitchen &amp; Coffee</option>
+                    <option value="Travel & Lifestyle">Travel &amp; Lifestyle</option>
+                </select>
+            </div>
+            <div>
+                <label for="sample-filter-status" class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Availability</label>
+                <select id="sample-filter-status" x-model="statusFilter" class="input-field min-h-[44px]">
+                    <option value="">All Gifts</option>
+                    <option value="available">Available Only</option>
+                    <option value="reserved">Reserved / Funded</option>
+                </select>
+            </div>
+            <div>
+                <label for="sample-sort" class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">Sort By</label>
+                <select id="sample-sort" x-model="sortBy" class="input-field min-h-[44px]">
+                    <option value="default">Featured Order</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sample Product Cards Grid -->
+    <section aria-label="Sample gift items">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+            <template x-for="item in filteredItems" :key="item.id">
+                <article class="glass-card rounded-3xl shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+                    <div>
+                        <!-- Product Image -->
+                        <div class="h-56 sm:h-64 w-full bg-cocoa-100/70 relative overflow-hidden">
+                            <img :src="item.image" :alt="item.image_alt" class="w-full h-full object-cover">
+
+                            <!-- Top-left priority & category badges -->
+                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 max-w-[60%]">
+                                <span x-show="item.priority === 'must_have'"
+                                      class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blush-200 text-blush-700 border border-[#F3BFB2] shadow-sm">
+                                    Must-Have ⭐
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/90 backdrop-blur-sm text-cocoa-900 shadow-sm"
+                                      x-text="item.category"></span>
+                            </div>
+
+                            <!-- Top-right availability badge -->
+                            <div class="absolute top-3 right-3">
+                                <span x-show="isFullyHandled(item)"
+                                      class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-700 text-white shadow-sm inline-flex items-center gap-1">
+                                    ✓ Reserved (Demo)
+                                </span>
+                                <span x-show="!isFullyHandled(item) && !item.is_group_gift"
+                                      class="px-2.5 py-1 rounded-full text-xs font-bold bg-cocoa-900/85 backdrop-blur-sm text-white shadow-sm"
+                                      x-text="`${remainingQty(item)} of ${item.quantity_wanted} left • Demo`"></span>
+                                <span x-show="!isFullyHandled(item) && item.is_group_gift"
+                                      class="px-2.5 py-1 rounded-full text-xs font-bold bg-cocoa-900/85 backdrop-blur-sm text-white shadow-sm">
+                                    Group Gift • Demo
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-5 sm:p-6">
+                            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-blush-700"
+                                      x-text="`${item.brand} • Model ${item.model}`"></span>
+                                <span class="text-xs font-semibold text-cocoa-700"
+                                      x-text="isFullyHandled(item) ? 'Status: Reserved (Demo)' : 'Status: Available (Demo)'"></span>
+                            </div>
+
+                            <h2 class="font-black text-cocoa-900 text-lg sm:text-xl mt-1 break-words" x-text="item.title"></h2>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 mt-2">
+                                <span class="text-lg font-extrabold text-cocoa-900" x-text="`$${item.price.toFixed(2)} (Demo)`"></span>
+                                <a :href="item.store_url"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1 text-xs font-bold text-blush-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 rounded px-2 py-2 min-h-[44px]"
+                                   :aria-label="`View ${item.title} at ${item.merchant} (opens example store in new tab)`">
+                                    <span x-text="`View at Store (${item.merchant})`"></span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-cocoa-700 mt-1.5 leading-relaxed break-words" x-text="item.description"></p>
+
+                            <!-- Scannable Technical Specifications -->
+                            <div class="mt-4 p-3.5 rounded-2xl bg-white/75 border border-cocoa-200">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-cocoa-700 mb-2">
+                                    Product Specifications (Example)
+                                </p>
+                                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+                                    <template x-for="spec in item.specs" :key="spec.label">
+                                        <div class="flex justify-between sm:block border-b sm:border-b-0 border-cocoa-100 pb-1 sm:pb-0">
+                                            <dt class="font-semibold text-cocoa-500 inline sm:block" x-text="spec.label"></dt>
+                                            <dd class="font-bold text-cocoa-900 inline sm:block break-words" x-text="spec.value"></dd>
+                                        </div>
+                                    </template>
+                                </dl>
+                            </div>
+
+                            <!-- Group Gifting Progress Bar -->
+                            <div x-show="item.is_group_gift" class="mt-4 pt-4 border-t border-cocoa-200/80">
+                                <div class="flex flex-wrap justify-between gap-1 text-xs text-cocoa-700 mb-1.5">
+                                    <span class="font-semibold">Group Gift Progress (Demo Data)</span>
+                                    <span class="font-bold text-cocoa-900"
+                                          x-text="`$${item.contributed.toFixed(2)} of $${item.price.toFixed(2)} (${contributionPct(item)}%)`"></span>
+                                </div>
+                                <div class="w-full bg-cocoa-100 rounded-full h-3 overflow-hidden border border-cocoa-200/60"
+                                     role="progressbar"
+                                     :aria-valuenow="contributionPct(item)"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100"
+                                     :aria-label="`Group gifting progress for ${item.title}`">
+                                    <div class="bg-blush-500 h-full rounded-full transition-all duration-300"
+                                         :style="`width: ${contributionPct(item)}%`"></div>
+                                </div>
+                                <p class="text-[11px] text-cocoa-700 mt-1.5"
+                                   x-text="remainingAmount(item) > 0 ? `$${remainingAmount(item).toFixed(2)} remaining toward demo goal` : '✓ Sample group gift goal fully funded (Demo)'"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Action Footer -->
+                    <div class="p-4 bg-white/65 border-t border-cocoa-200/70">
+                        <template x-if="item.is_group_gift && !isFullyHandled(item)">
+                            <button type="button"
+                                    @click="openContributeModal(item)"
+                                    class="btn-blush w-full py-3 px-4 rounded-xl text-xs sm:text-sm shadow-sm min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 active:scale-[0.98]">
+                                Contribute Sample Amount ($) »
+                            </button>
+                        </template>
+                        <template x-if="!item.is_group_gift && !isFullyHandled(item)">
+                            <button type="button"
+                                    @click="openReserveModal(item)"
+                                    class="btn-blush w-full py-3 px-4 rounded-xl text-xs sm:text-sm shadow-sm min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 active:scale-[0.98]">
+                                I'll Buy This (Try Demo Reserve) »
+                            </button>
+                        </template>
+                        <template x-if="isFullyHandled(item)">
+                            <button type="button"
+                                    disabled
+                                    class="w-full py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm bg-cocoa-100 text-cocoa-500 cursor-not-allowed min-h-[44px]">
+                                ✓ Completely Reserved (Demo)
+                            </button>
+                        </template>
+                    </div>
+                </article>
+            </template>
+        </div>
+    </section>
+
+    <!-- Bottom Call to Action -->
+    <section class="mt-12 text-center">
+        <div class="glass-card rounded-3xl p-8 max-w-2xl mx-auto shadow-md">
+            <h2 class="text-2xl font-black text-cocoa-900">Ready to make your own real wishlist?</h2>
+            <p class="text-sm text-cocoa-700 mt-2">
+                Create a free private registry in under a minute and share it with your guests via link or QR code.
+            </p>
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="{% url 'accounts:signup' %}"
+                   class="btn-blush w-full sm:w-auto px-8 py-3.5 rounded-xl text-sm shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 min-h-[44px] inline-flex items-center justify-center">
+                    Create Your Own Wishlist »
+                </a>
+                <a href="{% url 'core:landing' %}"
+                   class="glass-pill w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-bold text-cocoa-900 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 min-h-[44px] inline-flex items-center justify-center">
+                    ← Back to Landing Page
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessible Simulated Reservation / Contribution Modal -->
+    <div x-show="modalOpen"
+         x-cloak
+         class="fixed inset-0 z-50 overflow-y-auto"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="sample-modal-title">
+        <div class="flex items-end sm:items-center justify-center min-h-screen pt-4 px-4 pb-10 text-center sm:p-0">
+            <div class="fixed inset-0 bg-cocoa-900/55 transition-opacity" @click="closeModal()"></div>
+
+            <div class="relative inline-block align-bottom bg-[#FDF8F4] border border-cocoa-200 rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md w-full p-6 sm:p-8">
+                <!-- Header -->
+                <div class="flex items-start justify-between pb-4 border-b border-cocoa-200 mb-5 gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-blush-700 uppercase tracking-wider"
+                              x-text="modalMode === 'contribute' ? 'Simulated Group Gift' : 'Simulated Guest Reservation'"></span>
+                        <h3 id="sample-modal-title" class="text-xl font-black text-cocoa-900 mt-0.5"
+                            x-text="activeItem ? activeItem.title : ''"></h3>
+                    </div>
+                    <button type="button"
+                            id="sample-modal-close-btn"
+                            @click="closeModal()"
+                            aria-label="Close demonstration modal"
+                            class="text-cocoa-500 hover:text-cocoa-900 font-bold text-lg px-2 py-1 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Step 1: Simulation Form -->
+                <form x-show="!modalConfirmed" @submit.prevent="submitSimulation()" class="space-y-4">
+                    <div class="p-3 rounded-xl bg-blush-50 border border-[#F3BFB2] text-xs text-cocoa-900">
+                        <strong>Demo Mode:</strong> No account required and no real gift or payment is processed here.
+                    </div>
+
+                    <div>
+                        <label for="demo-guest-name" class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">
+                            Your Name *
+                        </label>
+                        <input id="demo-guest-name"
+                               x-ref="guestNameInput"
+                               type="text"
+                               x-model="guestName"
+                               required
+                               placeholder="e.g. Jordan (Guest)"
+                               class="input-field min-h-[44px]">
+                    </div>
+
+                    <template x-if="modalMode === 'reserve' && activeItem && remainingQty(activeItem) > 1">
+                        <div>
+                            <label for="demo-qty" class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">
+                                Quantity to Reserve (Max <span x-text="remainingQty(activeItem)"></span>)
+                            </label>
+                            <input id="demo-qty"
+                                   type="number"
+                                   x-model.number="reserveQty"
+                                   min="1"
+                                   :max="remainingQty(activeItem)"
+                                   class="input-field min-h-[44px]">
+                        </div>
+                    </template>
+
+                    <template x-if="modalMode === 'contribute' && activeItem">
+                        <div>
+                            <label for="demo-amount" class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">
+                                Sample Contribution ($) — Remaining $<span x-text="remainingAmount(activeItem).toFixed(2)"></span>
+                            </label>
+                            <input id="demo-amount"
+                                   type="number"
+                                   x-model.number="contributeAmount"
+                                   min="1"
+                                   :max="remainingAmount(activeItem)"
+                                   step="1"
+                                   required
+                                   class="input-field min-h-[44px]">
+                        </div>
+                    </template>
+
+                    <div>
+                        <label for="demo-note" class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-1">
+                            Birthday Note (Optional)
+                        </label>
+                        <textarea id="demo-note"
+                                  x-model="guestNote"
+                                  rows="2"
+                                  placeholder="Happy Birthday Alex!"
+                                  class="input-field"></textarea>
+                    </div>
+
+                    <div class="pt-4 border-t border-cocoa-200 flex items-center justify-end gap-3">
+                        <button type="button"
+                                @click="closeModal()"
+                                class="px-4 py-2.5 text-xs font-semibold text-cocoa-700 hover:bg-cocoa-100 rounded-xl min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600">
+                            Cancel
+                        </button>
+                        <button type="submit"
+                                class="btn-blush px-6 py-2.5 rounded-xl text-xs shadow-sm min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600">
+                            <span x-text="modalMode === 'contribute' ? 'Simulate Contribution »' : 'Simulate Reservation »'"></span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Step 2: Clear Demonstration Confirmation -->
+                <div x-show="modalConfirmed" class="text-center space-y-4">
+                    <div class="w-14 h-14 rounded-full bg-blush-100 text-blush-700 border border-[#F3BFB2] flex items-center justify-center text-2xl mx-auto">
+                        🎀
+                    </div>
+                    <h4 class="text-xl font-black text-cocoa-900">
+                        <span x-text="modalMode === 'contribute' ? 'Sample Contribution Recorded!' : 'Sample Reservation Confirmed!'"></span>
+                    </h4>
+                    <p class="text-sm text-cocoa-700 leading-relaxed" x-text="confirmationMessage"></p>
+                    <div class="p-3 rounded-xl bg-white border border-cocoa-200 text-xs text-cocoa-700">
+                        <strong>Demonstration Only:</strong> No real gift was reserved, no email was sent, and no real payment or database change occurred.
+                    </div>
+                    <button type="button"
+                            @click="closeModal()"
+                            class="btn-blush w-full py-3 px-4 rounded-xl text-xs min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600">
+                        Back to Sample Wishlist »
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function sampleWishlistApp() {
+    const initialItems = JSON.parse(document.getElementById('sample-wishlist-items').textContent);
+    return {
+        items: JSON.parse(JSON.stringify(initialItems)),
+        categoryFilter: '',
+        statusFilter: '',
+        sortBy: 'default',
+        modalOpen: false,
+        modalMode: 'reserve',
+        modalConfirmed: false,
+        activeItem: null,
+        lastTriggerEl: null,
+        guestName: '',
+        guestNote: '',
+        reserveQty: 1,
+        contributeAmount: 50,
+        confirmationMessage: '',
+
+        remainingQty(item) {
+            return Math.max(0, item.quantity_wanted - item.reserved_count);
+        },
+        remainingAmount(item) {
+            return Math.max(0, Number((item.price - item.contributed).toFixed(2)));
+        },
+        contributionPct(item) {
+            if (!item.price) return 0;
+            return Math.min(100, Math.round((item.contributed / item.price) * 100));
+        },
+        isFullyHandled(item) {
+            if (item.is_group_gift) {
+                return this.remainingAmount(item) <= 0;
+            }
+            return this.remainingQty(item) <= 0;
+        },
+        get completedCount() {
+            return this.items.filter(item => this.isFullyHandled(item)).length;
+        },
+        get filteredItems() {
+            let list = this.items.filter(item => {
+                if (this.categoryFilter && item.category !== this.categoryFilter) return false;
+                if (this.statusFilter === 'available' && this.isFullyHandled(item)) return false;
+                if (this.statusFilter === 'reserved' && !this.isFullyHandled(item)) return false;
+                return true;
+            });
+            if (this.sortBy === 'price_asc') {
+                list = [...list].sort((a, b) => a.price - b.price);
+            } else if (this.sortBy === 'price_desc') {
+                list = [...list].sort((a, b) => b.price - a.price);
+            }
+            return list;
+        },
+        openReserveModal(item) {
+            this.lastTriggerEl = document.activeElement;
+            this.activeItem = item;
+            this.modalMode = 'reserve';
+            this.modalConfirmed = false;
+            this.reserveQty = 1;
+            this.guestName = '';
+            this.guestNote = '';
+            this.modalOpen = true;
+            this.$nextTick(() => this.$refs.guestNameInput && this.$refs.guestNameInput.focus());
+        },
+        openContributeModal(item) {
+            this.lastTriggerEl = document.activeElement;
+            this.activeItem = item;
+            this.modalMode = 'contribute';
+            this.modalConfirmed = false;
+            this.contributeAmount = Math.min(50, this.remainingAmount(item));
+            this.guestName = '';
+            this.guestNote = '';
+            this.modalOpen = true;
+            this.$nextTick(() => this.$refs.guestNameInput && this.$refs.guestNameInput.focus());
+        },
+        submitSimulation() {
+            if (!this.activeItem) return;
+            const name = (this.guestName || 'Guest').trim();
+            if (this.modalMode === 'reserve') {
+                const qty = Math.min(Math.max(1, Number(this.reserveQty) || 1), this.remainingQty(this.activeItem));
+                this.activeItem.reserved_count += qty;
+                this.confirmationMessage = `Thank you, ${name}! Your simulated reservation of ${qty}x ${this.activeItem.title} updated the card live.`;
+            } else {
+                const maxAmt = this.remainingAmount(this.activeItem);
+                const amt = Math.min(Math.max(1, Number(this.contributeAmount) || 0), maxAmt);
+                this.activeItem.contributed = Number((this.activeItem.contributed + amt).toFixed(2));
+                this.confirmationMessage = `Thank you, ${name}! Your simulated $${amt.toFixed(2)} contribution updated the group gift progress bar.`;
+            }
+            this.modalConfirmed = true;
+        },
+        closeModal() {
+            this.modalOpen = false;
+            if (this.lastTriggerEl && typeof this.lastTriggerEl.focus === 'function') {
+                this.$nextTick(() => this.lastTriggerEl.focus());
+            }
+        },
+        resetDemo() {
+            this.items = JSON.parse(JSON.stringify(initialItems));
+            this.categoryFilter = '';
+            this.statusFilter = '';
+            this.sortBy = 'default';
+        }
+    };
+}
+</script>
+{% endblock %}

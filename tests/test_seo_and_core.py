@@ -1,6 +1,6 @@
 import pytest
 from django.urls import reverse
-from apps.core.views import LandingPageView, PrivacyPolicyView, TermsView
+from apps.core.views import LandingPageView, PrivacyPolicyView, TermsView, SampleWishlistView
 
 
 @pytest.mark.django_db
@@ -33,3 +33,29 @@ def test_seo_and_legal_endpoints(client, rf):
     google_resp = client.get(reverse('core:google_verification'))
     assert google_resp.status_code == 200
     assert google_resp.content.decode().strip() == 'google-site-verification: googlecf71a4831f6f190d.html'
+
+
+@pytest.mark.django_db
+def test_landing_has_sample_wishlist_cta_and_sample_page_renders(rf):
+    landing_req = rf.get('/')
+    landing_req.user = type('Anon', (), {'is_authenticated': False})()
+    landing_resp = LandingPageView.as_view()(landing_req)
+    landing_resp.render()
+    landing_html = landing_resp.content.decode()
+    assert 'Create Your Wishlist' in landing_html
+    assert 'View a sample wishlist' in landing_html
+    assert '/sample-wishlist/' in landing_html
+
+    sample_req = rf.get('/sample-wishlist/')
+    sample_req.user = type('Anon', (), {'is_authenticated': False})()
+    sample_resp = SampleWishlistView.as_view()(sample_req)
+    sample_resp.render()
+    assert sample_resp.status_code == 200
+    sample_html = sample_resp.content.decode()
+    assert "Alex&#x27;s Birthday Wishlist" in sample_html or "Alex's Birthday Wishlist" in sample_html
+    assert 'SoundCraft Pro Wireless Headphones' in sample_html
+    assert 'BaristaBrew Compact Espresso Machine' in sample_html
+    assert 'SC-WH400-BLUSH' in sample_html
+    assert 'https://example.com/products/soundcraft-sc-wh400' in sample_html
+    assert 'Group Gift Progress (Demo Data)' in sample_html
+    assert 'No Real Reservations' in sample_html
