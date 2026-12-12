@@ -23,3 +23,27 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 
 from django.core.wsgi import get_wsgi_application
 app = get_wsgi_application()
+
+
+def _ensure_remote_db_ready():
+    """Run pending migrations and initial category seed once when DATABASE_URL is configured."""
+    if not os.environ.get('DATABASE_URL'):
+        return
+    try:
+        from django.db import connection
+        from django.db.migrations.executor import MigrationExecutor
+        from django.core.management import call_command
+
+        executor = MigrationExecutor(connection)
+        targets = executor.loader.graph.leaf_nodes()
+        if executor.migration_plan(targets):
+            call_command('migrate', interactive=False, verbosity=0)
+
+        from apps.wishlists.models import Category
+        if not Category.objects.exists():
+            call_command('seed_demo', verbosity=0)
+    except Exception as exc:
+        print(f"Remote DB bootstrap warning: {exc}")
+
+
+_ensure_remote_db_ready()

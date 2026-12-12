@@ -63,3 +63,13 @@ def test_landing_has_sample_wishlist_cta_and_sample_page_renders(rf):
     assert '12499.0' in sample_html or '12499' in sample_html
     cleaned = sample_html.replace('${', '').replace('$nextTick', '').replace('$refs', '')
     assert '$' not in cleaned
+
+
+@pytest.mark.django_db
+def test_api_index_remote_db_bootstrap_runs_cleanly(monkeypatch):
+    from api import index as vercel_index
+    from apps.wishlists.models import Category
+
+    monkeypatch.setenv('DATABASE_URL', 'postgres://dummy')
+    vercel_index._ensure_remote_db_ready()
+    assert Category.objects.exists()
