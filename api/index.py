@@ -26,8 +26,12 @@ app = get_wsgi_application()
 
 
 def _ensure_remote_db_ready():
-    """Run pending migrations and initial category seed once when DATABASE_URL is configured."""
-    if not os.environ.get('DATABASE_URL'):
+    """Run pending migrations and initial category seed once when a remote Postgres URL is configured."""
+    if not (
+        os.environ.get('DATABASE_URL')
+        or os.environ.get('POSTGRES_URL')
+        or os.environ.get('STORAGE_URL')
+    ):
         return
     try:
         from django.db import connection

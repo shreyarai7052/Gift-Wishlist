@@ -97,9 +97,20 @@ IS_READONLY_FS = (
     or (not os.access(BASE_DIR, os.W_OK))
 )
 
-DATABASES = {
-    'default': env.db('DATABASE_URL', default=f"sqlite:///{DB_FILE}")
-}
+RAW_REMOTE_DB_URL = (
+    os.environ.get('DATABASE_URL')
+    or os.environ.get('POSTGRES_URL')
+    or os.environ.get('STORAGE_URL')
+    or ''
+)
+if RAW_REMOTE_DB_URL:
+    DATABASES = {
+        'default': env.db_url_config(RAW_REMOTE_DB_URL)
+    }
+else:
+    DATABASES = {
+        'default': env.db('DATABASE_URL', default=f"sqlite:///{DB_FILE}")
+    }
 
 if 'sqlite' in DATABASES['default'].get('ENGINE', ''):
     DATABASES['default'].setdefault('OPTIONS', {})['timeout'] = 20
