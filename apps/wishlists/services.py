@@ -166,7 +166,7 @@ def render_invitation_card_png(
 
     # Occasion subtitle
     f_occasion = _load_font(26, bold=True)
-    occ_text = f"{occasion_label.upper()}  •  GIFT WISHLIST"
+    occ_text = f"{occasion_label.upper()}  |  GIFT WISHLIST"
     occ_bbox = draw.textbbox((0, 0), occ_text, font=f_occasion)
     draw.text((cx - (occ_bbox[2] - occ_bbox[0]) / 2, 214), occ_text, font=f_occasion, fill="#B85A4B")
 
@@ -244,7 +244,7 @@ def render_invitation_card_png(
 
     # Footer brand mark
     f_foot = _load_font(20, bold=True)
-    foot_text = "WISHKRO  •  CURATED GIFT REGISTRY"
+    foot_text = "WISHKRO  |  CURATED GIFT REGISTRY"
     foot_bbox = draw.textbbox((0, 0), foot_text, font=f_foot)
     draw.text((cx - (foot_bbox[2] - foot_bbox[0]) / 2, height - 134), foot_text, font=f_foot, fill="#8A6A58")
 
