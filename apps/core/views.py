@@ -1,8 +1,10 @@
+import io
 from django.http import HttpResponse
 from django.urls import reverse
 from django.views import View
 from django.views.generic import TemplateView
 from apps.wishlists.models import Wishlist, Item
+from apps.wishlists.services import _build_qr_pil_image, render_invitation_card_png, build_whatsapp_share_url
 
 class LandingPageView(TemplateView):
     template_name = 'core/landing.html'
@@ -137,6 +139,61 @@ class SampleWishlistView(TemplateView):
         }
         context['sample_items'] = sample_items
         return context
+
+
+class SampleInvitationCardView(TemplateView):
+    """Render an interactive, login-free demonstration QR invitation card."""
+    template_name = 'core/sample_invitation_card.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        public_url = self.request.build_absolute_uri(reverse('core:sample_wishlist'))
+        card_url = self.request.build_absolute_uri(reverse('core:sample_invitation_card'))
+        card_image_url = self.request.build_absolute_uri(reverse('core:sample_invitation_card_png'))
+        context.update({
+            'card_title': "Alex's Birthday Wishlist",
+            'host_name': 'Alex (Demo Host)',
+            'occasion_display': 'Birthday',
+            'event_date_text': 'May 18, 2027 (Sample Date)',
+            'description': "Join us to celebrate Alex's birthday! Scan the QR code to explore sample gifts.",
+            'public_url': public_url,
+            'card_url': card_url,
+            'card_image_url': card_image_url,
+            'card_download_url': f"{reverse('core:sample_invitation_card_png')}?download=1",
+            'qr_png_url': reverse('core:sample_qr_png'),
+            'whatsapp_share_url': build_whatsapp_share_url("Alex's Birthday Wishlist", card_url),
+        })
+        return context
+
+
+class SampleQrPngView(View):
+    """Serve the QR code PNG pointing to the demo sample wishlist."""
+    def get(self, request):
+        target_url = request.build_absolute_uri(reverse('core:sample_wishlist'))
+        img = _build_qr_pil_image(target_url)
+        buf = io.BytesIO()
+        img.save(buf, format='PNG')
+        return HttpResponse(buf.getvalue(), content_type='image/png')
+
+
+class SampleInvitationCardPngView(View):
+    """Serve the full 1080x1440 demonstration QR invitation card PNG."""
+    def get(self, request):
+        target_url = request.build_absolute_uri(reverse('core:sample_wishlist'))
+        png_data = render_invitation_card_png(
+            title="Alex's Birthday Wishlist",
+            host_name="Alex (Demo Host)",
+            occasion_label="Birthday",
+            target_url=target_url,
+            event_date_text="May 18, 2027 (Sample Date)",
+            description="Join us to celebrate Alex's birthday! Scan the QR code to explore sample gifts.",
+            is_passcode=False,
+            badge_text="SAMPLE INVITATION CARD",
+        )
+        disposition = 'attachment' if request.GET.get('download') == '1' else 'inline'
+        response = HttpResponse(png_data, content_type='image/png')
+        response['Content-Disposition'] = f'{disposition}; filename="alex-birthday-invitation-card.png"'
+        return response
 
 
 class GoogleSiteVerificationView(View):

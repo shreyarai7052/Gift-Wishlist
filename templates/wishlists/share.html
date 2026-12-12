@@ -13,64 +13,40 @@
     </div>
 
     <!-- Quick Copy Link Bar -->
-    <div class="glass-card rounded-3xl shadow-sm p-6 mb-8 no-print">
-        <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-2">Direct Link for Guests</label>
-        <div class="flex flex-col sm:flex-row gap-3">
-            <input type="text" readonly value="{{ public_url }}" id="publicUrlInput" class="input-field font-mono text-sm">
-            <button onclick="copyToClipboard('{{ public_url }}', this)" class="btn-blush px-6 py-2.5 text-xs rounded-xl shadow-sm whitespace-nowrap">
-                Copy Link
-            </button>
-            <a href="{% url 'gifts:public_wishlist' slug=wishlist.slug %}" target="_blank" class="px-5 py-2.5 bg-white hover:bg-blush-50 border border-cocoa-200 text-cocoa-900 font-semibold text-xs rounded-xl transition text-center whitespace-nowrap">
-                Preview as Guest ↗
-            </a>
-        </div>
-    </div>
-
-    <!-- Printable Invitation Card Layout -->
-    <div class="print-card glass-card rounded-3xl shadow-lg p-8 sm:p-12 text-center max-w-xl mx-auto">
-        <div class="inline-block p-2.5 rounded-full bg-blush-100 text-blush-700 text-2xl mb-4">
-            💌
-        </div>
-        <p class="text-xs font-bold uppercase tracking-widest text-blush-700">Gift Registry &amp; Wishlist</p>
-        <h2 class="text-3xl font-black text-cocoa-900 mt-1 mb-2">{{ wishlist.title }}</h2>
-        <p class="text-sm font-semibold text-cocoa-700">By {{ wishlist.owner.display_name }}</p>
-
-        {% if wishlist.event_date %}
-        <p class="text-xs font-medium text-cocoa-700 mt-2">Celebration Date: {{ wishlist.event_date|date:"F j, Y" }}</p>
-        {% endif %}
-
-        {% if wishlist.description %}
-        <p class="text-xs text-cocoa-700 italic mt-3 max-w-md mx-auto">"{{ wishlist.description }}"</p>
-        {% endif %}
-
-        <!-- QR Code Display -->
-        <div class="my-8 flex flex-col items-center justify-center">
-            <div class="p-4 bg-white rounded-2xl border-2 border-dashed border-[#F3BFB2] shadow-sm inline-block">
-                <img src="{% url 'wishlists:qr_png' slug=wishlist.slug %}" alt="QR Code" class="w-48 h-48 rounded-lg">
+    <div class="glass-card rounded-3xl shadow-sm p-6 mb-8 space-y-5 no-print">
+        <div>
+            <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-2">Direct Link for Guests</label>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" readonly value="{{ public_url }}" id="publicUrlInput" class="input-field font-mono text-sm">
+                <button onclick="copyToClipboard('{{ public_url|escapejs }}', this)" class="btn-blush px-6 py-2.5 text-xs rounded-xl shadow-sm whitespace-nowrap">
+                    Copy Wishlist Link
+                </button>
+                <a href="{% url 'gifts:public_wishlist' slug=wishlist.slug %}" target="_blank" class="px-5 py-2.5 bg-white hover:bg-blush-50 border border-cocoa-200 text-cocoa-900 font-semibold text-xs rounded-xl transition text-center whitespace-nowrap">
+                    Preview as Guest ↗
+                </a>
             </div>
-            <p class="text-xs text-cocoa-500 mt-3">Scan with any smartphone camera</p>
         </div>
 
-        {% if wishlist.privacy == 'passcode' %}
-        <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-800 max-w-xs mx-auto mb-4">
-            🔒 Note: This registry is password protected.
-        </div>
-        {% endif %}
-
-        <p class="text-xs font-mono text-cocoa-700">{{ public_url }}</p>
-
-        <!-- Print & Download Actions -->
-        <div class="mt-8 pt-6 border-t border-cocoa-200 flex flex-wrap items-center justify-center gap-3 no-print">
-            <button onclick="window.print()" class="btn-cocoa px-5 py-2.5 text-xs rounded-xl shadow transition flex items-center gap-1.5">
-                <span>🖨️</span> Print Card
-            </button>
-            <a href="{% url 'wishlists:qr_png' slug=wishlist.slug %}" class="px-4 py-2.5 bg-white border border-cocoa-200 hover:bg-blush-50 text-cocoa-900 font-semibold text-xs rounded-xl transition">
-                Download PNG
-            </a>
-            <a href="{% url 'wishlists:qr_svg' slug=wishlist.slug %}" class="px-4 py-2.5 bg-white border border-cocoa-200 hover:bg-blush-50 text-cocoa-900 font-semibold text-xs rounded-xl transition">
-                Download SVG (Vector)
-            </a>
+        <div class="pt-4 border-t border-cocoa-200/70">
+            <label class="block text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-2">Shareable Invitation Card Link (With QR Code)</label>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" readonly value="{{ card_url }}" id="inviteCardUrlInput" class="input-field font-mono text-sm">
+                <button onclick="copyToClipboard('{{ card_url|escapejs }}', this)" class="btn-cocoa px-6 py-2.5 text-xs rounded-xl shadow-sm whitespace-nowrap">
+                    Copy Card Link
+                </button>
+                <a href="{% url 'gifts:invitation_card' slug=wishlist.slug %}" target="_blank" class="px-5 py-2.5 bg-white hover:bg-blush-50 border border-cocoa-200 text-cocoa-900 font-semibold text-xs rounded-xl transition text-center whitespace-nowrap">
+                    Open Card Page ↗
+                </a>
+            </div>
         </div>
     </div>
+
+    <!-- Printable & Shareable Invitation Card Layout -->
+    {% url 'wishlists:qr_svg' slug=wishlist.slug as qr_svg_link %}
+    {% if wishlist.privacy == 'passcode' %}
+        {% include 'partials/invitation_card_body.html' with card_title=wishlist.title host_name=wishlist.owner.display_name occasion_label=wishlist.get_occasion_display event_date_text=wishlist.event_date|date:"F j, Y" description=wishlist.description qr_png_url=qr_png_url qr_svg_url=qr_svg_link public_url=public_url card_url=card_url card_image_url=card_image_url card_download_url=card_download_url whatsapp_share_url=whatsapp_share_url is_passcode=True %}
+    {% else %}
+        {% include 'partials/invitation_card_body.html' with card_title=wishlist.title host_name=wishlist.owner.display_name occasion_label=wishlist.get_occasion_display event_date_text=wishlist.event_date|date:"F j, Y" description=wishlist.description qr_png_url=qr_png_url qr_svg_url=qr_svg_link public_url=public_url card_url=card_url card_image_url=card_image_url card_download_url=card_download_url whatsapp_share_url=whatsapp_share_url %}
+    {% endif %}
 </div>
 {% endblock %}

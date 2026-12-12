@@ -54,6 +54,12 @@
                 <span class="font-bold text-cocoa-900">{{ wishlist.fully_reserved_items_count }} / {{ wishlist.total_items_count }}</span>
                 <span class="text-cocoa-700">items reserved</span>
             </div>
+
+            <a href="{% url 'gifts:invitation_card' slug=wishlist.slug %}"
+               class="glass-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full shadow-sm text-xs font-bold text-blush-700 hover:bg-white transition">
+                <span>💌</span>
+                <span>Invite Card &amp; QR</span>
+            </a>
         </div>
 
         {% if wishlist.cover_image %}

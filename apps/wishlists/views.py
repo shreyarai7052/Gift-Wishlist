@@ -6,7 +6,7 @@ from django.http import HttpResponse, JsonResponse
 from django.contrib import messages
 from .models import Wishlist, Item, Category
 from .forms import WishlistForm, ItemForm
-from .services import generate_qr_code_png, generate_qr_code_svg
+from .services import generate_qr_code_png, generate_qr_code_svg, build_whatsapp_share_url
 
 class DashboardView(LoginRequiredMixin, ListView):
     model = Wishlist
@@ -207,9 +207,20 @@ class WishlistShareView(LoginRequiredMixin, DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['public_url'] = self.request.build_absolute_uri(
+        public_url = self.request.build_absolute_uri(
             reverse('gifts:public_wishlist', kwargs={'slug': self.object.slug})
         )
+        card_url = self.request.build_absolute_uri(
+            reverse('gifts:invitation_card', kwargs={'slug': self.object.slug})
+        )
+        context['public_url'] = public_url
+        context['card_url'] = card_url
+        context['card_image_url'] = self.request.build_absolute_uri(
+            reverse('gifts:invitation_card_png', kwargs={'slug': self.object.slug})
+        )
+        context['card_download_url'] = f"{reverse('gifts:invitation_card_png', kwargs={'slug': self.object.slug})}?download=1"
+        context['qr_png_url'] = reverse('wishlists:qr_png', kwargs={'slug': self.object.slug})
+        context['whatsapp_share_url'] = build_whatsapp_share_url(self.object.title, card_url)
         return context
 
 

@@ -6,7 +6,9 @@ from django.http import HttpResponse, HttpResponseForbidden
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db.models import Q
+from django.urls import reverse
 from apps.wishlists.models import Wishlist, Item, Category
+from apps.wishlists.services import generate_invitation_card_png, build_whatsapp_share_url
 from apps.gifts.models import Reservation, Contribution
 from apps.gifts.forms import ReservationForm, ContributionForm, PasscodeVerifyForm
 from apps.gifts.services import make_atomic_reservation, make_atomic_contribution
@@ -243,3 +245,35 @@ class ManageReservationView(View):
             messages.info(request, "Your reservation has been cancelled. The item is now available for others.")
 
         return redirect('gifts:manage_reservation', token=token)
+
+
+class InvitationCardView(View):
+    """Publicly shareable digital invitation card page displaying the wishlist QR code."""
+
+    def get(self, request, slug):
+        wishlist = get_object_or_404(Wishlist.objects.select_related('owner__profile'), slug=slug)
+        public_url = request.build_absolute_uri(reverse('gifts:public_wishlist', kwargs={'slug': wishlist.slug}))
+        card_url = request.build_absolute_uri(reverse('gifts:invitation_card', kwargs={'slug': wishlist.slug}))
+        card_image_url = request.build_absolute_uri(reverse('gifts:invitation_card_png', kwargs={'slug': wishlist.slug}))
+        return render(request, 'gifts/invitation_card.html', {
+            'wishlist': wishlist,
+            'public_url': public_url,
+            'card_url': card_url,
+            'card_image_url': card_image_url,
+            'card_download_url': f"{reverse('gifts:invitation_card_png', kwargs={'slug': wishlist.slug})}?download=1",
+            'qr_png_url': reverse('wishlists:qr_png', kwargs={'slug': wishlist.slug}),
+            'whatsapp_share_url': build_whatsapp_share_url(wishlist.title, card_url),
+            'is_passcode': wishlist.privacy == Wishlist.Privacy.PASSCODE,
+        })
+
+
+class InvitationCardPngView(View):
+    """Serve the full 1080x1440 Blush-Cocoa QR invitation card as a downloadable or inline PNG."""
+
+    def get(self, request, slug):
+        wishlist = get_object_or_404(Wishlist.objects.select_related('owner'), slug=slug)
+        png_data = generate_invitation_card_png(wishlist, request)
+        disposition = 'attachment' if request.GET.get('download') == '1' else 'inline'
+        response = HttpResponse(png_data, content_type='image/png')
+        response['Content-Disposition'] = f'{disposition}; filename="{wishlist.slug}-invitation-card.png"'
+        return response

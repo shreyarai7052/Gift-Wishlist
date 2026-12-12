@@ -35,3 +35,27 @@ function copyToClipboard(text, triggerBtn) {
         textArea.remove();
     }
 }
+
+// Native Web Share for invitation card (attaches PNG image when supported, else shares URL / copies link)
+async function shareInvitationCard({ title, text, cardUrl, cardImageUrl, triggerBtn }) {
+    if (navigator.share) {
+        try {
+            if (cardImageUrl && navigator.canShare) {
+                const resp = await fetch(cardImageUrl);
+                if (resp.ok) {
+                    const blob = await resp.blob();
+                    const file = new File([blob], 'wishlist-invitation-card.png', { type: 'image/png' });
+                    if (navigator.canShare({ files: [file] })) {
+                        await navigator.share({ title, text, url: cardUrl, files: [file] });
+                        return;
+                    }
+                }
+            }
+            await navigator.share({ title, text, url: cardUrl });
+            return;
+        } catch (err) {
+            if (err && err.name === 'AbortError') return;
+        }
+    }
+    copyToClipboard(cardUrl, triggerBtn);
+}

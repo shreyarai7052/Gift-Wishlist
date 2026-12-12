@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Sample Invitation Card: {{ card_title }} - {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Interactive demo of a shareable WishKro QR Invitation Card.{% endblock %}
+{% block extra_meta %}
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:image" content="{{ card_image_url }}">
+{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8 sm:py-12">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3 no-print">
+        <a href="{% url 'core:sample_wishlist' %}"
+           class="glass-pill inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-cocoa-900 hover:bg-white transition">
+            <span>←</span>
+            <span>Back to Sample Wishlist</span>
+        </a>
+        <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-bold text-blush-700">
+            ✨ Sample Shareable QR Invitation Card
+        </span>
+    </div>
+
+    {% include 'partials/invitation_card_body.html' with card_title=card_title host_name=host_name occasion_label=occasion_display event_date_text=event_date_text description=description badge_text="Sample Invitation Card" qr_png_url=qr_png_url public_url=public_url card_url=card_url card_image_url=card_image_url card_download_url=card_download_url whatsapp_share_url=whatsapp_share_url %}
+</div>
+{% endblock %}

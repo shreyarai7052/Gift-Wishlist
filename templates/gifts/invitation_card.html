@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Invitation Card: {{ wishlist.title }} - {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}You're invited to {{ wishlist.title }} by {{ wishlist.owner.display_name }}. Scan the QR code or open the gift wishlist.{% endblock %}
+{% block extra_meta %}
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:image" content="{{ card_image_url }}">
+{% endblock %}
+{% block og_title %}Invitation Card: {{ wishlist.title }}{% endblock %}
+{% block og_description %}Scan the QR code or tap to view {{ wishlist.owner.display_name }}'s curated gift wishlist.{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8 sm:py-12">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3 no-print">
+        <a href="{% url 'gifts:public_wishlist' slug=wishlist.slug %}"
+           class="glass-pill inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-cocoa-900 hover:bg-white transition">
+            <span>←</span>
+            <span>View Gift Wishlist</span>
+        </a>
+        <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-bold text-blush-700">
+            💌 Shareable QR Invitation Card
+        </span>
+    </div>
+
+    {% include 'partials/invitation_card_body.html' with card_title=wishlist.title host_name=wishlist.owner.display_name occasion_label=wishlist.get_occasion_display event_date_text=wishlist.event_date|date:"F j, Y" description=wishlist.description qr_png_url=qr_png_url public_url=public_url card_url=card_url card_image_url=card_image_url card_download_url=card_download_url whatsapp_share_url=whatsapp_share_url is_passcode=is_passcode %}
+</div>
+{% endblock %}
