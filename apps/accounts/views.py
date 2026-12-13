@@ -31,7 +31,7 @@ class SignUpView(CreateView):
     def form_valid(self, form):
         user = form.save()
         login(self.request, user)
-        messages.success(self.request, f"Welcome to GiftWish, {user.display_name}! Start by creating your first wishlist.")
+        messages.success(self.request, f"Welcome to WishKro, {user.display_name}! Start by creating your first wishlist.")
         return redirect(self.success_url)
 
 

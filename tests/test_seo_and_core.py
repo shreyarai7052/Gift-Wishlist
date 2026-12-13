@@ -45,6 +45,8 @@ def test_landing_has_sample_wishlist_cta_and_sample_page_renders(rf):
     assert 'Create Your Wishlist' in landing_html
     assert 'View a sample wishlist' in landing_html
     assert '/sample-wishlist/' in landing_html
+    assert 'WishKro' in landing_html
+    assert 'GiftWish' not in landing_html
 
     sample_req = rf.get('/sample-wishlist/')
     sample_req.user = type('Anon', (), {'is_authenticated': False})()

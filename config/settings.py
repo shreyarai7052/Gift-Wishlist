@@ -13,8 +13,8 @@ env = environ.Env(
     ALLOWED_HOSTS=(list, ['127.0.0.1', 'localhost']),
     DATABASE_URL=(str, f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
     EMAIL_BACKEND=(str, 'django.core.mail.backends.console.EmailBackend'),
-    DEFAULT_FROM_EMAIL=(str, 'GiftWish Registry <noreply@wishlistregistry.local>'),
-    SITE_NAME=(str, 'GiftWish'),
+    DEFAULT_FROM_EMAIL=(str, 'WishKro Registry <noreply@wishkro.in>'),
+    SITE_NAME=(str, 'WishKro'),
     SITE_DOMAIN=(str, 'http://localhost:8000')
 )
 
