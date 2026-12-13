@@ -55,6 +55,10 @@
     <!-- Custom CSS & JS -->
     <link rel="stylesheet" href="{% static 'css/custom.css' %}">
     <script src="{% static 'js/app.js' %}"></script>
+    {% if ADSENSE_CLIENT_ID %}
+    <meta name="google-adsense-account" content="{{ ADSENSE_CLIENT_ID }}">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ ADSENSE_CLIENT_ID }}" crossorigin="anonymous"></script>
+    {% endif %}
     {% block extra_head %}{% endblock %}
 </head>
 <body class="coquette-theme flex flex-col min-h-screen text-cocoa-900 antialiased font-sans" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
@@ -151,9 +155,13 @@
             <div class="glass-pill px-5 py-2 rounded-full flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-medium text-cocoa-700 shadow-sm">
                 <a href="{% url 'core:landing' %}" class="hover:text-blush-700 transition">Home</a>
                 <span class="text-cocoa-300">•</span>
+                <a href="{% url 'core:about' %}" class="hover:text-blush-700 transition">About</a>
+                <span class="text-cocoa-300">•</span>
                 <a href="{% url 'core:landing' %}#how-it-works" class="hover:text-blush-700 transition">How It Works</a>
                 <span class="text-cocoa-300">•</span>
                 <a href="{% url 'core:landing' %}#faq" class="hover:text-blush-700 transition">FAQ</a>
+                <span class="text-cocoa-300">•</span>
+                <a href="{% url 'core:contact' %}" class="hover:text-blush-700 transition">Contact</a>
                 <span class="text-cocoa-300">•</span>
                 <a href="{% url 'core:privacy' %}" class="hover:text-blush-700 transition">Privacy Policy</a>
                 <span class="text-cocoa-300">•</span>

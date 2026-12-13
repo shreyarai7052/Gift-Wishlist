@@ -1,4 +1,5 @@
 import io
+from django.conf import settings
 from django.http import HttpResponse
 from django.urls import reverse
 from django.views import View
@@ -20,6 +21,12 @@ class PrivacyPolicyView(TemplateView):
 
 class TermsView(TemplateView):
     template_name = 'core/terms.html'
+
+class AboutView(TemplateView):
+    template_name = 'core/about.html'
+
+class ContactView(TemplateView):
+    template_name = 'core/contact.html'
 
 
 class SampleWishlistView(TemplateView):
@@ -208,6 +215,9 @@ class RobotsTxtView(View):
     def get(self, request):
         sitemap_url = request.build_absolute_uri(reverse('core:sitemap'))
         lines = [
+            "User-agent: Mediapartners-Google",
+            "Allow: /",
+            "",
             "User-agent: *",
             "Allow: /",
             "Disallow: /account/",
@@ -220,10 +230,24 @@ class RobotsTxtView(View):
         return HttpResponse("\n".join(lines), content_type="text/plain")
 
 
+class AdsTxtView(View):
+    """Serve /ads.txt for Google AdSense publisher verification."""
+    def get(self, request):
+        client_id = getattr(settings, 'ADSENSE_CLIENT_ID', '').strip()
+        if client_id:
+            pub_id = client_id.replace('ca-', '', 1) if client_id.startswith('ca-') else client_id
+            body = f"google.com, {pub_id}, DIRECT, f08c47fec0942fa0\n"
+        else:
+            body = "# Set ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXXXXXXXX in environment variables to publish your Google AdSense record.\n"
+        return HttpResponse(body, content_type="text/plain")
+
+
 class SitemapXmlView(View):
     def get(self, request):
         urls = [
             (request.build_absolute_uri(reverse('core:landing')), 'weekly', '1.0'),
+            (request.build_absolute_uri(reverse('core:about')), 'monthly', '0.8'),
+            (request.build_absolute_uri(reverse('core:contact')), 'monthly', '0.7'),
             (request.build_absolute_uri(reverse('core:privacy')), 'monthly', '0.6'),
             (request.build_absolute_uri(reverse('core:terms')), 'monthly', '0.6'),
         ]

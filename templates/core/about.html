@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}About {{ SITE_NAME }} - Private Wishlist &amp; Gift Registry Platform{% endblock %}
+{% block meta_description %}Learn about {{ SITE_NAME }} (wishkro.in) — our mission to make birthdays, weddings, and celebrations stress-free with private wishlists, QR invitation cards, and duplicate-gift prevention.{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-14">
+    <div class="glass-card rounded-3xl shadow-md p-8 sm:p-12 space-y-8">
+        <div class="border-b border-cocoa-200 pb-6">
+            <p class="text-xs font-bold uppercase tracking-widest text-blush-700 mb-1">Our Mission</p>
+            <h1 class="text-3xl sm:text-4xl font-black text-cocoa-900">About {{ SITE_NAME }}</h1>
+            <p class="text-sm text-cocoa-700 mt-2 leading-relaxed">
+                Making gift-giving thoughtful, personal, and free from duplicate surprises across India and beyond.
+            </p>
+        </div>
+
+        <section class="space-y-3">
+            <h2 class="text-xl font-bold text-cocoa-900">Why We Built {{ SITE_NAME }}</h2>
+            <p class="text-sm text-cocoa-700 leading-relaxed">
+                During birthdays, weddings, baby showers, housewarmings, and milestone celebrations, guests genuinely want to bring something useful — yet without coordination, hosts often receive duplicate items or gifts they do not need.
+            </p>
+            <p class="text-sm text-cocoa-700 leading-relaxed">
+                <strong>{{ SITE_NAME }}</strong> (<strong>wishkro.in</strong>) solves this by letting individuals and couples curate a private, beautifully organized wishlist with approximate prices in Indian Rupees (₹), reference photos, and priority tags, then share it with loved ones using a private link or downloadable QR Invitation Card.
+            </p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white/75 rounded-2xl p-5 border border-cocoa-200">
+                <div class="text-2xl mb-2">🔒</div>
+                <h3 class="text-sm font-bold text-cocoa-900">Private by Default</h3>
+                <p class="text-xs text-cocoa-700 mt-1 leading-relaxed">
+                    Wishlists stay unlisted from public search directories and support optional passcode locks and Surprise Mode.
+                </p>
+            </div>
+            <div class="bg-white/75 rounded-2xl p-5 border border-cocoa-200">
+                <div class="text-2xl mb-2">💌</div>
+                <h3 class="text-sm font-bold text-cocoa-900">QR Invitation Cards</h3>
+                <p class="text-xs text-cocoa-700 mt-1 leading-relaxed">
+                    Every registry includes a shareable digital invitation card with a custom QR code ready for WhatsApp or print.
+                </p>
+            </div>
+            <div class="bg-white/75 rounded-2xl p-5 border border-cocoa-200">
+                <div class="text-2xl mb-2">🤝</div>
+                <h3 class="text-sm font-bold text-cocoa-900">Group Gifting</h3>
+                <p class="text-xs text-cocoa-700 mt-1 leading-relaxed">
+                    Friends and family can contribute together toward bigger gifts while atomic reservations prevent double-booking.
+                </p>
+            </div>
+        </section>
+
+        <section class="pt-2 flex flex-wrap gap-3">
+            <a href="{% url 'core:sample_wishlist' %}" class="btn-blush px-6 py-3 rounded-xl text-xs shadow-sm">
+                View a Sample Wishlist »
+            </a>
+            <a href="{% url 'core:contact' %}" class="px-6 py-3 rounded-xl text-xs font-bold bg-white border border-cocoa-200 text-cocoa-900 hover:bg-blush-50 transition">
+                Contact Support
+            </a>
+        </section>
+    </div>
+</div>
+{% endblock %}

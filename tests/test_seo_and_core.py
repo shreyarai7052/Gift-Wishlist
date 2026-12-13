@@ -1,13 +1,22 @@
 import pytest
 from django.urls import reverse
-from apps.core.views import LandingPageView, PrivacyPolicyView, TermsView, SampleWishlistView
+from apps.core.views import (
+    LandingPageView,
+    PrivacyPolicyView,
+    TermsView,
+    AboutView,
+    ContactView,
+    SampleWishlistView,
+)
 
 
 @pytest.mark.django_db
-def test_seo_and_legal_endpoints(client, rf):
+def test_seo_and_legal_endpoints(client, rf, settings):
     for view_cls, path, marker in [
         (LandingPageView, '/', 'id="faq"'),
-        (PrivacyPolicyView, '/privacy/', 'Privacy Policy'),
+        (AboutView, '/about/', 'About WishKro'),
+        (ContactView, '/contact/', 'support@wishkro.in'),
+        (PrivacyPolicyView, '/privacy/', 'Google AdSense'),
         (TermsView, '/terms/', 'Terms &amp; Conditions'),
     ]:
         request = rf.get(path)
@@ -20,6 +29,7 @@ def test_seo_and_legal_endpoints(client, rf):
     robots_resp = client.get(reverse('core:robots'))
     assert robots_resp.status_code == 200
     robots_body = robots_resp.content.decode()
+    assert 'User-agent: Mediapartners-Google' in robots_body
     assert 'Disallow: /w/' in robots_body
     assert 'Sitemap:' in robots_body
 
@@ -27,12 +37,28 @@ def test_seo_and_legal_endpoints(client, rf):
     assert sitemap_resp.status_code == 200
     assert 'application/xml' in sitemap_resp['Content-Type']
     sitemap_body = sitemap_resp.content.decode()
+    assert '/about/' in sitemap_body
+    assert '/contact/' in sitemap_body
     assert '/privacy/' in sitemap_body
     assert '/terms/' in sitemap_body
 
     google_resp = client.get(reverse('core:google_verification'))
     assert google_resp.status_code == 200
     assert google_resp.content.decode().strip() == 'google-site-verification: googlecf71a4831f6f190d.html'
+
+    # ads.txt and AdSense head integration when ADSENSE_CLIENT_ID is configured
+    settings.ADSENSE_CLIENT_ID = 'ca-pub-1234567890123456'
+    ads_resp = client.get(reverse('core:ads_txt'))
+    assert ads_resp.status_code == 200
+    assert ads_resp.content.decode().strip() == 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0'
+
+    ad_req = rf.get('/')
+    ad_req.user = type('Anon', (), {'is_authenticated': False})()
+    ad_resp = LandingPageView.as_view()(ad_req)
+    ad_resp.render()
+    ad_html = ad_resp.content.decode()
+    assert 'meta name="google-adsense-account" content="ca-pub-1234567890123456"' in ad_html
+    assert 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456' in ad_html
 
 
 @pytest.mark.django_db

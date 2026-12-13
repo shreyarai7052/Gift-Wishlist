@@ -15,7 +15,8 @@ env = environ.Env(
     EMAIL_BACKEND=(str, 'django.core.mail.backends.console.EmailBackend'),
     DEFAULT_FROM_EMAIL=(str, 'WishKro Registry <noreply@wishkro.in>'),
     SITE_NAME=(str, 'WishKro'),
-    SITE_DOMAIN=(str, 'http://localhost:8000')
+    SITE_DOMAIN=(str, 'http://localhost:8000'),
+    ADSENSE_CLIENT_ID=(str, ''),
 )
 
 # Read .env file if it exists
@@ -215,3 +216,4 @@ DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL')
 
 SITE_NAME = env('SITE_NAME')
 SITE_DOMAIN = env('SITE_DOMAIN')
+ADSENSE_CLIENT_ID = env('ADSENSE_CLIENT_ID')
