@@ -16,7 +16,7 @@ env = environ.Env(
     DEFAULT_FROM_EMAIL=(str, 'WishKro Registry <noreply@wishkro.in>'),
     SITE_NAME=(str, 'WishKro'),
     SITE_DOMAIN=(str, 'http://localhost:8000'),
-    ADSENSE_CLIENT_ID=(str, ''),
+    ADSENSE_CLIENT_ID=(str, 'ca-pub-6492398438484292'),
 )
 
 # Read .env file if it exists
@@ -217,4 +217,4 @@ DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL')
 _raw_site_name = env('SITE_NAME')
 SITE_NAME = 'WishKro' if not _raw_site_name or _raw_site_name == 'GiftWish' else _raw_site_name
 SITE_DOMAIN = env('SITE_DOMAIN')
-ADSENSE_CLIENT_ID = env('ADSENSE_CLIENT_ID')
+ADSENSE_CLIENT_ID = env('ADSENSE_CLIENT_ID') or 'ca-pub-6492398438484292'
