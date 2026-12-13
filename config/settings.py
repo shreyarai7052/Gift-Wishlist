@@ -214,6 +214,7 @@ LOGOUT_REDIRECT_URL = 'core:landing'
 EMAIL_BACKEND = env('EMAIL_BACKEND')
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL')
 
-SITE_NAME = env('SITE_NAME')
+_raw_site_name = env('SITE_NAME')
+SITE_NAME = 'WishKro' if not _raw_site_name or _raw_site_name == 'GiftWish' else _raw_site_name
 SITE_DOMAIN = env('SITE_DOMAIN')
 ADSENSE_CLIENT_ID = env('ADSENSE_CLIENT_ID')
