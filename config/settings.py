@@ -13,8 +13,8 @@ env = environ.Env(
     ALLOWED_HOSTS=(list, ['127.0.0.1', 'localhost']),
     DATABASE_URL=(str, f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
     EMAIL_BACKEND=(str, 'django.core.mail.backends.console.EmailBackend'),
-    DEFAULT_FROM_EMAIL=(str, 'WishKro Registry <noreply@wishkro.in>'),
-    SITE_NAME=(str, 'WishKro'),
+    DEFAULT_FROM_EMAIL=(str, 'wishkro Registry <noreply@wishkro.in>'),
+    SITE_NAME=(str, 'wishkro'),
     SITE_DOMAIN=(str, 'http://localhost:8000'),
     ADSENSE_CLIENT_ID=(str, 'ca-pub-6492398438484292'),
 )
@@ -215,6 +215,6 @@ EMAIL_BACKEND = env('EMAIL_BACKEND')
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL')
 
 _raw_site_name = env('SITE_NAME')
-SITE_NAME = 'WishKro' if not _raw_site_name or _raw_site_name == 'GiftWish' else _raw_site_name
+SITE_NAME = 'wishkro' if not _raw_site_name or _raw_site_name.lower() in {'giftwish', 'wishkro'} else _raw_site_name
 SITE_DOMAIN = env('SITE_DOMAIN')
 ADSENSE_CLIENT_ID = env('ADSENSE_CLIENT_ID') or 'ca-pub-6492398438484292'

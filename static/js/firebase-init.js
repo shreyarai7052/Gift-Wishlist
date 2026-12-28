@@ -43,7 +43,7 @@ function setAuthStatus(message, isError = false) {
 }
 
 async function syncFirebaseUserWithBackend(user) {
-    setAuthStatus('Signing you into your GiftWish dashboard...');
+    setAuthStatus('Signing you into your wishkro dashboard...');
     const idToken = await user.getIdToken();
     const email = user.email || (user.providerData && user.providerData[0] && user.providerData[0].email) || '';
 
