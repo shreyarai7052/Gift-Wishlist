@@ -83,7 +83,16 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                    <a href="{{ INSTAGRAM_URL }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Follow @{{ INSTAGRAM_HANDLE }} on Instagram"
+                       title="Follow @{{ INSTAGRAM_HANDLE }} on Instagram"
+                       class="inline-flex items-center justify-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl bg-pink-50/90 border border-pink-200 text-pink-600 hover:bg-pink-100 hover:text-pink-700 text-xs font-bold shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500">
+                        {% include 'partials/instagram_icon.html' with icon_class='w-4 h-4 shrink-0' %}
+                        <span class="hidden lg:inline">Instagram</span>
+                    </a>
                     {% if user.is_authenticated %}
                         <a href="{% url 'wishlists:dashboard' %}" class="hidden sm:inline-block text-sm font-semibold text-cocoa-700 hover:text-blush-700 px-3 py-2 rounded-lg transition">
                             My Wishlists
@@ -111,10 +120,10 @@
                             </div>
                         </div>
                     {% else %}
-                        <a href="{% url 'accounts:login' %}" class="text-sm font-semibold text-cocoa-900 hover:text-blush-700 px-3 py-2">
+                        <a href="{% url 'accounts:login' %}" class="text-xs sm:text-sm font-semibold text-cocoa-900 hover:text-blush-700 px-2 sm:px-3 py-2 whitespace-nowrap">
                             Log In
                         </a>
-                        <a href="{% url 'accounts:signup' %}" class="btn-blush inline-flex items-center text-sm px-4 py-2 rounded-xl shadow-sm">
+                        <a href="{% url 'accounts:signup' %}" class="btn-blush inline-flex items-center text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl shadow-sm whitespace-nowrap">
                             Get Started »
                         </a>
                     {% endif %}
@@ -166,6 +175,15 @@
                 <a href="{% url 'core:privacy' %}" class="hover:text-blush-700 transition">Privacy Policy</a>
                 <span class="text-cocoa-300">•</span>
                 <a href="{% url 'core:terms' %}" class="hover:text-blush-700 transition">Terms &amp; Conditions</a>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="{{ INSTAGRAM_URL }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white hover:from-pink-700 hover:to-rose-600 text-xs font-bold shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500">
+                    {% include 'partials/instagram_icon.html' with icon_class='w-4 h-4 shrink-0' %}
+                    <span>Follow @{{ INSTAGRAM_HANDLE }} on Instagram ↗</span>
+                </a>
             </div>
             <span class="text-[11px] font-medium text-cocoa-900/80">🎀 <span class="font-extrabold"><span class="text-pink-600">Wish</span><span class="text-black">Kro</span></span> © 2026 • Private Wishlist &amp; Gift Registry Platform</span>
         </div>

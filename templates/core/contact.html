@@ -21,9 +21,16 @@
                 <p class="text-sm text-cocoa-700 leading-relaxed">
                     For account help, feedback, bug reports, or privacy/data deletion requests, write to us at:
                 </p>
-                <p class="pt-1">
+                <p class="pt-1 flex flex-wrap items-center gap-4">
                     <a href="mailto:support@wishkro.in" class="text-sm font-bold text-blush-700 hover:underline">
                         support@wishkro.in
+                    </a>
+                    <a href="{{ INSTAGRAM_URL }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-50 border border-pink-200 text-pink-700 hover:bg-pink-100 text-xs font-bold transition">
+                        {% include 'partials/instagram_icon.html' with icon_class='w-3.5 h-3.5' %}
+                        <span>Instagram @{{ INSTAGRAM_HANDLE }} ↗</span>
                     </a>
                 </p>
             </div>

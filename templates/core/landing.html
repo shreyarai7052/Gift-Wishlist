@@ -11,6 +11,7 @@
   "name": "{{ SITE_NAME }}",
   "alternateName": ["WishKro", "WishKro Gift Registry"],
   "url": "{{ request.scheme }}://{{ request.get_host }}/",
+  "sameAs": ["{{ INSTAGRAM_URL }}"],
   "description": "Private wishlist and gift registry platform for birthdays, weddings, baby showers, and special occasions with duplicate-gift prevention."
 }
 </script>
@@ -106,12 +107,25 @@
         </p>
         {% endif %}
 
-        <div class="mt-8 flex justify-center">
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#how-it-works" class="glass-pill inline-flex items-center gap-3 px-4 py-2 rounded-full shadow-sm hover:bg-white/85 transition">
                 <span class="w-8 h-8 rounded-full bg-cocoa-900 text-blush-100 flex items-center justify-center text-sm font-bold">🎀</span>
                 <span class="text-left leading-tight">
                     <span class="block text-[10px] font-bold uppercase tracking-wider text-cocoa-700">By</span>
                     <span class="block text-xs font-bold text-cocoa-900">@wishkro • Private Link &amp; QR</span>
+                </span>
+            </a>
+
+            <a href="{{ INSTAGRAM_URL }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="glass-pill inline-flex items-center gap-2.5 px-4 py-2 rounded-full shadow-sm border border-pink-200 hover:bg-pink-50/90 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500">
+                <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-pink-600 to-amber-500 text-white flex items-center justify-center shadow-xs">
+                    {% include 'partials/instagram_icon.html' with icon_class='w-4 h-4' %}
+                </span>
+                <span class="text-left leading-tight">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-pink-600">Instagram</span>
+                    <span class="block text-xs font-bold text-cocoa-900">@{{ INSTAGRAM_HANDLE }} ↗</span>
                 </span>
             </a>
         </div>
