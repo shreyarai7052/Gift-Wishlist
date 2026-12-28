@@ -1,8 +1,8 @@
-# wishkro — Production-Ready Wishlist & Gift Registry Web Platform
+# WishKro — Production-Ready Wishlist & Gift Registry Web Platform
 
 A modern, full-stack gift registry and wishlist platform built with Python 3.12+, Django 5, HTMX, Tailwind CSS, Pillow, and QRCode.
 
-Guests frequently buy duplicate or unwanted gifts because they lack insight into what the recipients need. wishkro empowers individuals and couples to publish custom registries (for weddings, birthdays, baby showers, and life moments) accessible through short custom URLs or scannable QR cards, featuring **atomic database row-locking** that guarantees zero duplicate reservations.
+Guests frequently buy duplicate or unwanted gifts because they lack insight into what the recipients need. WishKro empowers individuals and couples to publish custom registries (for weddings, birthdays, baby showers, and life moments) accessible through short custom URLs or scannable QR cards, featuring **atomic database row-locking** that guarantees zero duplicate reservations.
 
 ---
 

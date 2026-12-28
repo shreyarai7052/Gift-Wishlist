@@ -14,7 +14,7 @@ from apps.core.views import (
 def test_seo_and_legal_endpoints(client, rf, settings):
     for view_cls, path, marker in [
         (LandingPageView, '/', 'id="faq"'),
-        (AboutView, '/about/', 'About wishkro'),
+        (AboutView, '/about/', 'About WishKro'),
         (ContactView, '/contact/', 'support@wishkro.in'),
         (PrivacyPolicyView, '/privacy/', 'Google AdSense'),
         (TermsView, '/terms/', 'Terms &amp; Conditions'),
@@ -71,9 +71,8 @@ def test_landing_has_sample_wishlist_cta_and_sample_page_renders(rf):
     assert 'Create Your Wishlist' in landing_html
     assert 'View a sample wishlist' in landing_html
     assert '/sample-wishlist/' in landing_html
-    assert 'wishkro' in landing_html
+    assert 'WishKro' in landing_html
     assert 'GiftWish' not in landing_html
-    assert 'WishKro' not in landing_html
 
     sample_req = rf.get('/sample-wishlist/')
     sample_req.user = type('Anon', (), {'is_authenticated': False})()
