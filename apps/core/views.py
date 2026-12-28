@@ -1,11 +1,12 @@
 import io
 from django.conf import settings
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.urls import reverse
 from django.views import View
 from django.views.generic import TemplateView
 from apps.wishlists.models import Wishlist, Item
 from apps.wishlists.services import _build_qr_pil_image, render_invitation_card_png, build_whatsapp_share_url
+from .guides_data import get_all_guides, get_guide_by_slug
 
 class LandingPageView(TemplateView):
     template_name = 'core/landing.html'
@@ -14,6 +15,7 @@ class LandingPageView(TemplateView):
         context = super().get_context_data(**kwargs)
         # All wishlists are private to link holders; do not show user wishlists on public landing page
         context['sample_wishlists'] = []
+        context['featured_guides'] = get_all_guides()[:3]
         return context
 
 class PrivacyPolicyView(TemplateView):
@@ -27,6 +29,41 @@ class AboutView(TemplateView):
 
 class ContactView(TemplateView):
     template_name = 'core/contact.html'
+
+
+class GuideListView(TemplateView):
+    """Display the public WishKro Gift Ideas & Registry Guides hub."""
+    template_name = 'core/guides_list.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        all_guides = get_all_guides()
+        selected_category = self.request.GET.get('category', '').strip()
+        categories = sorted({g['category'] for g in all_guides})
+        if selected_category and selected_category in categories:
+            filtered = [g for g in all_guides if g['category'] == selected_category]
+        else:
+            filtered = all_guides
+            selected_category = ''
+        context['guides'] = filtered
+        context['categories'] = categories
+        context['selected_category'] = selected_category
+        return context
+
+
+class GuideDetailView(TemplateView):
+    """Display a single rich editorial gift guide article."""
+    template_name = 'core/guide_detail.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        slug = self.kwargs.get('slug', '')
+        guide = get_guide_by_slug(slug)
+        if not guide:
+            raise Http404("Gift guide not found.")
+        context['guide'] = guide
+        context['related_guides'] = [g for g in get_all_guides() if g['slug'] != slug][:3]
+        return context
 
 
 class SampleWishlistView(TemplateView):
@@ -246,6 +283,11 @@ class SitemapXmlView(View):
     def get(self, request):
         urls = [
             (request.build_absolute_uri(reverse('core:landing')), 'weekly', '1.0'),
+            (request.build_absolute_uri(reverse('core:guides_list')), 'weekly', '0.9'),
+            *[
+                (request.build_absolute_uri(reverse('core:guide_detail', kwargs={'slug': g['slug']})), 'monthly', '0.8')
+                for g in get_all_guides()
+            ],
             (request.build_absolute_uri(reverse('core:about')), 'monthly', '0.8'),
             (request.build_absolute_uri(reverse('core:contact')), 'monthly', '0.7'),
             (request.build_absolute_uri(reverse('core:privacy')), 'monthly', '0.6'),

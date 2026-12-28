@@ -62,16 +62,13 @@
 <section id="hero" class="py-16 lg:py-24">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
         <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-cocoa-900/80 mb-3">
-            Gift Registry &amp; Wishlist Platform
+            Private Gift Registry &amp; Wishlist Platform
         </p>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-cocoa-900 tracking-tight leading-tight">
-            shop through my wishlist for fun
+            Create Private Wishlists &amp; QR Gift Registries
         </h1>
-        <p class="mt-4 text-sm font-bold text-cocoa-900/90">
-            Wishlist introduction
-        </p>
-        <p class="mt-1.5 text-base sm:text-lg font-medium text-cocoa-900/90 max-w-xl mx-auto leading-relaxed">
-            share the gifts you genuinely love for birthdays, weddings &amp; special days — zero duplicate surprises &lt;3
+        <p class="mt-4 text-base sm:text-lg font-medium text-cocoa-900/90 max-w-xl mx-auto leading-relaxed">
+            Organize gifts in Indian Rupees (₹) for birthdays, weddings, baby showers &amp; housewarmings, share a custom QR invitation card, and prevent duplicate gifts automatically.
         </p>
 
         <div class="mt-8 flex flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 w-full max-w-2xl mx-auto">
@@ -253,7 +250,52 @@
     </div>
 </section>
 
-<!-- Section 5: FAQ -->
+<!-- Section 5: Featured Gift Guides -->
+{% if featured_guides %}
+<section id="guides" class="py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-blush-700 mb-1">Curated Planning Resources</p>
+                <h2 class="text-2xl sm:text-3xl font-black text-cocoa-900">Gift Ideas &amp; Registry Guides (INR)</h2>
+                <p class="mt-1.5 text-sm text-cocoa-700">Practical checklists and budget breakdowns to help you plan thoughtful celebrations across India.</p>
+            </div>
+            <a href="{% url 'core:guides_list' %}" class="glass-pill px-5 py-2.5 rounded-xl text-xs font-bold text-cocoa-900 hover:bg-white transition whitespace-nowrap self-start sm:self-auto">
+                Explore All 12 Guides →
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for g in featured_guides %}
+            <article class="glass-card rounded-3xl p-6 border border-cocoa-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blush-100 border border-[#F3BFB2] text-[11px] font-bold text-blush-700">
+                            <span>{{ g.emoji }}</span>
+                            <span>{{ g.category }}</span>
+                        </span>
+                        <span class="text-[11px] text-cocoa-500 font-semibold">{{ g.read_time }}</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-cocoa-900 leading-snug">
+                        <a href="{% url 'core:guide_detail' slug=g.slug %}" class="hover:text-blush-700 transition">
+                            {{ g.title }}
+                        </a>
+                    </h3>
+                    <p class="text-xs text-cocoa-700 mt-2 leading-relaxed">{{ g.summary }}</p>
+                </div>
+                <div class="mt-5 pt-3 border-t border-cocoa-200/70">
+                    <a href="{% url 'core:guide_detail' slug=g.slug %}" class="text-xs font-bold text-blush-700 hover:underline">
+                        Read Guide →
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Section 6: FAQ -->
 <section id="faq" class="py-10">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="glass-card rounded-3xl p-8 sm:p-10 shadow-md">

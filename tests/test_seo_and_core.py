@@ -1,11 +1,16 @@
+import html as html_lib
 import pytest
+from django.http import Http404
 from django.urls import reverse
+from apps.core.guides_data import get_all_guides
 from apps.core.views import (
     LandingPageView,
     PrivacyPolicyView,
     TermsView,
     AboutView,
     ContactView,
+    GuideListView,
+    GuideDetailView,
     SampleWishlistView,
 )
 
@@ -37,6 +42,8 @@ def test_seo_and_legal_endpoints(client, rf, settings):
     assert sitemap_resp.status_code == 200
     assert 'application/xml' in sitemap_resp['Content-Type']
     sitemap_body = sitemap_resp.content.decode()
+    assert '/guides/' in sitemap_body
+    assert '/guides/birthday-gift-ideas-india-by-budget/' in sitemap_body
     assert '/about/' in sitemap_body
     assert '/contact/' in sitemap_body
     assert '/privacy/' in sitemap_body
@@ -105,3 +112,35 @@ def test_api_index_remote_db_bootstrap_runs_cleanly(monkeypatch):
     monkeypatch.setenv('DATABASE_URL', 'postgres://dummy')
     vercel_index._ensure_remote_db_ready()
     assert Category.objects.exists()
+
+
+@pytest.mark.django_db
+def test_gift_guides_hub_and_detail_pages(rf):
+    anon = type('Anon', (), {'is_authenticated': False})()
+    guides = get_all_guides()
+    assert len(guides) >= 12
+
+    hub_req = rf.get(reverse('core:guides_list'))
+    hub_req.user = anon
+    hub_resp = GuideListView.as_view()(hub_req)
+    hub_resp.render()
+    assert hub_resp.status_code == 200
+    hub_html = html_lib.unescape(hub_resp.content.decode())
+    assert 'Gift Guides' in hub_html
+    assert guides[0]['title'] in hub_html
+
+    for g in guides:
+        url = reverse('core:guide_detail', kwargs={'slug': g['slug']})
+        req = rf.get(url)
+        req.user = anon
+        resp = GuideDetailView.as_view()(req, slug=g['slug'])
+        resp.render()
+        assert resp.status_code == 200
+        page_html = resp.content.decode()
+        assert g['title'] in html_lib.unescape(page_html)
+        assert '"@type": "Article"' in page_html
+
+    missing_req = rf.get('/guides/non-existent-guide/')
+    missing_req.user = anon
+    with pytest.raises(Http404):
+        GuideDetailView.as_view()(missing_req, slug='non-existent-guide')

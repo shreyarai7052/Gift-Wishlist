@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Gift Guides &amp; Registry Ideas in India (INR) - {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Browse practical gift guides and wishlist planning checklists in Indian Rupees (₹) for birthdays, Indian weddings, Griha Pravesh housewarmings, baby showers, and group gifting.{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <!-- Hub Header -->
+    <div class="max-w-3xl mx-auto text-center mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-blush-700 mb-2">
+            Editorial Resource Hub
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-black text-cocoa-900 tracking-tight leading-tight">
+            <span class="text-pink-600">Wish</span><span class="text-black">Kro</span> Gift Guides &amp; Ideas
+        </h1>
+        <p class="mt-3 text-sm sm:text-base font-medium text-cocoa-900/85 leading-relaxed">
+            Practical, clutter-free gift planning checklists, Indian Rupee (₹) budget breakdowns, and etiquette tips for weddings, birthdays, Griha Pravesh, baby showers, and celebrations.
+        </p>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <a href="{% url 'core:guides_list' %}"
+           class="px-4 py-2 rounded-full text-xs font-bold transition shadow-sm {% if not selected_category %}bg-cocoa-900 text-white{% else %}glass-pill text-cocoa-900 hover:bg-white{% endif %}">
+            All Guides ({{ guides|length }})
+        </a>
+        {% for cat in categories %}
+        <a href="{% url 'core:guides_list' %}?category={{ cat|urlencode }}"
+           class="px-4 py-2 rounded-full text-xs font-bold transition shadow-sm {% if selected_category == cat %}bg-blush-600 text-white{% else %}glass-pill text-cocoa-900 hover:bg-white{% endif %}">
+            {{ cat }}
+        </a>
+        {% endfor %}
+    </div>
+
+    <!-- Guides Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for guide in guides %}
+        <article class="glass-card rounded-3xl shadow-sm hover:shadow-md transition flex flex-col justify-between p-6 border border-cocoa-200">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blush-100 border border-[#F3BFB2] text-[11px] font-bold text-blush-700">
+                        <span>{{ guide.emoji }}</span>
+                        <span>{{ guide.category }}</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-cocoa-500">{{ guide.read_time }}</span>
+                </div>
+
+                <h2 class="text-lg font-extrabold text-cocoa-900 leading-snug">
+                    <a href="{% url 'core:guide_detail' slug=guide.slug %}" class="hover:text-blush-700 transition">
+                        {{ guide.title }}
+                    </a>
+                </h2>
+
+                <p class="mt-2.5 text-xs sm:text-sm text-cocoa-700 leading-relaxed">
+                    {{ guide.summary }}
+                </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-cocoa-200/70 flex items-center justify-between">
+                <span class="text-[11px] text-cocoa-500">Updated {{ guide.updated_date }}</span>
+                <a href="{% url 'core:guide_detail' slug=guide.slug %}"
+                   class="text-xs font-bold text-blush-700 hover:underline">
+                    Read Guide →
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="mt-14 glass-card rounded-3xl p-8 sm:p-10 text-center max-w-3xl mx-auto shadow-md border border-[#F3BFB2]">
+        <h2 class="text-2xl font-black text-cocoa-900">Ready to Build Your Own Wishlist?</h2>
+        <p class="text-sm text-cocoa-700 mt-2 max-w-xl mx-auto">
+            Turn these gift ideas into a private, duplicate-free wishlist with Indian Rupee (₹) budgets and a downloadable QR Invitation Card.
+        </p>
+        <div class="mt-6 flex flex-row items-center justify-center gap-3">
+            {% if user.is_authenticated %}
+                <a href="{% url 'wishlists:create' %}" class="btn-blush px-6 py-3 rounded-xl text-xs sm:text-sm shadow-sm">
+                    + Create Wishlist »
+                </a>
+            {% else %}
+                <a href="{% url 'accounts:signup' %}" class="btn-blush px-6 py-3 rounded-xl text-xs sm:text-sm shadow-sm">
+                    Create Your Wishlist »
+                </a>
+            {% endif %}
+            <a href="{% url 'core:sample_wishlist' %}" class="glass-pill px-6 py-3 rounded-xl text-xs sm:text-sm font-bold text-cocoa-900 hover:bg-white transition">
+                View Sample Wishlist
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
