@@ -6,6 +6,7 @@ from django.views import View
 from django.views.generic import TemplateView
 from apps.wishlists.models import Wishlist, Item
 from apps.wishlists.services import _build_qr_pil_image, render_invitation_card_png, build_whatsapp_share_url
+from apps.accounts.forms import LoginForm, SignUpForm
 from .guides_data import get_all_guides, get_guide_by_slug
 
 class LandingPageView(TemplateView):
@@ -15,6 +16,17 @@ class LandingPageView(TemplateView):
         context = super().get_context_data(**kwargs)
         # All wishlists are private to link holders; do not show user wishlists on public landing page
         context['sample_wishlists'] = []
+        context['login_form'] = LoginForm(auto_id='home_login_%s')
+        context['signup_form'] = SignUpForm(auto_id='home_signup_%s')
+        return context
+
+
+class HowItWorksView(TemplateView):
+    """Display platform overview, supported occasions, features, and FAQ."""
+    template_name = 'core/how_it_works.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
         context['featured_guides'] = get_all_guides()[:3]
         return context
 
@@ -283,6 +295,7 @@ class SitemapXmlView(View):
     def get(self, request):
         urls = [
             (request.build_absolute_uri(reverse('core:landing')), 'weekly', '1.0'),
+            (request.build_absolute_uri(reverse('core:how_it_works')), 'monthly', '0.9'),
             (request.build_absolute_uri(reverse('core:guides_list')), 'weekly', '0.9'),
             *[
                 (request.build_absolute_uri(reverse('core:guide_detail', kwargs={'slug': g['slug']})), 'monthly', '0.8')

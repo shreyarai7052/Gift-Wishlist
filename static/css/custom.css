@@ -1,51 +1,48 @@
-/* Coquette / Warm Blush-Cocoa Aesthetic Theme */
+/* WishKro Pink & Black Theme on Clean White / Light Pink Surfaces */
 body.coquette-theme {
-    background-color: #DFD2C8;
-    background-image:
-        linear-gradient(rgba(165, 146, 134, 0.34), rgba(165, 146, 134, 0.42)),
-        url('/static/images/aesthetic-bg.jpg');
-    background-size: cover;
-    background-position: center center;
+    background-color: #FFF5F8;
+    background-image: linear-gradient(180deg, #FFF5F8 0%, #FFFFFF 55%, #FFEAF1 100%);
     background-attachment: fixed;
-    background-repeat: no-repeat;
-    color: #4A2C1D;
+    color: #111111;
 }
 
 .glass-card {
-    background-color: rgba(253, 248, 244, 0.86);
+    background-color: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(231, 216, 206, 0.9);
+    border: 1px solid #FBCFE8;
 }
 
 .glass-pill {
-    background-color: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.65);
+    background-color: #FFFFFF;
+    border: 1px solid #FBCFE8;
 }
 
 .btn-blush {
-    background-color: #FFDAD0;
-    color: #A84A3A;
-    border: 1px solid #F3BFB2;
+    background-color: #DB2777;
+    color: #FFFFFF;
+    border: 1px solid #DB2777;
     font-weight: 700;
     transition: all 0.18s ease;
 }
 .btn-blush:hover {
-    background-color: #FFCCBE;
-    color: #8C3729;
-    box-shadow: 0 4px 14px rgba(168, 74, 58, 0.16);
+    background-color: #BE185D;
+    border-color: #BE185D;
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(219, 39, 119, 0.22);
 }
 
 .btn-cocoa {
-    background-color: #5C3A28;
-    color: #FFF9F5;
+    background-color: #111111;
+    color: #FFFFFF;
+    border: 1px solid #111111;
     font-weight: 700;
     transition: all 0.18s ease;
 }
 .btn-cocoa:hover {
-    background-color: #43281B;
+    background-color: #27272A;
+    border-color: #27272A;
+    color: #FFFFFF;
 }
 
 /* Form inputs */
@@ -53,40 +50,49 @@ body.coquette-theme {
     width: 100%;
     padding: 0.68rem 0.9rem;
     border-radius: 0.65rem;
-    border: 1px solid #DFCCC1;
-    background-color: #ffffff;
-    color: #4A2C1D;
+    border: 1px solid #F9A8D4;
+    background-color: #FFFFFF;
+    color: #111111;
     font-size: 0.875rem;
     line-height: 1.25rem;
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 .input-field::placeholder {
-    color: #A98E80;
+    color: #9CA3AF;
 }
 .input-field:focus {
     outline: none;
-    border-color: #D48573;
-    box-shadow: 0 0 0 3px rgba(255, 218, 208, 0.65);
+    border-color: #DB2777;
+    box-shadow: 0 0 0 3px rgba(251, 207, 232, 0.7);
 }
 .file-input-field {
     width: 100%;
     font-size: 0.875rem;
-    color: #6B4A39;
+    color: #111111;
 }
 .file-input-field::file-selector-button {
     margin-right: 0.75rem;
     padding: 0.5rem 1rem;
     border-radius: 0.5rem;
-    border: 1px solid #F3BFB2;
+    border: 1px solid #F9A8D4;
     font-size: 0.875rem;
     font-weight: 600;
-    background-color: #FFDAD0;
-    color: #A84A3A;
+    background-color: #FCE7F3;
+    color: #BE185D;
     cursor: pointer;
     transition: background-color 0.15s ease;
 }
 .file-input-field::file-selector-button:hover {
-    background-color: #FFCCBE;
+    background-color: #FBCFE8;
+}
+
+/* Hide scrollbars cleanly for mobile horizontal card swipe strip */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
 /* Print styles for invitation cards and QR code downloads */
@@ -101,7 +107,7 @@ body.coquette-theme {
         font-family: serif;
     }
     .print-card {
-        border: 2px solid #e7d8ce !important;
+        border: 2px solid #FBCFE8 !important;
         box-shadow: none !important;
         background: white !important;
         page-break-inside: avoid;

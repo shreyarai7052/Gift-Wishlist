@@ -106,12 +106,12 @@
 
         <!-- Actionable Checklist -->
         {% if guide.checklist %}
-        <section class="bg-blush-50/90 rounded-2xl p-6 border border-[#F3BFB2]">
-            <h2 class="text-base sm:text-lg font-extrabold text-cocoa-900 mb-3">Host Planning Checklist</h2>
-            <ul class="space-y-2 text-sm text-cocoa-800">
+        <section class="bg-pink-50/90 rounded-2xl p-6 border border-pink-200">
+            <h2 class="text-base sm:text-lg font-extrabold text-black mb-3">Host Planning Checklist</h2>
+            <ul class="space-y-2 text-sm text-black">
                 {% for tip in guide.checklist %}
                 <li class="flex items-start gap-2">
-                    <span class="text-blush-700 font-bold">✓</span>
+                    <span class="text-pink-600 font-bold">✓</span>
                     <span>{{ tip }}</span>
                 </li>
                 {% endfor %}

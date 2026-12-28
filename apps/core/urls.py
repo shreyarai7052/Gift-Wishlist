@@ -1,6 +1,7 @@
 from django.urls import path
 from .views import (
     LandingPageView,
+    HowItWorksView,
     PrivacyPolicyView,
     TermsView,
     AboutView,
@@ -21,6 +22,7 @@ app_name = 'core'
 
 urlpatterns = [
     path('', LandingPageView.as_view(), name='landing'),
+    path('how-it-works/', HowItWorksView.as_view(), name='how_it_works'),
     path('about/', AboutView.as_view(), name='about'),
     path('contact/', ContactView.as_view(), name='contact'),
     path('guides/', GuideListView.as_view(), name='guides_list'),

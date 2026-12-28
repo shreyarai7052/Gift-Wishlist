@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ SITE_NAME }} - Private Wishlist & Gift Registry for Birthdays, Weddings & Celebrations{% endblock %}
-{% block meta_description %}Create private wishlists and gift registries for birthdays, weddings, baby showers, and special moments. Share a private link or QR code and prevent duplicate gifts.{% endblock %}
+{% block title %}{{ SITE_NAME }} - Private Wishlists &amp; QR Gift Registries{% endblock %}
+{% block meta_description %}Sign up or log in to create private Indian wishlists and shareable QR gift registries in ₹ for birthdays, weddings, baby showers, and housewarmings.{% endblock %}
 
 {% block extra_head %}
 <script type="application/ld+json">
@@ -12,324 +12,164 @@
   "alternateName": ["WishKro", "WishKro Gift Registry"],
   "url": "{{ request.scheme }}://{{ request.get_host }}/",
   "sameAs": ["{{ INSTAGRAM_URL }}"],
-  "description": "Private wishlist and gift registry platform for birthdays, weddings, baby showers, and special occasions with duplicate-gift prevention."
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Do guests need an account to reserve a gift?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No! Guests simply open your shared link or scan your QR code, pick a gift, and reserve it without creating an account."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Who can see my wishlist?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Only people you share your unique link or QR code with. Wishlists are never listed in public search directories, and you can also protect any list with a secret passcode."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does duplicate-gift prevention work?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Reservations lock item quantities atomically in the database so two guests can never reserve the same final unit at the same time."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can friends contribute together for expensive gifts?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes! Enable Group Gifting on any item so multiple friends and family members can contribute partial amounts toward the full gift price."
-      }
-    }
-  ]
+  "description": "Indian gift registry platform for birthdays, weddings, baby showers, and housewarmings."
 }
 </script>
 {% endblock %}
 
 {% block content %}
-<!-- Section 1: Hero -->
-<section id="hero" class="py-16 lg:py-24">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-cocoa-900/80 mb-3">
-            Private Gift Registry &amp; Wishlist Platform
-        </p>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-cocoa-900 tracking-tight leading-tight">
-            Create Private Wishlists &amp; QR Gift Registries
-        </h1>
-        <p class="mt-4 text-base sm:text-lg font-medium text-cocoa-900/90 max-w-xl mx-auto leading-relaxed">
-            Organize gifts in Indian Rupees (₹) for birthdays, weddings, baby showers &amp; housewarmings, share a custom QR invitation card, and prevent duplicate gifts automatically.
-        </p>
+<section class="min-h-[78vh] flex flex-col justify-center py-10 sm:py-14 px-4 sm:px-6">
+    <div class="w-full max-w-md mx-auto">
+        <!-- Brand Header + Step 1 Badge + One-Line Description -->
+        <div class="text-center mb-6">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-100 border border-pink-200 text-xs font-bold text-pink-700 mb-3">
+                Step 1 • Create an account or log in to start
+            </span>
 
-        <div class="mt-8 flex flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 w-full max-w-2xl mx-auto">
-            {% if user.is_authenticated %}
-                <a href="{% url 'wishlists:dashboard' %}" class="btn-blush flex-1 sm:flex-none min-w-0 px-3 sm:px-7 py-3 sm:py-3.5 rounded-xl text-xs sm:text-base shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 focus-visible:ring-offset-2 active:scale-[0.98] inline-flex items-center justify-center text-center whitespace-nowrap">
-                    Go to My Wishlists »
-                </a>
-                <a href="{% url 'core:sample_wishlist' %}" class="glass-pill flex-1 sm:flex-none min-w-0 px-3 sm:px-7 py-3 sm:py-3.5 rounded-xl text-xs sm:text-base font-bold text-cocoa-900 hover:bg-white/95 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 focus-visible:ring-offset-2 transition shadow-sm inline-flex items-center justify-center text-center whitespace-nowrap">
-                    View a sample wishlist
-                </a>
-                <a href="{% url 'wishlists:create' %}" class="hidden sm:inline-flex glass-pill px-6 py-3.5 rounded-xl text-sm font-bold text-cocoa-900 hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 transition items-center justify-center whitespace-nowrap">
-                    + New Wishlist
-                </a>
-            {% else %}
-                <a href="{% url 'accounts:signup' %}" class="btn-blush flex-1 sm:flex-none min-w-0 px-3 sm:px-8 py-3 sm:py-3.5 rounded-xl text-xs sm:text-base shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 focus-visible:ring-offset-2 active:scale-[0.98] inline-flex items-center justify-center text-center sm:whitespace-nowrap">
-                    Create Your Wishlist »
-                </a>
-                <a href="{% url 'core:sample_wishlist' %}" class="glass-pill flex-1 sm:flex-none min-w-0 px-3 sm:px-8 py-3 sm:py-3.5 rounded-xl text-xs sm:text-base font-bold text-cocoa-900 hover:bg-white/95 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 focus-visible:ring-offset-2 transition shadow-sm inline-flex items-center justify-center text-center sm:whitespace-nowrap">
-                    View a sample wishlist
-                </a>
-            {% endif %}
+            <h1 class="text-4xl sm:text-5xl font-black tracking-tight">
+                <span class="text-pink-600">Wish</span><span class="text-black">Kro</span>
+            </h1>
+
+            <p class="mt-2 text-sm sm:text-base font-medium text-neutral-700">
+                Indian gift registries for birthdays, weddings &amp; celebrations — zero duplicate gifts.
+            </p>
         </div>
+
         {% if user.is_authenticated %}
-        <div class="mt-3 sm:hidden">
-            <a href="{% url 'wishlists:create' %}" class="glass-pill inline-flex px-5 py-2.5 rounded-xl text-xs font-bold text-cocoa-900 hover:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 transition">
-                + New Wishlist
-            </a>
+        <!-- Authenticated Quick Hub -->
+        <div class="glass-card rounded-3xl shadow-md p-6 sm:p-8 text-center space-y-5">
+            <p class="text-sm font-bold text-black">
+                Welcome back, <span class="text-pink-600">{{ user.display_name }}</span>
+            </p>
+            <div class="flex flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
+                <a href="{% url 'wishlists:dashboard' %}"
+                   class="btn-blush flex-1 px-4 py-3 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center text-center">
+                    My Wishlists »
+                </a>
+                <a href="{% url 'core:sample_wishlist' %}"
+                   class="glass-pill flex-1 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-black hover:bg-pink-50 inline-flex items-center justify-center text-center transition">
+                    View a sample wishlist
+                </a>
+            </div>
+            <div>
+                <a href="{% url 'wishlists:create' %}" class="text-xs font-bold text-pink-600 hover:underline">
+                    + Create a New Wishlist →
+                </a>
+            </div>
         </div>
         {% else %}
-        <p class="mt-3 text-xs text-cocoa-900/80">
-            Already have a wishlist?
-            <a href="{% url 'accounts:login' %}" class="font-bold text-blush-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 rounded">Log In</a>
-        </p>
+        <!-- Focused Login / Sign Up Card -->
+        <div class="glass-card rounded-3xl shadow-md p-6 sm:p-8" x-data="{ mode: 'signup' }">
+            <!-- Mode Switcher Tabs -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-pink-50 border border-pink-200 mb-6" role="tablist">
+                <button type="button"
+                        role="tab"
+                        :aria-selected="mode === 'signup'"
+                        @click="mode = 'signup'"
+                        :class="mode === 'signup' ? 'bg-pink-600 text-white shadow-xs' : 'text-black hover:text-pink-700'"
+                        class="py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                    Sign Up
+                </button>
+                <button type="button"
+                        role="tab"
+                        :aria-selected="mode === 'login'"
+                        @click="mode = 'login'"
+                        :class="mode === 'login' ? 'bg-black text-white shadow-xs' : 'text-black hover:text-pink-700'"
+                        class="py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+                    Log In
+                </button>
+            </div>
+
+            <!-- Sign Up Form -->
+            <form method="post" action="{% url 'accounts:signup' %}" x-show="mode === 'signup'" class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label for="home_signup_email" class="block text-xs font-bold text-black uppercase tracking-wider mb-1">Email Address *</label>
+                    {{ signup_form.email }}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="home_signup_primary_name" class="block text-xs font-bold text-black uppercase tracking-wider mb-1">Your Name</label>
+                        {{ signup_form.primary_name }}
+                    </div>
+                    <div>
+                        <label for="home_signup_partner_name" class="block text-xs font-bold text-black uppercase tracking-wider mb-1">Partner's Name</label>
+                        {{ signup_form.partner_name }}
+                    </div>
+                </div>
+                <div>
+                    <label for="home_signup_password1" class="block text-xs font-bold text-black uppercase tracking-wider mb-1">Password *</label>
+                    {{ signup_form.password1 }}
+                </div>
+                <div>
+                    <label for="home_signup_password2" class="block text-xs font-bold text-black uppercase tracking-wider mb-1">Confirm Password *</label>
+                    {{ signup_form.password2 }}
+                </div>
+                <button type="submit" class="btn-blush w-full py-3 px-4 rounded-xl text-sm shadow-sm">
+                    Create Free Account »
+                </button>
+            </form>
+
+            <!-- Log In Form -->
+            <form method="post" action="{% url 'accounts:login' %}" x-show="mode === 'login'" x-cloak class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label for="home_login_username" class="block text-xs font-bold text-black uppercase tracking-wider mb-1">Email Address</label>
+                    {{ login_form.username }}
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="home_login_password" class="block text-xs font-bold text-black uppercase tracking-wider">Password</label>
+                        <a href="{% url 'accounts:password_reset' %}" class="text-xs font-bold text-pink-600 hover:underline">Forgot?</a>
+                    </div>
+                    {{ login_form.password }}
+                </div>
+                <button type="submit" class="btn-cocoa w-full py-3 px-4 rounded-xl text-sm shadow-sm">
+                    Sign In to Dashboard »
+                </button>
+            </form>
+
+            <!-- Google Sign-In -->
+            <div class="relative my-5">
+                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-pink-200"></div></div>
+                <div class="relative flex justify-center text-[11px] uppercase font-bold"><span class="bg-white px-2.5 text-neutral-500">Or continue with</span></div>
+            </div>
+
+            <button type="button" onclick="window.loginWithGoogle()" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 border border-pink-200 rounded-xl shadow-xs text-sm font-bold text-black bg-white hover:bg-pink-50 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24Z"/>
+                    <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.97 0 12s.45 3.82 1.25 5.42l4.03-3.15Z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98Z"/>
+                </svg>
+                Continue with Google
+            </button>
+            <div id="firebase-auth-status" class="hidden"></div>
+        </div>
+
+        <!-- Side-by-Side Quick Action Buttons -->
+        <div class="mt-5 flex flex-row items-stretch justify-center gap-2.5 sm:gap-3 w-full">
+            <a href="{% url 'accounts:signup' %}"
+               class="btn-blush flex-1 min-w-0 px-3 py-3 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center text-center shadow-xs">
+                Create Your Wishlist »
+            </a>
+            <a href="{% url 'core:sample_wishlist' %}"
+               class="glass-pill flex-1 min-w-0 px-3 py-3 rounded-xl text-xs sm:text-sm font-bold text-black hover:bg-pink-50 inline-flex items-center justify-center text-center shadow-xs transition">
+                View a sample wishlist
+            </a>
+        </div>
         {% endif %}
 
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a href="#how-it-works" class="glass-pill inline-flex items-center gap-3 px-4 py-2 rounded-full shadow-sm hover:bg-white/85 transition">
-                <span class="w-8 h-8 rounded-full bg-cocoa-900 text-blush-100 flex items-center justify-center text-sm font-bold">🎀</span>
-                <span class="text-left leading-tight">
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-cocoa-700">By</span>
-                    <span class="block text-xs font-bold text-cocoa-900">@wishkro • Private Link &amp; QR</span>
-                </span>
+        <!-- Quick Page Links -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
+            <a href="{% url 'core:how_it_works' %}" class="text-black hover:text-pink-600 transition">How It Works →</a>
+            <span class="text-pink-300">•</span>
+            <a href="{% url 'core:guides_list' %}" class="text-black hover:text-pink-600 transition">Gift Guides →</a>
+            <span class="text-pink-300">•</span>
+            <a href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener noreferrer" class="text-pink-600 hover:underline inline-flex items-center gap-1">
+                {% include 'partials/instagram_icon.html' with icon_class='w-3.5 h-3.5' %}
+                <span>@{{ INSTAGRAM_HANDLE }}</span>
             </a>
-
-            <a href="{{ INSTAGRAM_URL }}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="glass-pill inline-flex items-center gap-2.5 px-4 py-2 rounded-full shadow-sm border border-pink-200 hover:bg-pink-50/90 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500">
-                <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-pink-600 to-amber-500 text-white flex items-center justify-center shadow-xs">
-                    {% include 'partials/instagram_icon.html' with icon_class='w-4 h-4' %}
-                </span>
-                <span class="text-left leading-tight">
-                    <span class="block text-[10px] font-bold uppercase tracking-wider text-pink-600">Instagram</span>
-                    <span class="block text-xs font-bold text-cocoa-900">@{{ INSTAGRAM_HANDLE }} ↗</span>
-                </span>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- Section 2: Occasions We Celebrate -->
-<section id="occasions" class="py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-8">
-            <p class="text-xs font-bold uppercase tracking-widest text-cocoa-900/75 mb-1">Every Milestone</p>
-            <h2 class="text-2xl sm:text-3xl font-black text-cocoa-900">Made for Every Celebration</h2>
-            <p class="mt-2 text-sm text-cocoa-900/80">Create separate registries per occasion with personalized greetings and countdowns.</p>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            <div class="glass-card rounded-2xl p-5 text-center shadow-sm">
-                <div class="text-2xl mb-2">🎂</div>
-                <h3 class="text-sm font-bold text-cocoa-900">Birthdays</h3>
-                <p class="text-[11px] text-cocoa-700 mt-0.5">Milestone &amp; yearly wishes</p>
-            </div>
-            <div class="glass-card rounded-2xl p-5 text-center shadow-sm">
-                <div class="text-2xl mb-2">💍</div>
-                <h3 class="text-sm font-bold text-cocoa-900">Weddings</h3>
-                <p class="text-[11px] text-cocoa-700 mt-0.5">Couple registries &amp; home</p>
-            </div>
-            <div class="glass-card rounded-2xl p-5 text-center shadow-sm">
-                <div class="text-2xl mb-2">🍼</div>
-                <h3 class="text-sm font-bold text-cocoa-900">Baby Showers</h3>
-                <p class="text-[11px] text-cocoa-700 mt-0.5">Nursery &amp; care essentials</p>
-            </div>
-            <div class="glass-card rounded-2xl p-5 text-center shadow-sm">
-                <div class="text-2xl mb-2">🏡</div>
-                <h3 class="text-sm font-bold text-cocoa-900">Housewarming</h3>
-                <p class="text-[11px] text-cocoa-700 mt-0.5">Kitchen &amp; cozy decor</p>
-            </div>
-            <div class="glass-card rounded-2xl p-5 text-center shadow-sm">
-                <div class="text-2xl mb-2">🥂</div>
-                <h3 class="text-sm font-bold text-cocoa-900">Anniversaries</h3>
-                <p class="text-[11px] text-cocoa-700 mt-0.5">Experiences &amp; keepsakes</p>
-            </div>
-            <div class="glass-card rounded-2xl p-5 text-center shadow-sm">
-                <div class="text-2xl mb-2">🎓</div>
-                <h3 class="text-sm font-bold text-cocoa-900">Graduations</h3>
-                <p class="text-[11px] text-cocoa-700 mt-0.5">Tech, travel &amp; next steps</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Section 3: How It Works -->
-<section id="how-it-works" class="py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="glass-card rounded-3xl p-8 sm:p-12 shadow-md">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <p class="text-xs font-bold uppercase tracking-widest text-blush-700 mb-1">Simple Flow</p>
-                <h2 class="text-2xl sm:text-3xl font-black text-cocoa-900">How <span class="text-pink-600">Wish</span><span class="text-black">Kro</span> Works</h2>
-                <p class="mt-2 text-sm text-cocoa-700">Three effortless steps for you and your guests.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white/75 rounded-2xl p-7 border border-cocoa-200 flex flex-col items-center text-center">
-                    <div class="w-12 h-12 rounded-2xl bg-blush-200 text-blush-700 border border-[#F3BFB2] flex items-center justify-center text-xl font-black mb-5">
-                        1
-                    </div>
-                    <h3 class="text-lg font-bold text-cocoa-900 mb-2">Curate Your List</h3>
-                    <p class="text-xs sm:text-sm text-cocoa-700 leading-relaxed">
-                        Add gifts from any store with links, prices, reference photos, and priorities. Enable group gifting for big-ticket dreams.
-                    </p>
-                </div>
-
-                <div class="bg-white/75 rounded-2xl p-7 border border-cocoa-200 flex flex-col items-center text-center">
-                    <div class="w-12 h-12 rounded-2xl bg-blush-200 text-blush-700 border border-[#F3BFB2] flex items-center justify-center text-xl font-black mb-5">
-                        2
-                    </div>
-                    <h3 class="text-lg font-bold text-cocoa-900 mb-2">Share Privately</h3>
-                    <p class="text-xs sm:text-sm text-cocoa-700 leading-relaxed">
-                        Only people with your private link or printable QR card can open your wishlist. Add a secret passcode anytime.
-                    </p>
-                </div>
-
-                <div class="bg-white/75 rounded-2xl p-7 border border-cocoa-200 flex items-center flex-col text-center">
-                    <div class="w-12 h-12 rounded-2xl bg-blush-200 text-blush-700 border border-[#F3BFB2] flex items-center justify-center text-xl font-black mb-5">
-                        3
-                    </div>
-                    <h3 class="text-lg font-bold text-cocoa-900 mb-2">Zero Duplicates</h3>
-                    <p class="text-xs sm:text-sm text-cocoa-700 leading-relaxed">
-                        Guests reserve gifts without signing up. Atomic locking ensures nobody buys the exact same item twice.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Section 4: Key Features -->
-<section id="features" class="py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-8">
-            <p class="text-xs font-bold uppercase tracking-widest text-cocoa-900/75 mb-1">Why Hosts Love It</p>
-            <h2 class="text-2xl sm:text-3xl font-black text-cocoa-900">Built for Thoughtful Gifting</h2>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="glass-card p-6 rounded-2xl shadow-sm">
-                <div class="text-2xl mb-2.5">🔒</div>
-                <h3 class="font-bold text-cocoa-900 mb-1">Atomic Locking</h3>
-                <p class="text-xs text-cocoa-700">Database locks guarantee two guests never reserve the same final item.</p>
-            </div>
-            <div class="glass-card p-6 rounded-2xl shadow-sm">
-                <div class="text-2xl mb-2.5">💗</div>
-                <h3 class="font-bold text-cocoa-900 mb-1">Group Gifting</h3>
-                <p class="text-xs text-cocoa-700">Friends can pool funds together toward luxury bags, tech, or travel.</p>
-            </div>
-            <div class="glass-card p-6 rounded-2xl shadow-sm">
-                <div class="text-2xl mb-2.5">💌</div>
-                <h3 class="font-bold text-cocoa-900 mb-1">Printable QR Cards</h3>
-                <p class="text-xs text-cocoa-700">Download PNG or SVG QR codes styled for physical invitations.</p>
-            </div>
-            <div class="glass-card p-6 rounded-2xl shadow-sm">
-                <div class="text-2xl mb-2.5">🤫</div>
-                <h3 class="font-bold text-cocoa-900 mb-1">Surprise Mode</h3>
-                <p class="text-xs text-cocoa-700">Hide who bought what until your celebration day.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Section 5: Featured Gift Guides -->
-{% if featured_guides %}
-<section id="guides" class="py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-                <p class="text-xs font-bold uppercase tracking-widest text-blush-700 mb-1">Curated Planning Resources</p>
-                <h2 class="text-2xl sm:text-3xl font-black text-cocoa-900">Gift Ideas &amp; Registry Guides (INR)</h2>
-                <p class="mt-1.5 text-sm text-cocoa-700">Practical checklists and budget breakdowns to help you plan thoughtful celebrations across India.</p>
-            </div>
-            <a href="{% url 'core:guides_list' %}" class="glass-pill px-5 py-2.5 rounded-xl text-xs font-bold text-cocoa-900 hover:bg-white transition whitespace-nowrap self-start sm:self-auto">
-                Explore All 12 Guides →
-            </a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {% for g in featured_guides %}
-            <article class="glass-card rounded-3xl p-6 border border-cocoa-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blush-100 border border-[#F3BFB2] text-[11px] font-bold text-blush-700">
-                            <span>{{ g.emoji }}</span>
-                            <span>{{ g.category }}</span>
-                        </span>
-                        <span class="text-[11px] text-cocoa-500 font-semibold">{{ g.read_time }}</span>
-                    </div>
-                    <h3 class="text-base font-extrabold text-cocoa-900 leading-snug">
-                        <a href="{% url 'core:guide_detail' slug=g.slug %}" class="hover:text-blush-700 transition">
-                            {{ g.title }}
-                        </a>
-                    </h3>
-                    <p class="text-xs text-cocoa-700 mt-2 leading-relaxed">{{ g.summary }}</p>
-                </div>
-                <div class="mt-5 pt-3 border-t border-cocoa-200/70">
-                    <a href="{% url 'core:guide_detail' slug=g.slug %}" class="text-xs font-bold text-blush-700 hover:underline">
-                        Read Guide →
-                    </a>
-                </div>
-            </article>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-{% endif %}
-
-<!-- Section 6: FAQ -->
-<section id="faq" class="py-10">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="glass-card rounded-3xl p-8 sm:p-10 shadow-md">
-            <div class="text-center mb-8">
-                <p class="text-xs font-bold uppercase tracking-widest text-blush-700 mb-1">Questions</p>
-                <h2 class="text-2xl sm:text-3xl font-black text-cocoa-900">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="space-y-4">
-                <div class="bg-white/75 rounded-2xl p-5 border border-cocoa-200">
-                    <h3 class="text-sm font-bold text-cocoa-900">Do my guests need to create an account?</h3>
-                    <p class="text-xs sm:text-sm text-cocoa-700 mt-1">
-                        No. Guests can open your shared link or scan your QR code, filter gifts by budget or priority, and reserve or contribute immediately without signing up.
-                    </p>
-                </div>
-                <div class="bg-white/75 rounded-2xl p-5 border border-cocoa-200">
-                    <h3 class="text-sm font-bold text-cocoa-900">Are my wishlists visible to strangers or other users?</h3>
-                    <p class="text-xs sm:text-sm text-cocoa-700 mt-1">
-                        Never. Wishlists are unlisted and excluded from search engine indexing. Only people with your direct link (and optional passcode) can view your items.
-                    </p>
-                </div>
-                <div class="bg-white/75 rounded-2xl p-5 border border-cocoa-200">
-                    <h3 class="text-sm font-bold text-cocoa-900">Can I upload my own reference photos for gifts?</h3>
-                    <p class="text-xs sm:text-sm text-cocoa-700 mt-1">
-                        Yes! You can upload product reference images directly from your device or paste an image link, and share store URLs so guests know the exact shade, size, or model you want.
-                    </p>
-                </div>
-                <div class="bg-white/75 rounded-2xl p-5 border border-cocoa-200">
-                    <h3 class="text-sm font-bold text-cocoa-900">What if a guest needs to cancel a reservation?</h3>
-                    <p class="text-xs sm:text-sm text-cocoa-700 mt-1">
-                        Every reservation generates a private management link so the guest can mark the gift as purchased or cancel it anytime, freeing the item back up automatically.
-                    </p>
-                </div>
-            </div>
         </div>
     </div>
 </section>

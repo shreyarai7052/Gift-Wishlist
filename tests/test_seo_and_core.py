@@ -5,6 +5,7 @@ from django.urls import reverse
 from apps.core.guides_data import get_all_guides
 from apps.core.views import (
     LandingPageView,
+    HowItWorksView,
     PrivacyPolicyView,
     TermsView,
     AboutView,
@@ -18,7 +19,8 @@ from apps.core.views import (
 @pytest.mark.django_db
 def test_seo_and_legal_endpoints(client, rf, settings):
     for view_cls, path, marker in [
-        (LandingPageView, '/', 'id="faq"'),
+        (LandingPageView, '/', 'Step 1'),
+        (HowItWorksView, '/how-it-works/', 'id="faq"'),
         (AboutView, '/about/', 'About WishKro'),
         (ContactView, '/contact/', 'support@wishkro.in'),
         (PrivacyPolicyView, '/privacy/', 'Google AdSense'),
@@ -42,6 +44,7 @@ def test_seo_and_legal_endpoints(client, rf, settings):
     assert sitemap_resp.status_code == 200
     assert 'application/xml' in sitemap_resp['Content-Type']
     sitemap_body = sitemap_resp.content.decode()
+    assert '/how-it-works/' in sitemap_body
     assert '/guides/' in sitemap_body
     assert '/guides/birthday-gift-ideas-india-by-budget/' in sitemap_body
     assert '/about/' in sitemap_body
@@ -77,7 +80,13 @@ def test_landing_has_sample_wishlist_cta_and_sample_page_renders(rf):
     landing_html = landing_resp.content.decode()
     assert 'Create Your Wishlist' in landing_html
     assert 'View a sample wishlist' in landing_html
+    assert 'Sign Up' in landing_html
+    assert 'Log In' in landing_html
+    assert 'Step 1' in landing_html
+    assert '/how-it-works/' in landing_html
+    assert '/guides/' in landing_html
     assert '/sample-wishlist/' in landing_html
+    assert 'id="faq"' not in landing_html
     assert 'WishKro' in landing_html
     assert 'GiftWish' not in landing_html
     assert '<span class="text-pink-600">Wish</span><span class="text-black">Kro</span>' in landing_html
@@ -128,6 +137,11 @@ def test_gift_guides_hub_and_detail_pages(rf):
     hub_html = html_lib.unescape(hub_resp.content.decode())
     assert 'Gift Guides' in hub_html
     assert guides[0]['title'] in hub_html
+    assert 'snap-x' in hub_html
+    assert 'sm:grid-cols-2' in hub_html
+    assert 'lg:grid-cols-3' in hub_html
+    assert 'line-clamp-2' in hub_html
+    assert 'Read Guide →' in hub_html
 
     for g in guides:
         url = reverse('core:guide_detail', kwargs={'slug': g['slug']})
